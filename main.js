@@ -1234,6 +1234,36 @@
           prefetchMedia(DATA.videos || []);
           prefetchMedia((DATA.series || {}).episodes || []);
         }
+        /* A vertical clip inside the fixed 16:9 frame was taller than the screen,
+           so only the top of it showed. Fit the frame to the clip's own shape,
+           capped by the viewport, and centre it. */
+        function fitPlayerFrame(holder, video) {
+          var apply = function() {
+            if (!holder.isConnected) return;
+            var vw = video.videoWidth;
+            var vh = video.videoHeight;
+            if (!vw || !vh) return;
+            var ratio = vw / vh;
+            var box = holder.parentNode ? holder.parentNode.clientWidth : holder.clientWidth;
+            if (!box) return;
+            var maxH = Math.max(240, window.innerHeight - 210);
+            var h = Math.min(maxH, box / ratio);
+            holder.style.aspectRatio = "auto";
+            holder.style.height = Math.round(h) + "px";
+            holder.style.width = Math.round(h * ratio) + "px";
+            holder.style.marginInline = "auto";
+          };
+          if (video.readyState >= 1) apply();
+          video.addEventListener("loadedmetadata", apply);
+          if (!window.__playerFitBound) {
+            window.__playerFitBound = true;
+            window.addEventListener("resize", function() {
+              var v = document.querySelector(".player-frame video");
+              var f = v && v.closest(".player-frame");
+              if (v && f) fitPlayerFrame(f, v);
+            });
+          }
+        }
         function playFromMemory(holder, item) {
           holder.innerHTML = '<div class="player-wait"><span class="player-spin" aria-hidden="true"></span><p>' + escapeHtml(t("player.loading")) + "</p></div>";
           loadMedia(item.src).then(function(url) {
@@ -1245,6 +1275,7 @@
             video.src = url;
             holder.innerHTML = "";
             holder.appendChild(video);
+            fitPlayerFrame(holder, video);
             var playing = video.play();
             if (playing && playing.catch) playing.catch(function() {
             });
@@ -3945,6 +3976,7 @@
         </span>
         <h3 data-i18n="home.f.videos.t">Videos</h3>
         <p data-i18n="home.f.videos.d">Explanation clips used during lessons, sorted by topic and ready to play when the lesson reaches them.</p>
+        <span class="feature-art" aria-hidden="true"><img src="home-videos.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
       </a>
       <a class="feature" href="#/games">
         <span class="feature-icon" aria-hidden="true">
@@ -3952,6 +3984,7 @@
         </span>
         <h3 data-i18n="home.f.games.t">Games</h3>
         <p data-i18n="home.f.games.d">Eight games for the first minutes of a lesson: letters and their shapes, memory pairs, building words and sentences, listening, and a Kahoot quiz.</p>
+        <span class="feature-art" aria-hidden="true"><img src="home-games.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
       </a>
       <a class="feature" href="#/whiteboard">
         <span class="feature-icon" aria-hidden="true">
@@ -3959,6 +3992,7 @@
         </span>
         <h3 data-i18n="home.f.wb.t">Whiteboard</h3>
         <p data-i18n="home.f.wb.d">A shared board for writing letters, joining words and marking the verse being memorised.</p>
+        <span class="feature-art" aria-hidden="true"><img src="home-whiteboard.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
       </a>
       <a class="feature" href="#/series">
         <span class="feature-icon" aria-hidden="true">
@@ -3966,6 +4000,7 @@
         </span>
         <h3 data-i18n="home.f.series.t">Series</h3>
         <p data-i18n="home.f.series.d">A full series in order, episode by episode, for students who follow along between lessons.</p>
+        <span class="feature-art" aria-hidden="true"><img src="home-series.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
       </a>
       <a class="feature" href="#/quran">
         <span class="feature-icon" aria-hidden="true">
@@ -3973,6 +4008,7 @@
         </span>
         <h3 data-i18n="home.f.quran.t">Qur'an pages</h3>
         <p data-i18n="home.f.quran.d">Coloured tajweed pages that turn quickly while a student recites.</p>
+        <span class="feature-art" aria-hidden="true"><img src="home-quran.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
       </a>
       <a class="feature" href="#/books">
         <span class="feature-icon" aria-hidden="true">
@@ -3980,6 +4016,7 @@
         </span>
         <h3 data-i18n="home.f.books.t">Books</h3>
         <p data-i18n="home.f.books.d">Books we teach from, each linking to a published copy students can open.</p>
+        <span class="feature-art" aria-hidden="true"><img src="home-books.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
       </a>
     </div>
 
