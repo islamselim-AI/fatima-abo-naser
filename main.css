@@ -4072,7 +4072,7 @@ body {
 }
 
 /* ---------- card treatment ported from the personal site (24 Dec 2026) ---------- */
-.feature {
+.feature, .book-card {
   border: 0;
   border-radius: 22px;
   background: linear-gradient(180deg, #fff 0%, #f8fbff 100%);
@@ -4081,7 +4081,7 @@ body {
   transform-style: preserve-3d;
   will-change: transform;
 }
-.feature:hover {
+.feature:hover, .book-card:hover {
   transform: translateY(-6px);
   box-shadow: 0 28px 54px rgba(11, 31, 75, .20), 0 6px 14px rgba(11, 31, 75, .10), inset 0 1px 0 rgba(255, 255, 255, .95);
 }
@@ -4091,6 +4091,29 @@ body {
   .feature-grid { column-gap: 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .feature { transition: none; }
-  .feature:hover { transform: none; }
+  .feature, .book-card { transition: none; }
+  .feature:hover, .book-card:hover { transform: none; }
 }
+
+/* book card actions: open inside the platform, or the published copy */
+.book-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.book-act-open, .book-act-ext {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 10px 16px;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.book-act-open {
+  color: #fff;
+  background: linear-gradient(180deg, var(--blue) 0%, var(--blue-600) 100%);
+  box-shadow: 0 8px 18px rgba(2, 132, 199, .22);
+}
+.book-act-open:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(2, 132, 199, .28); }
+.book-act-ext { color: var(--blue-600); background: #fff; border: 1.5px solid var(--line); }
+.book-act-ext:hover { background: var(--sky-050); border-color: var(--sky-100); }

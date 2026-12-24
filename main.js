@@ -422,6 +422,7 @@
           "books.empty.d": "PDF books appear here as soon as they are added, each one opening in its own window.",
           "books.open": "Read",
           "books.external": "Open the published copy",
+          "books.openHere": "Open the book here",
           "books.viewer.page": "Page {n} of {m}",
           "books.viewer.close": "Close",
           "books.viewer.jump": "Go to page",
@@ -626,6 +627,7 @@
           "books.empty.d": "\u062A\u0638\u0647\u0631 \u0627\u0644\u0643\u062A\u0628 \u0647\u0646\u0627 \u0628\u0645\u062C\u0631\u062F \u0625\u0636\u0627\u0641\u062A\u0647\u0627\u060C \u0648\u064A\u064F\u0641\u062A\u062D \u0643\u0644 \u0643\u062A\u0627\u0628 \u0641\u064A \u0646\u0627\u0641\u0630\u0629 \u062E\u0627\u0635\u0629.",
           "books.open": "\u0627\u0642\u0631\u0623",
           "books.external": "\u0627\u0641\u062A\u062D \u0627\u0644\u0646\u0633\u062E\u0629 \u0627\u0644\u0645\u0646\u0634\u0648\u0631\u0629",
+          "books.openHere": "\u0627\u0641\u062A\u062D \u0627\u0644\u0643\u062A\u0627\u0628 \u062C\u0648\u0647 \u0627\u0644\u0645\u0648\u0642\u0639",
           "books.viewer.page": "\u0627\u0644\u0635\u0641\u062D\u0629 {n} \u0645\u0646 {m}",
           "books.viewer.close": "\u0625\u063A\u0644\u0627\u0642",
           "books.viewer.jump": "\u0627\u0630\u0647\u0628 \u0625\u0644\u0649 \u0635\u0641\u062D\u0629",
@@ -2438,14 +2440,11 @@
           empty.hidden = books.length > 0;
           if (meta) meta.textContent = books.length ? countLabel(books.length, "books") : "";
           books.forEach(function(book) {
-            var b = document.createElement("a");
+            var b = document.createElement("div");
             b.className = "book-card";
-            b.href = book.url;
-            b.target = "_blank";
-            b.rel = "noopener noreferrer";
             var bits = [];
             if (book.pages) bits.push(book.pages + " " + (state.lang === "ar" ? "\u0635\u0641\u062D\u0629" : "pages"));
-            b.innerHTML = '<span class="book-cover" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="13" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M17 6h2.5A1.5 1.5 0 0 1 21 7.5v12A1.5 1.5 0 0 1 19.5 21H17" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span class="book-body"><strong>' + escapeHtml(pick(book.title)) + "</strong>" + (book.note ? '<span class="book-note">' + escapeHtml(pick(book.note)) + "</span>" : "") + '<span class="book-foot">' + (bits.length ? '<span class="book-bits">' + escapeHtml(bits.join(" \xB7 ")) + "</span>" : "") + '<span class="book-open">' + escapeHtml(t("books.external")) + " \u2197</span></span></span>";
+            b.innerHTML = '<span class="book-cover" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="13" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M17 6h2.5A1.5 1.5 0 0 1 21 7.5v12A1.5 1.5 0 0 1 19.5 21H17" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span class="book-body"><strong>' + escapeHtml(pick(book.title)) + "</strong>" + (book.note ? '<span class="book-note">' + escapeHtml(pick(book.note)) + "</span>" : "") + '<span class="book-foot">' + (bits.length ? '<span class="book-bits">' + escapeHtml(bits.join(" \xB7 ")) + "</span>" : "") + '</span><span class="book-actions"><a class="book-act-open" href="lesson.html?book=' + encodeURIComponent(book.id) + '&page=1">' + escapeHtml(t("books.openHere")) + '</a><a class="book-act-ext" href="' + escapeHtml(book.url || "#") + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(t("books.external")) + " \u2197</a></span></span>";
             grid.appendChild(b);
           });
         }

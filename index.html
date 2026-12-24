@@ -27,16 +27,15 @@
   var LIFT = -6;                     /* px, hover lift */
   var SPRING = 'transform .55s cubic-bezier(.34, 1.56, .64, 1), box-shadow .55s ease';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var grid = document.querySelector('.feature-grid');
-  if (!grid || reduce.matches) return;
+  if (reduce.matches) return;
   function shadow(f) {
     var a = 18 + 10 * f, b = 34 + 20 * f, c = 4 + 2 * f, d = 10 + 4 * f;
     return '0 ' + a.toFixed(1) + 'px ' + b.toFixed(1) + 'px rgba(11, 31, 75, ' + (0.13 + 0.07 * f).toFixed(3) + '), ' +
            '0 ' + c.toFixed(1) + 'px ' + d.toFixed(1) + 'px rgba(11, 31, 75, ' + (0.07 + 0.03 * f).toFixed(3) + '), ' +
            'inset 0 1px 0 rgba(255, 255, 255, ' + (0.9 + 0.05 * f).toFixed(2) + ')';
   }
-  function cardOf(el) { return el.closest ? el.closest('.feature') : null; }
-  grid.addEventListener('pointermove', function (e) {
+  function cardOf(el) { return el.closest ? el.closest('.feature, .book-card') : null; }
+  document.addEventListener('pointermove', function (e) {
     if (reduce.matches || e.pointerType === 'touch') return;
     var el = cardOf(e.target);
     if (!el) return;
@@ -57,15 +56,15 @@
     el.style.transform = '';
     el.style.boxShadow = '';
   }
-  grid.addEventListener('pointerout', function (e) {
+  document.addEventListener('pointerout', function (e) {
     if (e.relatedTarget && cardOf(e.relatedTarget) === cardOf(e.target)) return;
     back(e);
   });
-  grid.addEventListener('pointerleave', function () {
-    [].forEach.call(grid.querySelectorAll('.feature'), function (el) {
+  document.addEventListener('pointerleave', function () {
+    [].forEach.call(document.querySelectorAll('.feature, .book-card'), function (el) {
       el.style.transition = SPRING; el.style.transform = ''; el.style.boxShadow = '';
     });
-  });
+  }, true);
 })();
 </script>
 
