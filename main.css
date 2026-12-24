@@ -4117,3 +4117,153 @@ body {
 .book-act-open:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(2, 132, 199, .28); }
 .book-act-ext { color: var(--blue-600); background: #fff; border: 1.5px solid var(--line); }
 .book-act-ext:hover { background: var(--sky-050); border-color: var(--sky-100); }
+
+/* ---- games added later: letter shapes, sentences, listening, pictures, Kahoot ---- */
+.shape-form {
+  font-family: var(--font-arabic);
+  font-size: 76px;
+  font-weight: 700;
+  color: var(--navy);
+  background: var(--sky-050);
+  border: 2px solid var(--sky-100);
+  border-radius: 20px;
+  padding: 10px 44px;
+  line-height: 1.3;
+}
+.sentence-line {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.sentence-slot {
+  min-width: 78px;
+  min-height: 62px;
+  border-radius: 14px;
+  border: 2px dashed var(--line);
+  background: #FBFDFF;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-arabic);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--navy);
+  padding: 6px 10px;
+}
+.sentence-slot.is-filled {
+  border-style: solid;
+  border-color: var(--pink-100);
+  background: #fff;
+}
+.sentence-bank {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 6px;
+}
+.sentence-word {
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: #fff;
+  padding: 10px 16px;
+  font-family: var(--font-arabic);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--navy);
+  transition: all .12s ease;
+}
+.sentence-word:hover {
+  border-color: var(--pink);
+  transform: translateY(-2px);
+}
+.listen-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.listen-word {
+  font-family: var(--font-arabic);
+  font-size: 54px;
+  font-weight: 700;
+  color: var(--pink-600);
+  background: var(--pink-050);
+  border-radius: 18px;
+  padding: 6px 30px;
+  line-height: 1.3;
+}
+.pic-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 560px;
+}
+.pic-tile {
+  aspect-ratio: 1;
+  border-radius: 16px;
+  border: 2px solid var(--line);
+  background: #FBFDFF;
+  display: grid;
+  place-items: center;
+  font-size: 44px;
+  line-height: 1;
+  transition: transform .12s ease, border-color .12s ease, background .12s ease;
+}
+.pic-tile:hover {
+  border-color: var(--pink);
+  transform: translateY(-2px);
+}
+.pic-tile.is-right {
+  background: #E7F8F1;
+  border-color: var(--ok);
+}
+.pic-tile.is-wrong {
+  background: #FDECEF;
+  border-color: var(--warn);
+  animation: shake .3s;
+}
+.mem-back.is-pic {
+  font-family: var(--font-latin);
+  font-size: 34px;
+}
+.mem-back.is-word {
+  font-size: 20px;
+}
+.kahoot-card {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.kahoot-card .game-tag {
+  align-self: flex-start;
+}
+.kahoot-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.kahoot-note {
+  font-size: 14.5px;
+  color: var(--muted);
+}
+@media (max-width: 760px) {
+  .shape-form {
+    font-size: 58px;
+    padding: 8px 28px;
+  }
+  .listen-word {
+    font-size: 42px;
+    padding: 6px 20px;
+  }
+  .pic-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .sentence-word {
+    font-size: 21px;
+    padding: 9px 13px;
+  }
+}

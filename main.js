@@ -287,7 +287,7 @@
           "home.f.videos.t": "Videos",
           "home.f.videos.d": "Explanation clips used during lessons, sorted by topic and ready to play when the lesson reaches them.",
           "home.f.games.t": "Games",
-          "home.f.games.d": "Three letter games for the first minutes of a lesson: spotting letters, memory pairs and building words.",
+          "home.f.games.d": "Eight games for the first minutes of a lesson: letters and their shapes, memory pairs, building words and sentences, listening, and a Kahoot quiz.",
           "home.f.wb.t": "Whiteboard",
           "home.f.wb.d": "A shared board for writing letters, joining words and marking the verse being memorised.",
           "home.f.series.t": "Series",
@@ -357,6 +357,36 @@
           "games.fatha.pairs": "Pairs {n} of {m}",
           "games.fatha.done": "All pairs found. {n} points. \u0623\u062D\u0633\u0646\u062A!",
           "games.fatha.level": "Choose the words",
+          "games.tag.shapes": "Letter shapes",
+          "games.shape.t": "Letter shapes",
+          "games.shape.d": "A letter shows the shape it takes inside a word. Pick the letter it belongs to.",
+          "games.prompt.shape": "Which letter is this shape?",
+          "games.tag.sentence": "Sentences",
+          "games.sentence.t": "Build a sentence",
+          "games.sentence.d": "The words of a short sentence are mixed. Tap them in the right order.",
+          "games.prompt.sentence": "Tap the words in order to make the sentence.",
+          "games.sentence.hint": "The sentence means:",
+          "games.tag.listen": "Listening",
+          "games.listen.t": "Listen and choose",
+          "games.listen.d": "A letter or a word is read aloud. Tap what you hear.",
+          "games.prompt.listen.letter": "Listen, then pick the letter you hear.",
+          "games.prompt.listen.word": "Listen, then pick the picture you hear.",
+          "games.listen.again": "Play it again",
+          "games.listen.mute": "No sound",
+          "games.listen.sound": "With sound",
+          "games.listen.fallback": "Sound is not available on this device, so the word is written instead.",
+          "games.listen.read.letter": "Read the letter name, then pick the letter.",
+          "games.listen.read.word": "Read the word, then pick its picture.",
+          "games.tag.pics": "Words & pictures",
+          "games.pics.t": "Words and pictures",
+          "games.pics.d": "Turn the cards and pair every word with its picture.",
+          "games.prompt.pics": "Turn two cards and pair each word with its picture.",
+          "games.kahoot.tag": "Live quiz",
+          "games.kahoot.t": "Kahoot",
+          "games.kahoot.d": "A live quiz the whole class joins: the teacher opens the quiz and the pupils enter the game code at kahoot.it.",
+          "games.kahoot.student": "Enter with the code",
+          "games.kahoot.teacher": "Create a quiz",
+          "games.kahoot.note": "Pupils open kahoot.it and type the code the teacher shows on the screen.",
           "wb.eyebrow": "During the lesson",
           "wb.h1": "Interactive whiteboard",
           "wb.lead": "Write, draw and rub out together. Use a pen, a finger or a stylus. Nothing is saved, so each lesson starts on a clean board.",
@@ -492,7 +522,7 @@
           "home.f.videos.t": "\u0627\u0644\u0641\u064A\u062F\u064A\u0648\u0647\u0627\u062A",
           "home.f.videos.d": "\u0645\u0642\u0627\u0637\u0639 \u0634\u0631\u062D \u062A\u064F\u0633\u062A\u062E\u062F\u0645 \u062F\u0627\u062E\u0644 \u0627\u0644\u062D\u0635\u0629\u060C \u0645\u0631\u062A\u0628\u0629 \u0628\u0627\u0644\u0645\u0648\u0636\u0648\u0639 \u0648\u062C\u0627\u0647\u0632\u0629 \u0644\u0644\u062A\u0634\u063A\u064A\u0644 \u0639\u0646\u062F \u0627\u0644\u0648\u0635\u0648\u0644 \u0625\u0644\u064A\u0647\u0627.",
           "home.f.games.t": "\u0627\u0644\u0623\u0644\u0639\u0627\u0628",
-          "home.f.games.d": "\u062B\u0644\u0627\u062B \u0623\u0644\u0639\u0627\u0628 \u0644\u0644\u062D\u0631\u0648\u0641 \u0641\u064A \u0623\u0648\u0644 \u062F\u0642\u0627\u0626\u0642 \u0627\u0644\u062D\u0635\u0629: \u062A\u0645\u064A\u064A\u0632 \u0627\u0644\u062D\u0631\u0648\u0641\u060C \u0648\u0630\u0627\u0643\u0631\u0629 \u0627\u0644\u0623\u0632\u0648\u0627\u062C\u060C \u0648\u062A\u0631\u0643\u064A\u0628 \u0627\u0644\u0643\u0644\u0645\u0627\u062A.",
+          "home.f.games.d": "ثماني ألعاب لأول دقائق الحصة: الحروف وأشكالها، وذاكرة الأزواج، وتركيب الكلمات والجمل، والاستماع، ومسابقة كاهوت.",
           "home.f.wb.t": "\u0627\u0644\u0633\u0628\u0648\u0631\u0629",
           "home.f.wb.d": "\u0633\u0628\u0648\u0631\u0629 \u0645\u0634\u062A\u0631\u0643\u0629 \u0644\u0643\u062A\u0627\u0628\u0629 \u0627\u0644\u062D\u0631\u0648\u0641\u060C \u0648\u0648\u0635\u0644 \u0627\u0644\u0643\u0644\u0645\u0627\u062A\u060C \u0648\u062A\u062D\u062F\u064A\u062F \u0627\u0644\u0622\u064A\u0629 \u0627\u0644\u062A\u064A \u062A\u064F\u062D\u0641\u0638.",
           "home.f.series.t": "\u0627\u0644\u0633\u0644\u0633\u0644\u0629",
@@ -562,6 +592,36 @@
           "games.fatha.pairs": "\u0627\u0644\u0623\u0632\u0648\u0627\u062C {n} \u0645\u0646 {m}",
           "games.fatha.done": "\u062A\u0645\u0651\u062A \u0643\u0644 \u0627\u0644\u0623\u0632\u0648\u0627\u062C. {n} \u0646\u0642\u0637\u0629. \u0623\u062D\u0633\u0646\u062A!",
           "games.fatha.level": "\u0627\u062E\u062A\u0631 \u0627\u0644\u0643\u0644\u0645\u0627\u062A",
+          "games.tag.shapes": "أشكال الحروف",
+          "games.shape.t": "أشكال الحروف",
+          "games.shape.d": "يظهر الحرف بالشكل الذي يأخذه داخل الكلمة، فيختار الطالب الحرف الذي ينتمي إليه هذا الشكل.",
+          "games.prompt.shape": "أي حرف هذا الشكل؟",
+          "games.tag.sentence": "جُمل",
+          "games.sentence.t": "ركّب الجملة",
+          "games.sentence.d": "تُخلط كلمات جملة قصيرة، ثم يرتبها الطالب بالضغط عليها بالترتيب.",
+          "games.prompt.sentence": "اضغط الكلمات بالترتيب لتكوين الجملة.",
+          "games.sentence.hint": "معنى الجملة:",
+          "games.tag.listen": "استماع",
+          "games.listen.t": "اسمع واختر",
+          "games.listen.d": "يُقرأ حرف أو كلمة بصوت عالٍ، فيختار الطالب ما سمعه.",
+          "games.prompt.listen.letter": "استمع، ثم اختر الحرف الذي تسمعه.",
+          "games.prompt.listen.word": "استمع، ثم اختر صورة الكلمة التي تسمعها.",
+          "games.listen.again": "اسمع تاني",
+          "games.listen.mute": "بدون صوت",
+          "games.listen.sound": "بالصوت",
+          "games.listen.fallback": "الصوت غير متاح على هذا الجهاز، فتُكتب الكلمة بدلًا من سماعها.",
+          "games.listen.read.letter": "اقرأ اسم الحرف، ثم اختر الحرف.",
+          "games.listen.read.word": "اقرأ الكلمة، ثم اختر صورتها.",
+          "games.tag.pics": "كلمات وصور",
+          "games.pics.t": "كلمات وصور",
+          "games.pics.d": "اقلب البطاقات واربط كل كلمة بصورتها.",
+          "games.prompt.pics": "اقلب بطاقتين واربط كل كلمة بصورتها.",
+          "games.kahoot.tag": "مسابقة مباشرة",
+          "games.kahoot.t": "كاهوت",
+          "games.kahoot.d": "مسابقة مباشرة يشترك فيها الفصل كله: المعلّمة تفتح الكويز، والطلاب يدخلون بكود الحصة على kahoot.it.",
+          "games.kahoot.student": "ادخل بالكود",
+          "games.kahoot.teacher": "إنشاء كويز",
+          "games.kahoot.note": "الطلاب يفتحون kahoot.it ويكتبون الكود الذي تعرضه المعلّمة على الشاشة.",
           "wb.eyebrow": "\u062F\u0627\u062E\u0644 \u0627\u0644\u062D\u0635\u0629",
           "wb.h1": "\u0627\u0644\u0633\u0628\u0648\u0631\u0629 \u0627\u0644\u062A\u0641\u0627\u0639\u0644\u064A\u0629",
           "wb.lead": "\u0627\u0643\u062A\u0628 \u0648\u0627\u0631\u0633\u0645 \u0648\u0627\u0645\u0633\u062D \u0645\u0639\u064B\u0627. \u0627\u0633\u062A\u062E\u062F\u0645 \u0627\u0644\u0642\u0644\u0645 \u0623\u0648 \u0627\u0644\u0625\u0635\u0628\u0639 \u0623\u0648 \u0627\u0644\u0642\u0644\u0645 \u0627\u0644\u0631\u0642\u0645\u064A. \u0644\u0627 \u064A\u064F\u062D\u0641\u0638 \u0634\u064A\u0621\u060C \u0641\u0643\u0644 \u062D\u0635\u0629 \u062A\u0628\u062F\u0623 \u0645\u0646 \u0633\u0628\u0648\u0631\u0629 \u0646\u0638\u064A\u0641\u0629.",
@@ -868,6 +928,75 @@
         { word: "\u0633\u064E\u0645\u064E\u0643", letters: ["\u0633", "\u0645", "\u0643"], en: "fish", ar: "\u0633\u0645\u0643", emoji: "\u{1F41F}" },
         { word: "\u0648\u064E\u0631\u0652\u062F\u064E\u0629", letters: ["\u0648", "\u0631", "\u062F", "\u0629"], en: "rose", ar: "\u0648\u0631\u062F\u0629", emoji: "\u{1F339}" },
         { word: "\u0639\u064E\u064A\u0652\u0646", letters: ["\u0639", "\u064A", "\u0646"], en: "eye", ar: "\u0639\u064A\u0646", emoji: "\u{1F441}\uFE0F" }
+      ];
+      /* Kahoot: one place to change. When the teacher sends her own account or a
+         ready quiz, put that address in create (her quizzes) and, if she has a
+         join link of her own, in join. Everything else picks these up. */
+      var KAHOOT = {
+        join: "https://kahoot.it",
+        create: "https://create.kahoot.it"
+      };
+      /* The shape a letter takes inside a word: beginning, middle, end. */
+      var SHAPE_LETTERS = [
+        { l: "\u0628", f: ["\u0628\u0640", "\u0640\u0628\u0640", "\u0640\u0628"] },
+        { l: "\u062A", f: ["\u062A\u0640", "\u0640\u062A\u0640", "\u0640\u062A"] },
+        { l: "\u062B", f: ["\u062B\u0640", "\u0640\u062B\u0640", "\u0640\u062B"] },
+        { l: "\u062C", f: ["\u062C\u0640", "\u0640\u062C\u0640", "\u0640\u062C"] },
+        { l: "\u062D", f: ["\u062D\u0640", "\u0640\u062D\u0640", "\u0640\u062D"] },
+        { l: "\u062E", f: ["\u062E\u0640", "\u0640\u062E\u0640", "\u0640\u062E"] },
+        { l: "\u0633", f: ["\u0633\u0640", "\u0640\u0633\u0640", "\u0640\u0633"] },
+        { l: "\u0634", f: ["\u0634\u0640", "\u0640\u0634\u0640", "\u0640\u0634"] },
+        { l: "\u0635", f: ["\u0635\u0640", "\u0640\u0635\u0640", "\u0640\u0635"] },
+        { l: "\u0636", f: ["\u0636\u0640", "\u0640\u0636\u0640", "\u0640\u0636"] },
+        { l: "\u0639", f: ["\u0639\u0640", "\u0640\u0639\u0640", "\u0640\u0639"] },
+        { l: "\u063A", f: ["\u063A\u0640", "\u0640\u063A\u0640", "\u0640\u063A"] },
+        { l: "\u0641", f: ["\u0641\u0640", "\u0640\u0641\u0640", "\u0640\u0641"] },
+        { l: "\u0642", f: ["\u0642\u0640", "\u0640\u0642\u0640", "\u0640\u0642"] },
+        { l: "\u0643", f: ["\u0643\u0640", "\u0640\u0643\u0640", "\u0640\u0643"] },
+        { l: "\u0644", f: ["\u0644\u0640", "\u0640\u0644\u0640", "\u0640\u0644"] },
+        { l: "\u0645", f: ["\u0645\u0640", "\u0640\u0645\u0640", "\u0640\u0645"] },
+        { l: "\u0646", f: ["\u0646\u0640", "\u0640\u0646\u0640", "\u0640\u0646"] },
+        { l: "\u0647", f: ["\u0647\u0640", "\u0640\u0647\u0640", "\u0640\u0647"] },
+        { l: "\u064A", f: ["\u064A\u0640", "\u0640\u064A\u0640", "\u0640\u064A"] }
+      ];
+      /* Short sentences built from the reading lessons. */
+      var SENTENCES = [
+        { words: ["\u0647\u064E\u0630\u064E\u0627", "\u0628\u064E\u064A\u0652\u062A\u064C"], en: "This is a house." },
+        { words: ["\u0627\u0644\u0652\u0642\u064E\u0645\u064E\u0631\u064F", "\u0645\u064F\u0646\u0650\u064A\u0631\u064C"], en: "The moon is bright." },
+        { words: ["\u0623\u064E\u0646\u064E\u0627", "\u0623\u064E\u0642\u0652\u0631\u064E\u0623\u064F", "\u0627\u0644\u0652\u0642\u064F\u0631\u0652\u0622\u0646\u064E"], en: "I read the Qur'an." },
+        { words: ["\u0627\u0644\u0652\u0648\u064E\u0644\u064E\u062F\u064F", "\u0641\u0650\u064A", "\u0627\u0644\u0652\u0645\u064E\u0633\u0652\u062C\u0650\u062F\u0650"], en: "The boy is in the mosque." },
+        { words: ["\u0627\u0644\u0652\u0645\u064E\u0627\u0621\u064F", "\u0628\u064E\u0627\u0631\u0650\u062F\u064C"], en: "The water is cold." },
+        { words: ["\u0627\u0644\u0652\u0643\u0650\u062A\u064E\u0627\u0628\u064F", "\u062C\u064E\u062F\u0650\u064A\u062F\u064C"], en: "The book is new." },
+        { words: ["\u0623\u064F\u0645\u0651\u0650\u064A", "\u0641\u0650\u064A", "\u0627\u0644\u0652\u0628\u064E\u064A\u0652\u062A\u0650"], en: "My mother is at home." },
+        { words: ["\u0627\u0644\u0634\u0651\u064E\u0645\u0652\u0633\u064F", "\u0645\u064F\u0634\u0652\u0631\u0650\u0642\u064E\u0629\u064C"], en: "The sun is rising." }
+      ];
+      /* Listening game: letters are read with a fatha, words come from BUILD_WORDS. */
+      var LISTEN_LETTERS = [
+        { l: "\u0628", name: "\u0628\u0627\u0621", say: "\u0628\u064E" },
+        { l: "\u062A", name: "\u062A\u0627\u0621", say: "\u062A\u064E" },
+        { l: "\u062B", name: "\u062B\u0627\u0621", say: "\u062B\u064E" },
+        { l: "\u062C", name: "\u062C\u064A\u0645", say: "\u062C\u064E" },
+        { l: "\u062D", name: "\u062D\u0627\u0621", say: "\u062D\u064E" },
+        { l: "\u062E", name: "\u062E\u0627\u0621", say: "\u062E\u064E" },
+        { l: "\u062F", name: "\u062F\u0627\u0644", say: "\u062F\u064E" },
+        { l: "\u0631", name: "\u0631\u0627\u0621", say: "\u0631\u064E" },
+        { l: "\u0632", name: "\u0632\u0627\u064A", say: "\u0632\u064E" },
+        { l: "\u0633", name: "\u0633\u064A\u0646", say: "\u0633\u064E" },
+        { l: "\u0634", name: "\u0634\u064A\u0646", say: "\u0634\u064E" },
+        { l: "\u0635", name: "\u0635\u0627\u062F", say: "\u0635\u064E" },
+        { l: "\u0636", name: "\u0636\u0627\u062F", say: "\u0636\u064E" },
+        { l: "\u0637", name: "\u0637\u0627\u0621", say: "\u0637\u064E" },
+        { l: "\u0639", name: "\u0639\u064A\u0646", say: "\u0639\u064E" },
+        { l: "\u063A", name: "\u063A\u064A\u0646", say: "\u063A\u064E" },
+        { l: "\u0641", name: "\u0641\u0627\u0621", say: "\u0641\u064E" },
+        { l: "\u0642", name: "\u0642\u0627\u0641", say: "\u0642\u064E" },
+        { l: "\u0643", name: "\u0643\u0627\u0641", say: "\u0643\u064E" },
+        { l: "\u0644", name: "\u0644\u0627\u0645", say: "\u0644\u064E" },
+        { l: "\u0645", name: "\u0645\u064A\u0645", say: "\u0645\u064E" },
+        { l: "\u0646", name: "\u0646\u0648\u0646", say: "\u0646\u064E" },
+        { l: "\u0647", name: "\u0647\u0627\u0621", say: "\u0647\u064E" },
+        { l: "\u0648", name: "\u0648\u0627\u0648", say: "\u0648\u064E" },
+        { l: "\u064A", name: "\u064A\u0627\u0621", say: "\u064A\u064E" }
       ];
       (function() {
         "use strict";
@@ -1196,6 +1325,18 @@
           } else if (kind === "fatha") {
             G = { kind: "fatha", level: "three", deck: [], picked: null, found: 0, pairs: 6, score: 0, locked: false };
             buildFathaRound();
+          } else if (kind === "shape") {
+            G = { kind: "shape", round: 0, rounds: 10, score: 0, item: null, form: null, options: [], locked: false };
+            nextShape();
+          } else if (kind === "sentence") {
+            G = { kind: "sentence", round: 0, rounds: 8, score: 0, item: null, bank: [], placed: [], locked: false };
+            nextSentence();
+          } else if (kind === "listen") {
+            G = { kind: "listen", round: 0, rounds: 8, score: 0, item: null, mode: "letter", options: [], textMode: !SPEECH_OK, locked: false };
+            nextListen();
+          } else if (kind === "pics") {
+            G = { kind: "pics", deck: [], open: [], found: 0, pairs: 6, locked: false };
+            buildPicsRound();
           } else {
             G = { kind: "build", score: 0, word: null, shuffled: [], filled: [], locked: false };
             nextWord();
@@ -1364,10 +1505,357 @@
             note(t("games.fatha.pairs", { n: G.found, m: G.pairs }));
           }
         }
+        var SPEECH_OK = typeof window !== "undefined" && "speechSynthesis" in window && typeof window.SpeechSynthesisUtterance === "function";
+        function speak(text) {
+          if (!SPEECH_OK || !text) return false;
+          try {
+            var u = new SpeechSynthesisUtterance(text);
+            u.lang = "ar-SA";
+            u.rate = 0.8;
+            u.pitch = 1;
+            var vs = window.speechSynthesis.getVoices() || [];
+            for (var i = 0; i < vs.length; i++) {
+              if (/^ar/i.test(vs[i].lang)) {
+                u.voice = vs[i];
+                break;
+              }
+            }
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(u);
+            return true;
+          } catch (e) {
+            return false;
+          }
+        }
+        function nextShape() {
+          var item = SHAPE_LETTERS[Math.floor(Math.random() * SHAPE_LETTERS.length)];
+          var others = shuffle(SHAPE_LETTERS.filter(function(x) {
+            return x.l !== item.l;
+          })).slice(0, 3);
+          G.item = item;
+          G.form = item.f[Math.floor(Math.random() * item.f.length)];
+          G.options = shuffle([item.l].concat(others.map(function(x) {
+            return x.l;
+          })));
+          G.locked = false;
+        }
+        function shapePick(letter, btn) {
+          if (!G || G.locked || G.round >= G.rounds) return;
+          if (letter === G.item.l) {
+            G.locked = true;
+            btn.classList.add("is-right");
+            note(t("games.right"));
+            G.score += 1;
+            G.round += 1;
+            setTimeout(function() {
+              if (!G || G.kind !== "shape") return;
+              nextShape();
+              renderGame();
+              note("");
+            }, 720);
+          } else {
+            btn.classList.add("is-wrong");
+            note(t("games.wrong"), true);
+            setTimeout(function() {
+              btn.classList.remove("is-wrong");
+            }, 600);
+          }
+        }
+        function renderShape() {
+          stageTitle.textContent = t("games.shape.t");
+          stagePrompt.textContent = t("games.prompt.shape");
+          stageScore.textContent = t("games.score", { n: G.score });
+          if (G.round >= G.rounds) {
+            note(t("games.done", { n: G.score, m: G.rounds }));
+            return;
+          }
+          var box = document.createElement("div");
+          box.className = "shape-form";
+          box.setAttribute("dir", "rtl");
+          box.setAttribute("lang", "ar");
+          box.textContent = G.form;
+          stageBody.appendChild(box);
+          var wrap = document.createElement("div");
+          wrap.className = "letter-grid";
+          G.options.forEach(function(letter) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "letter-tile";
+            b.setAttribute("lang", "ar");
+            b.textContent = letter;
+            b.addEventListener("click", function() {
+              shapePick(letter, b);
+            });
+            wrap.appendChild(b);
+          });
+          stageBody.appendChild(wrap);
+        }
+        function nextSentence() {
+          var pool = SENTENCES.filter(function(s) {
+            return !G.item || s.words.join(" ") !== G.item.words.join(" ");
+          });
+          G.item = pool[Math.floor(Math.random() * pool.length)];
+          G.bank = shuffle(G.item.words.map(function(w, i) {
+            return { w: w, i: i };
+          }));
+          G.placed = [];
+          G.locked = false;
+        }
+        function sentencePick(k) {
+          if (!G || G.locked) return;
+          var token = G.bank[k];
+          if (!token) return;
+          if (token.w === G.item.words[G.placed.length]) {
+            G.placed.push(token.w);
+            G.bank.splice(k, 1);
+            if (G.placed.length === G.item.words.length) {
+              G.score += 1;
+              G.round += 1;
+              G.locked = true;
+              renderGame();
+              if (G.round >= G.rounds) {
+                note(t("games.done", { n: G.score, m: G.rounds }));
+                return;
+              }
+              note(t("games.right"));
+              setTimeout(function() {
+                if (!G || G.kind !== "sentence") return;
+                nextSentence();
+                renderGame();
+                note("");
+              }, 900);
+              return;
+            }
+            renderGame();
+            note("");
+          } else {
+            G.locked = true;
+            note(t("games.wrong"), true);
+            setTimeout(function() {
+              if (!G) return;
+              G.locked = false;
+              note("");
+            }, 700);
+          }
+        }
+        function renderSentence() {
+          stageTitle.textContent = t("games.sentence.t");
+          stagePrompt.textContent = t("games.prompt.sentence");
+          stageScore.textContent = t("games.score", { n: G.score });
+          if (G.round >= G.rounds) {
+            note(t("games.done", { n: G.score, m: G.rounds }));
+            return;
+          }
+          var hint = document.createElement("div");
+          hint.className = "build-hint";
+          hint.innerHTML = "<span>" + escapeHtml(t("games.sentence.hint")) + ' <strong dir="ltr">' + escapeHtml(G.item.en) + "</strong></span>";
+          stageBody.appendChild(hint);
+          var line = document.createElement("div");
+          line.className = "sentence-line";
+          line.setAttribute("dir", "rtl");
+          G.item.words.forEach(function(w, i) {
+            var s = document.createElement("span");
+            s.className = "sentence-slot" + (G.placed[i] ? " is-filled" : "");
+            s.textContent = G.placed[i] || "";
+            line.appendChild(s);
+          });
+          stageBody.appendChild(line);
+          var bank = document.createElement("div");
+          bank.className = "sentence-bank";
+          bank.setAttribute("dir", "rtl");
+          G.bank.forEach(function(tk, i) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "sentence-word";
+            b.setAttribute("lang", "ar");
+            b.textContent = tk.w;
+            b.addEventListener("click", function() {
+              sentencePick(i);
+            });
+            bank.appendChild(b);
+          });
+          stageBody.appendChild(bank);
+        }
+        function nextListen() {
+          if (Math.random() < 0.6) {
+            var item = LISTEN_LETTERS[Math.floor(Math.random() * LISTEN_LETTERS.length)];
+            var others = shuffle(LISTEN_LETTERS.filter(function(x) {
+              return x.l !== item.l;
+            })).slice(0, 3);
+            G.item = item;
+            G.mode = "letter";
+            G.options = shuffle([item.l].concat(others.map(function(x) {
+              return x.l;
+            })));
+          } else {
+            var w = BUILD_WORDS[Math.floor(Math.random() * BUILD_WORDS.length)];
+            var othersW = shuffle(BUILD_WORDS.filter(function(x) {
+              return x.word !== w.word;
+            })).slice(0, 3);
+            G.item = w;
+            G.mode = "word";
+            G.options = shuffle([w].concat(othersW));
+          }
+          G.locked = false;
+        }
+        function listenPick(value, btn) {
+          if (!G || G.locked || G.round >= G.rounds) return;
+          var ok = G.mode === "letter" ? value === G.item.l : !!(value && value.word === G.item.word);
+          if (ok) {
+            G.locked = true;
+            btn.classList.add("is-right");
+            note(t("games.right"));
+            G.score += 1;
+            G.round += 1;
+            setTimeout(function() {
+              if (!G || G.kind !== "listen") return;
+              nextListen();
+              renderGame();
+              note("");
+            }, 760);
+          } else {
+            btn.classList.add("is-wrong");
+            note(t("games.wrong"), true);
+            setTimeout(function() {
+              btn.classList.remove("is-wrong");
+            }, 600);
+          }
+        }
+        function renderListen() {
+          stageTitle.textContent = t("games.listen.t");
+          stagePrompt.textContent = G.mode === "letter"
+            ? (G.textMode ? t("games.listen.read.letter") : t("games.prompt.listen.letter"))
+            : (G.textMode ? t("games.listen.read.word") : t("games.prompt.listen.word"));
+          stageScore.textContent = t("games.score", { n: G.score });
+          if (G.round >= G.rounds) {
+            note(t("games.done", { n: G.score, m: G.rounds }));
+            return;
+          }
+          var bar = document.createElement("div");
+          bar.className = "listen-bar";
+          var again = document.createElement("button");
+          again.type = "button";
+          again.className = "btn btn-ghost btn-sm";
+          again.textContent = "\uD83D\uDD0A " + t("games.listen.again");
+          again.addEventListener("click", function() {
+            speak(G.mode === "letter" ? G.item.say : G.item.word);
+          });
+          bar.appendChild(again);
+          var toggle = document.createElement("button");
+          toggle.type = "button";
+          toggle.className = "btn btn-ghost btn-sm";
+          toggle.textContent = G.textMode ? t("games.listen.sound") : t("games.listen.mute");
+          toggle.addEventListener("click", function() {
+            G.textMode = !G.textMode;
+            renderGame();
+            if (!G.textMode) speak(G.mode === "letter" ? G.item.say : G.item.word);
+          });
+          bar.appendChild(toggle);
+          stageBody.appendChild(bar);
+          if (G.textMode) {
+            var word = document.createElement("div");
+            word.className = "listen-word";
+            word.setAttribute("dir", "rtl");
+            word.setAttribute("lang", "ar");
+            word.textContent = G.mode === "letter" ? G.item.name : G.item.word;
+            stageBody.appendChild(word);
+          }
+          if (G.mode === "letter") {
+            var wrap = document.createElement("div");
+            wrap.className = "letter-grid";
+            G.options.forEach(function(letter) {
+              var b = document.createElement("button");
+              b.type = "button";
+              b.className = "letter-tile";
+              b.setAttribute("lang", "ar");
+              b.textContent = letter;
+              b.addEventListener("click", function() {
+                listenPick(letter, b);
+              });
+              wrap.appendChild(b);
+            });
+            stageBody.appendChild(wrap);
+          } else {
+            var grid = document.createElement("div");
+            grid.className = "pic-grid";
+            G.options.forEach(function(w) {
+              var b = document.createElement("button");
+              b.type = "button";
+              b.className = "pic-tile";
+              b.textContent = w.emoji;
+              b.setAttribute("aria-label", w.en);
+              b.addEventListener("click", function() {
+                listenPick(w, b);
+              });
+              grid.appendChild(b);
+            });
+            stageBody.appendChild(grid);
+          }
+          if (G.textMode && !SPEECH_OK) note(t("games.listen.fallback"));
+          if (!G.textMode) {
+            var say = G.mode === "letter" ? G.item.say : G.item.word;
+            setTimeout(function() {
+              if (G && G.kind === "listen" && !G.textMode) speak(say);
+            }, 140);
+          }
+        }
+        function buildPicsRound() {
+          var pool = shuffle(BUILD_WORDS).slice(0, 6);
+          var deck = [];
+          pool.forEach(function(w, i) {
+            deck.push({ id: i, type: "word", w: w, done: false });
+            deck.push({ id: i, type: "pic", w: w, done: false });
+          });
+          G.deck = shuffle(deck);
+          G.open = [];
+          G.found = 0;
+          G.pairs = pool.length;
+          G.locked = false;
+        }
+        function renderPics() {
+          stageTitle.textContent = t("games.pics.t");
+          stagePrompt.textContent = t("games.prompt.pics");
+          stageScore.textContent = t("games.pairs", { n: G.found, m: G.pairs });
+          var grid = document.createElement("div");
+          grid.className = "memory-grid";
+          G.deck.forEach(function(card, i) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "mem-card" + (card.done ? " is-done" : "") + (G.open.indexOf(i) > -1 ? " is-open" : "");
+            var face = card.type === "pic"
+              ? '<span class="mem-face mem-back is-pic">' + card.w.emoji + "</span>"
+              : '<span class="mem-face mem-back is-word" dir="rtl" lang="ar">' + escapeHtml(card.w.word) + "</span>";
+            var label = card.type === "pic" ? card.w.en : card.w.word;
+            b.innerHTML = '<span class="mem-inner"><span class="mem-face mem-front">\u061F</span>' + face + "</span>";
+            b.setAttribute("aria-label", card.done || G.open.indexOf(i) > -1 ? label : "card");
+            b.addEventListener("click", function() {
+              memoryPick(i);
+            });
+            grid.appendChild(b);
+          });
+          stageBody.appendChild(grid);
+          if (G.found === G.pairs) note(t("games.done", { n: G.found, m: G.pairs }));
+        }
         function renderGame() {
           if (!G) return;
           stageBody.innerHTML = "";
           stageScore.textContent = "";
+          if (G.kind === "shape") {
+            renderShape();
+            return;
+          }
+          if (G.kind === "sentence") {
+            renderSentence();
+            return;
+          }
+          if (G.kind === "listen") {
+            renderListen();
+            return;
+          }
+          if (G.kind === "pics") {
+            renderPics();
+            return;
+          }
           if (G.kind === "spot") {
             stageTitle.textContent = t("games.spot.t");
             stagePrompt.textContent = t("games.prompt.spot", { L: G.target || "" });
@@ -3360,7 +3848,11 @@
           renderQuran();
           renderBooks();
           prefetchVideos();
-          var gameParam = (new RegExp("[?&]game=(spot|memory|build)").exec(location.search) || [])[1];
+          var kahootJoin = document.getElementById("kahootJoin");
+          var kahootCreate = document.getElementById("kahootCreate");
+          if (kahootJoin) kahootJoin.setAttribute("href", KAHOOT.join);
+          if (kahootCreate) kahootCreate.setAttribute("href", KAHOOT.create);
+          var gameParam = (new RegExp("[?&]game=(spot|memory|build|fatha|shape|sentence|listen|pics)").exec(location.search) || [])[1];
           if (gameParam && state.route === "games") startGame(gameParam);
           var epParam = (new RegExp("[?&]episode=(\\d+)").exec(location.search) || [])[1];
           if (epParam) {
@@ -3458,7 +3950,7 @@
           <svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="11" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 10.5v4M5 12.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="11.5" r="1.2" fill="currentColor"/><circle cx="18" cy="14" r="1.2" fill="currentColor"/></svg>
         </span>
         <h3 data-i18n="home.f.games.t">Games</h3>
-        <p data-i18n="home.f.games.d">Three letter games for the first minutes of a lesson: spotting letters, memory pairs and building words.</p>
+        <p data-i18n="home.f.games.d">Eight games for the first minutes of a lesson: letters and their shapes, memory pairs, building words and sentences, listening, and a Kahoot quiz.</p>
       </a>
       <a class="feature" href="#/whiteboard">
         <span class="feature-icon" aria-hidden="true">
@@ -3585,6 +4077,43 @@
         <p data-i18n="games.fatha.d">Every letter carries a fatha. Find each word and its picture.</p>
         <span class="game-play" data-i18n="games.play">Play</span>
       </button>
+      <button class="game-card" type="button" data-game="shape">
+        <span class="game-tag" data-i18n="games.tag.shapes">Letter shapes</span>
+        <h2 data-i18n="games.shape.t">Letter shapes</h2>
+        <p data-i18n="games.shape.d">A letter shows the shape it takes inside a word. Pick the letter it belongs to.</p>
+        <span class="game-play" data-i18n="games.play">Play</span>
+      </button>
+      <button class="game-card" type="button" data-game="sentence">
+        <span class="game-tag" data-i18n="games.tag.sentence">Sentences</span>
+        <h2 data-i18n="games.sentence.t">Build a sentence</h2>
+        <p data-i18n="games.sentence.d">The words of a short sentence are mixed. Tap them in the right order.</p>
+        <span class="game-play" data-i18n="games.play">Play</span>
+      </button>
+      <button class="game-card" type="button" data-game="listen">
+        <span class="game-tag" data-i18n="games.tag.listen">Listening</span>
+        <h2 data-i18n="games.listen.t">Listen and choose</h2>
+        <p data-i18n="games.listen.d">A letter or a word is read aloud. Tap what you hear.</p>
+        <span class="game-play" data-i18n="games.play">Play</span>
+      </button>
+      <button class="game-card" type="button" data-game="pics">
+        <span class="game-tag" data-i18n="games.tag.pics">Words &amp; pictures</span>
+        <h2 data-i18n="games.pics.t">Words and pictures</h2>
+        <p data-i18n="games.pics.d">Turn the cards and pair every word with its picture.</p>
+        <span class="game-play" data-i18n="games.play">Play</span>
+      </button>
+      <div class="feature kahoot-card">
+        <span class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6l-4 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 10h6M9 13h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </span>
+        <span class="game-tag" data-i18n="games.kahoot.tag">Live quiz</span>
+        <h3 data-i18n="games.kahoot.t">Kahoot</h3>
+        <p data-i18n="games.kahoot.d">A live quiz the whole class joins: the teacher opens the quiz and the pupils enter the game code at kahoot.it.</p>
+        <div class="kahoot-actions">
+          <a class="btn btn-primary" id="kahootJoin" href="https://kahoot.it" target="_blank" rel="noopener" data-i18n="games.kahoot.student">Enter with the code</a>
+          <a class="btn btn-ghost" id="kahootCreate" href="https://create.kahoot.it" target="_blank" rel="noopener" data-i18n="games.kahoot.teacher">Create a quiz</a>
+        </div>
+        <p class="kahoot-note" data-i18n="games.kahoot.note">Pupils open kahoot.it and type the code the teacher shows on the screen.</p>
+      </div>
     </div>
 
     <div class="game-stage" id="gameStage" hidden>
