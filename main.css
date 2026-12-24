@@ -1522,7 +1522,7 @@ html[lang=ar] .teacher-card h2 {
 }
 .game-cards {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
 }
 .game-card {
@@ -1530,15 +1530,44 @@ html[lang=ar] .teacher-card h2 {
   background: #fff;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40%;
+  align-items: center;
+  gap: 16px;
   transition:
     transform .16s ease,
     box-shadow .16s ease,
     border-color .16s ease;
 }
+.game-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.game-art {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--sky-050);
+  color: var(--blue-600);
+}
+.game-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.game-card[data-game="memory"] .game-art { background: var(--pink-050); }
+.game-card[data-game="build"] .game-art { background: #FEF3C7; }
+.game-card[data-game="fatha"] .game-art { background: #DCFCE7; }
+.game-card[data-game="shape"] .game-art { background: #EDE9FE; }
+.game-card[data-game="sentence"] .game-art { background: #CCFBF1; }
+.game-card[data-game="listen"] .game-art { background: #E0F2FE; }
+.game-card[data-game="pics"] .game-art { background: #FCE7F3; }
 .game-card:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-md);
@@ -4258,12 +4287,37 @@ body {
 }
 .kahoot-card {
   grid-column: 1 / -1;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40%;
+  align-items: center;
+  gap: 18px;
 }
 .kahoot-card .game-tag {
   align-self: flex-start;
+}
+.kahoot-card .game-art {
+  width: 100%;
+  max-width: 172px;
+  justify-self: center;
+  background: var(--sky-050);
+  color: var(--blue-600);
+}
+@media (max-width: 760px) {
+  .kahoot-card {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .kahoot-card .game-art {
+    order: -1;
+    max-width: 124px;
+    justify-self: end;
+  }
+  .kahoot-actions {
+    width: 100%;
+  }
+  .kahoot-actions .btn {
+    flex: 1 1 46%;
+  }
 }
 .kahoot-actions {
   display: flex;
@@ -4314,5 +4368,22 @@ body {
   .sentence-word {
     font-size: 21px;
     padding: 9px 13px;
+  }
+}
+
+@media (max-width: 760px) {
+  .game-card {
+    grid-template-columns: minmax(0, 1fr) 38%;
+    padding: 16px;
+    gap: 12px;
+  }
+  .game-card h2 {
+    font-size: 18px;
+  }
+  .game-card p {
+    font-size: 15px;
+  }
+  .game-art {
+    border-radius: 14px;
   }
 }

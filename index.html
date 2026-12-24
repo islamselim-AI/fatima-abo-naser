@@ -34,7 +34,7 @@
            '0 ' + c.toFixed(1) + 'px ' + d.toFixed(1) + 'px rgba(11, 31, 75, ' + (0.07 + 0.03 * f).toFixed(3) + '), ' +
            'inset 0 1px 0 rgba(255, 255, 255, ' + (0.9 + 0.05 * f).toFixed(2) + ')';
   }
-  function cardOf(el) { return el.closest ? el.closest('.feature, .book-card') : null; }
+  function cardOf(el) { return el.closest ? el.closest('.feature, .book-card, .game-card') : null; }
   document.addEventListener('pointermove', function (e) {
     if (reduce.matches || e.pointerType === 'touch') return;
     var el = cardOf(e.target);
@@ -61,7 +61,7 @@
     back(e);
   });
   document.addEventListener('pointerleave', function () {
-    [].forEach.call(document.querySelectorAll('.feature, .book-card'), function (el) {
+    [].forEach.call(document.querySelectorAll('.feature, .book-card, .game-card'), function (el) {
       el.style.transition = SPRING; el.style.transform = ''; el.style.boxShadow = '';
     });
   }, true);

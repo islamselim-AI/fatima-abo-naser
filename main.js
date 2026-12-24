@@ -4049,57 +4049,79 @@
 
     <div class="game-cards">
       <button class="game-card" type="button" data-game="spot">
-        <span class="game-tag" data-i18n="games.tag.letters">Letters</span>
-        <h2 data-i18n="games.spot.t">Spot the letter</h2>
-        <p data-i18n="games.spot.d">One letter is called out. Find it among letters that look almost the same.</p>
-        <span class="game-play" data-i18n="games.play">Play</span>
+        <span class="game-body">
+          <span class="game-tag" data-i18n="games.tag.letters">Letters</span>
+          <h2 data-i18n="games.spot.t">Spot the letter</h2>
+          <p data-i18n="games.spot.d">One letter is called out. Find it among letters that look almost the same.</p>
+          <span class="game-play" data-i18n="games.play">Play</span>
+        </span>
+        <span class="game-art" aria-hidden="true"><img src="game-spot.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
       </button>
       <button class="game-card" type="button" data-game="memory">
-        <span class="game-tag" data-i18n="games.tag.names">Letters &amp; names</span>
-        <h2 data-i18n="games.memory.t">Memory pairs</h2>
-        <p data-i18n="games.memory.d">Turn the cards and pair every Arabic letter with its name.</p>
-        <span class="game-play" data-i18n="games.play">Play</span>
+        <span class="game-body">
+          <span class="game-tag" data-i18n="games.tag.names">Letters &amp; names</span>
+          <h2 data-i18n="games.memory.t">Memory pairs</h2>
+          <p data-i18n="games.memory.d">Turn the cards and pair every Arabic letter with its name.</p>
+          <span class="game-play" data-i18n="games.play">Play</span>
+        </span>
+        <span class="game-art" aria-hidden="true"><img src="game-memory.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
       </button>
       <button class="game-card" type="button" data-game="build">
-        <span class="game-tag" data-i18n="games.tag.words">Reading</span>
-        <h2 data-i18n="games.build.t">Build the word</h2>
-        <p data-i18n="games.build.d">The letters of a word are shuffled. Put them back in order.</p>
-        <span class="game-play" data-i18n="games.play">Play</span>
+        <span class="game-body">
+          <span class="game-tag" data-i18n="games.tag.words">Reading</span>
+          <h2 data-i18n="games.build.t">Build the word</h2>
+          <p data-i18n="games.build.d">The letters of a word are shuffled. Put them back in order.</p>
+          <span class="game-play" data-i18n="games.play">Play</span>
+        </span>
+        <span class="game-art" aria-hidden="true"><img src="game-build.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
       </button>
       <button class="game-card" type="button" data-game="fatha">
-        <span class="game-tag" data-i18n="games.tag.fatha">Words with fatha</span>
-        <h2 data-i18n="games.fatha.t">Words with fatha</h2>
-        <p data-i18n="games.fatha.d">Every letter carries a fatha. Find each word and its picture.</p>
-        <span class="game-play" data-i18n="games.play">Play</span>
+        <span class="game-body">
+          <span class="game-tag" data-i18n="games.tag.fatha">Words with fatha</span>
+          <h2 data-i18n="games.fatha.t">Words with fatha</h2>
+          <p data-i18n="games.fatha.d">Every letter carries a fatha. Find each word and its picture.</p>
+          <span class="game-play" data-i18n="games.play">Play</span>
+        </span>
+        <span class="game-art" aria-hidden="true"><img src="game-fatha.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
       </button>
       <button class="game-card" type="button" data-game="shape">
-        <span class="game-tag" data-i18n="games.tag.shapes">Letter shapes</span>
-        <h2 data-i18n="games.shape.t">Letter shapes</h2>
-        <p data-i18n="games.shape.d">A letter shows the shape it takes inside a word. Pick the letter it belongs to.</p>
-        <span class="game-play" data-i18n="games.play">Play</span>
+        <span class="game-body">
+          <span class="game-tag" data-i18n="games.tag.shapes">Letter shapes</span>
+          <h2 data-i18n="games.shape.t">Letter shapes</h2>
+          <p data-i18n="games.shape.d">A letter shows the shape it takes inside a word. Pick the letter it belongs to.</p>
+          <span class="game-play" data-i18n="games.play">Play</span>
+        </span>
+        <span class="game-art" aria-hidden="true"><img src="game-shape.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
       </button>
       <button class="game-card" type="button" data-game="sentence">
-        <span class="game-tag" data-i18n="games.tag.sentence">Sentences</span>
-        <h2 data-i18n="games.sentence.t">Build a sentence</h2>
-        <p data-i18n="games.sentence.d">The words of a short sentence are mixed. Tap them in the right order.</p>
-        <span class="game-play" data-i18n="games.play">Play</span>
+        <span class="game-body">
+          <span class="game-tag" data-i18n="games.tag.sentence">Sentences</span>
+          <h2 data-i18n="games.sentence.t">Build a sentence</h2>
+          <p data-i18n="games.sentence.d">The words of a short sentence are mixed. Tap them in the right order.</p>
+          <span class="game-play" data-i18n="games.play">Play</span>
+        </span>
+        <span class="game-art" aria-hidden="true"><img src="game-sentence.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
       </button>
       <button class="game-card" type="button" data-game="listen">
-        <span class="game-tag" data-i18n="games.tag.listen">Listening</span>
-        <h2 data-i18n="games.listen.t">Listen and choose</h2>
-        <p data-i18n="games.listen.d">A letter or a word is read aloud. Tap what you hear.</p>
-        <span class="game-play" data-i18n="games.play">Play</span>
+        <span class="game-body">
+          <span class="game-tag" data-i18n="games.tag.listen">Listening</span>
+          <h2 data-i18n="games.listen.t">Listen and choose</h2>
+          <p data-i18n="games.listen.d">A letter or a word is read aloud. Tap what you hear.</p>
+          <span class="game-play" data-i18n="games.play">Play</span>
+        </span>
+        <span class="game-art" aria-hidden="true"><img src="game-listen.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
       </button>
       <button class="game-card" type="button" data-game="pics">
-        <span class="game-tag" data-i18n="games.tag.pics">Words &amp; pictures</span>
-        <h2 data-i18n="games.pics.t">Words and pictures</h2>
-        <p data-i18n="games.pics.d">Turn the cards and pair every word with its picture.</p>
-        <span class="game-play" data-i18n="games.play">Play</span>
+        <span class="game-body">
+          <span class="game-tag" data-i18n="games.tag.pics">Words &amp; pictures</span>
+          <h2 data-i18n="games.pics.t">Words and pictures</h2>
+          <p data-i18n="games.pics.d">Turn the cards and pair every word with its picture.</p>
+          <span class="game-play" data-i18n="games.play">Play</span>
+        </span>
+        <span class="game-art" aria-hidden="true"><img src="game-pics.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
       </button>
       <div class="feature kahoot-card">
-        <span class="feature-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6l-4 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 10h6M9 13h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-        </span>
+        <span class="game-body">
         <span class="game-tag" data-i18n="games.kahoot.tag">Live quiz</span>
         <h3 data-i18n="games.kahoot.t">Kahoot</h3>
         <p data-i18n="games.kahoot.d">A live quiz the whole class joins: the teacher opens the quiz and the pupils enter the game code at kahoot.it.</p>
@@ -4107,13 +4129,8 @@
           <a class="btn btn-primary" id="kahootJoin" href="https://kahoot.it" target="_blank" rel="noopener" data-i18n="games.kahoot.student">Enter with the code</a>
           <a class="btn btn-ghost" id="kahootCreate" href="https://create.kahoot.it" target="_blank" rel="noopener" data-i18n="games.kahoot.teacher">Create a quiz</a>
         </div>
-        <ul class="kahoot-steps">
-          <li><strong data-i18n="games.kahoot.student.t">For the pupil:</strong> <span data-i18n="games.kahoot.student.note">open kahoot.it and type the code the teacher shows on the screen.</span></li>
-          <li><strong data-i18n="games.kahoot.teacher.t">For the teacher:</strong> <span data-i18n="games.kahoot.teacher.note">the create page opens straight away; sign in or make a free account, then start the quiz.</span></li>
-        </ul>
-      </div>
-    </div>
-
+        </span>
+        <span class="game-art" aria-hidden="true"><img src="game-kahoot.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
     <div class="game-stage" id="gameStage" hidden>
       <div class="stage-head">
         <div>
