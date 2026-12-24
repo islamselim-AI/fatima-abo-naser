@@ -318,7 +318,7 @@
           "player.retry": "Try again",
           "videos.lessons.t": "Standalone lesson videos",
           "videos.lessons.d": "Recorded on their own, for one point in the lesson, and watched in any order.",
-          "videos.series.t": "The Khaltu Fatma series",
+          "videos.series.t": "The Khaltu Fatima series",
           "videos.series.d": "The series episodes stay in order on their own page, apart from these lesson videos.",
           "videos.count.one": "1 video",
           "videos.count.many": "{n} videos",
@@ -873,10 +873,10 @@
         var ROUTES = ["home", "videos", "games", "whiteboard", "series", "quran", "books"];
         var PAGE_TITLE = {
           en: {
-            home: "Ust. Fatma Abou Nasser | Arabic & Qur'an",
-            videos: "Explanation videos | Ust. Fatma Abou Nasser",
-            games: "Games | Ust. Fatma Abou Nasser",
-            whiteboard: "Whiteboard | Ust. Fatma Abou Nasser",
+            home: "Ust. Fatima Abo Naser | Arabic & Qur'an",
+            videos: "Explanation videos | Ust. Fatima Abo Naser",
+            games: "Games | Ust. Fatima Abo Naser",
+            whiteboard: "Whiteboard | Ust. Fatima Abo Naser",
             series: "The series | Teacher Fatima Abo Naser",
             quran: "Qur'an pages | Teacher Fatima Abo Naser",
             books: "Books | Teacher Fatima Abo Naser"
@@ -3545,7 +3545,7 @@
         <svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor"/></svg>
       </span>
       <span class="vgroup-link-body">
-        <strong data-i18n="videos.series.t">The Khaltu Fatma series</strong>
+        <strong data-i18n="videos.series.t">The Khaltu Fatima series</strong>
         <small data-i18n="videos.series.d">The series episodes stay in order on their own page, apart from these lesson videos.</small>
       </span>
       <span class="vgroup-go"><span id="vSeriesCount"></span><span class="chev" aria-hidden="true">&#8250;</span></span>
