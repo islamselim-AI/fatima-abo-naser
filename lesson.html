@@ -129,6 +129,9 @@
     border-radius: 6px;
     touch-action: pan-y;
     user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-user-drag: none;
   }
   .stage img.is-zoomed { max-width: none; max-height: none; }
 
@@ -325,6 +328,11 @@
   var zoomOut = document.getElementById("zoomOut");
   var zoomLevel = document.getElementById("zoomLevel");
   var preloads = {};
+
+  /* The page image is not meant to be saved: no right-click / long-press menu and
+     no drag. Zoom, page turning, the jump field and swiping stay untouched. */
+  img.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  img.addEventListener("dragstart", function (e) { e.preventDefault(); });
 
   function book() { return BOOKS[bookId]; }
   function clamp(n) { return Math.max(1, Math.min(book().pages, n)); }
