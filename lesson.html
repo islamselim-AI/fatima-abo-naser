@@ -310,7 +310,8 @@
      image URLs, because archive.org serves the first page for any index past the end. */
   var BOOKS = {
     noor: { title: "نور البيان", archive: "20200405_20200405_0911", pages: 98 },
-    fath: { title: "فتح الرحمن", archive: "1-compressed_202607", pages: 93 },
+    fath: { title: "فتح الرحمن", archive: "1-compressed_202607", pages: 93,
+            source: { label: "نسخة الناشر ↗", url: "https://darolfath.com/store/book/0b617ab5-2d5a-4915-82bb-0f911a2ca678" } },
     baghdadiya: { title: "القاعدة البغدادية", archive: "216-pdf_202105", pages: 74 },
     /* Local book: drop its pages into the repository as aby/001.jpg, aby/002.jpg …
        then set pages to the real count. A book with pages: 0 is not offered. */
@@ -361,8 +362,11 @@
   /* one line under the reader: where the printed book can be found */
   function renderSource() {
     var b = book();
-    if (b.archive) {
-      sourceLink.href = "https://archive.org/details/" + b.archive;
+    var src = b.source;
+    if (!src && b.archive) src = { label: "الكتاب على archive.org ↗", url: "https://archive.org/details/" + b.archive };
+    if (src) {
+      sourceLink.textContent = src.label;
+      sourceLink.href = src.url;
       source.hidden = false;
     } else {
       source.hidden = true;
