@@ -20,5 +20,54 @@
 <body>
 <div id="root"></div>
 <script src="main.js"></script>
+<script>
+/* 3D tilt on the platform cards: follows the pointer, springs back on leave */
+(function () {
+  var MAX = 7;                       /* degrees */
+  var LIFT = -6;                     /* px, hover lift */
+  var SPRING = 'transform .55s cubic-bezier(.34, 1.56, .64, 1), box-shadow .55s ease';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var grid = document.querySelector('.feature-grid');
+  if (!grid || reduce.matches) return;
+  function shadow(f) {
+    var a = 18 + 10 * f, b = 34 + 20 * f, c = 4 + 2 * f, d = 10 + 4 * f;
+    return '0 ' + a.toFixed(1) + 'px ' + b.toFixed(1) + 'px rgba(11, 31, 75, ' + (0.13 + 0.07 * f).toFixed(3) + '), ' +
+           '0 ' + c.toFixed(1) + 'px ' + d.toFixed(1) + 'px rgba(11, 31, 75, ' + (0.07 + 0.03 * f).toFixed(3) + '), ' +
+           'inset 0 1px 0 rgba(255, 255, 255, ' + (0.9 + 0.05 * f).toFixed(2) + ')';
+  }
+  function cardOf(el) { return el.closest ? el.closest('.feature') : null; }
+  grid.addEventListener('pointermove', function (e) {
+    if (reduce.matches || e.pointerType === 'touch') return;
+    var el = cardOf(e.target);
+    if (!el) return;
+    var r = el.getBoundingClientRect();
+    var nx = (e.clientX - r.left) / r.width * 2 - 1;    /* -1 .. 1 */
+    var ny = (e.clientY - r.top) / r.height * 2 - 1;
+    var ry = Math.max(-MAX, Math.min(MAX, nx * MAX));
+    var rx = Math.max(-MAX, Math.min(MAX, -ny * MAX));
+    var f = Math.min(1, (Math.abs(rx) + Math.abs(ry)) / 12);
+    el.style.transition = 'none';
+    el.style.transform = 'perspective(1000px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(' + LIFT + 'px)';
+    el.style.boxShadow = shadow(f);
+  });
+  function back(e) {
+    var el = cardOf(e.target);
+    if (!el) return;
+    el.style.transition = SPRING;
+    el.style.transform = '';
+    el.style.boxShadow = '';
+  }
+  grid.addEventListener('pointerout', function (e) {
+    if (e.relatedTarget && cardOf(e.relatedTarget) === cardOf(e.target)) return;
+    back(e);
+  });
+  grid.addEventListener('pointerleave', function () {
+    [].forEach.call(grid.querySelectorAll('.feature'), function (el) {
+      el.style.transition = SPRING; el.style.transform = ''; el.style.boxShadow = '';
+    });
+  });
+})();
+</script>
+
 </body>
 </html>

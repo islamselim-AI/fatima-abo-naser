@@ -4070,3 +4070,27 @@ body,
 body {
   background: var(--ds-page);
 }
+
+/* ---------- card treatment ported from the personal site (24 Dec 2026) ---------- */
+.feature {
+  border: 0;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #fff 0%, #f8fbff 100%);
+  box-shadow: 0 18px 34px rgba(11, 31, 75, .13), 0 4px 10px rgba(11, 31, 75, .07), inset 0 1px 0 rgba(255, 255, 255, .9);
+  transition: transform .28s cubic-bezier(.22, .61, .36, 1), box-shadow .28s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.feature:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 54px rgba(11, 31, 75, .20), 0 6px 14px rgba(11, 31, 75, .10), inset 0 1px 0 rgba(255, 255, 255, .95);
+}
+/* horizontal gap: 38px desktop, 21-22px below the 1020px breakpoint; row gap unchanged */
+.feature-grid { column-gap: 38px; perspective: 1000px; }
+@media (max-width: 1020px) {
+  .feature-grid { column-gap: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feature { transition: none; }
+  .feature:hover { transform: none; }
+}
