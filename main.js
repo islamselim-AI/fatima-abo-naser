@@ -873,10 +873,10 @@
         var ROUTES = ["home", "videos", "games", "whiteboard", "series", "quran", "books"];
         var PAGE_TITLE = {
           en: {
-            home: "Ust. Fatima Abo Naser | Arabic & Qur'an",
-            videos: "Explanation videos | Ust. Fatima Abo Naser",
-            games: "Games | Ust. Fatima Abo Naser",
-            whiteboard: "Whiteboard | Ust. Fatima Abo Naser",
+            home: "Teacher Fatima Abo Naser | Arabic & Qur'an",
+            videos: "Explanation videos | Teacher Fatima Abo Naser",
+            games: "Games | Teacher Fatima Abo Naser",
+            whiteboard: "Whiteboard | Teacher Fatima Abo Naser",
             series: "The series | Teacher Fatima Abo Naser",
             quran: "Qur'an pages | Teacher Fatima Abo Naser",
             books: "Books | Teacher Fatima Abo Naser"
