@@ -1679,6 +1679,31 @@ html[lang=ar] .game-play::after {
   border-color: var(--pink);
   transform: translateY(-2px);
 }
+/* Four answer colours: a pupil can answer out loud by naming the colour of the square. */
+.letter-tile.tile-c0 {
+  background: #E0F2FE;
+  border-color: #7DD3FC;
+  color: #075985;
+}
+.letter-tile.tile-c1 {
+  background: #FCE7F3;
+  border-color: #F9A8D4;
+  color: #9D174D;
+}
+.letter-tile.tile-c2 {
+  background: #DCFCE7;
+  border-color: #86EFAC;
+  color: #166534;
+}
+.letter-tile.tile-c3 {
+  background: #FEF3C7;
+  border-color: #FCD34D;
+  color: #92400E;
+}
+.letter-tile.tile-c0:hover { border-color: #0EA5E9; }
+.letter-tile.tile-c1:hover { border-color: #EC4899; }
+.letter-tile.tile-c2:hover { border-color: #16A34A; }
+.letter-tile.tile-c3:hover { border-color: #F59E0B; }
 .letter-tile.is-right {
   background: #E7F8F1;
   border-color: var(--ok);
@@ -4246,9 +4271,33 @@ body {
   flex-wrap: wrap;
   margin-top: 4px;
 }
-.kahoot-note {
+.kahoot-steps {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
   font-size: 14.5px;
   color: var(--muted);
+  line-height: 1.55;
+}
+.kahoot-steps li {
+  padding-inline-start: 18px;
+  position: relative;
+}
+.kahoot-steps li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 4px;
+  top: .62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sky);
+}
+.kahoot-steps strong {
+  color: var(--navy);
+  font-weight: 800;
 }
 @media (max-width: 760px) {
   .shape-form {

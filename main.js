@@ -386,7 +386,10 @@
           "games.kahoot.d": "A live quiz the whole class joins: the teacher opens the quiz and the pupils enter the game code at kahoot.it.",
           "games.kahoot.student": "Enter with the code",
           "games.kahoot.teacher": "Create a quiz",
-          "games.kahoot.note": "Pupils open kahoot.it and type the code the teacher shows on the screen.",
+          "games.kahoot.student.t": "For the pupil:",
+          "games.kahoot.student.note": "open kahoot.it and type the code the teacher shows on the screen.",
+          "games.kahoot.teacher.t": "For the teacher:",
+          "games.kahoot.teacher.note": "the create page opens straight away; sign in or make a free account, then start the quiz.",
           "wb.eyebrow": "During the lesson",
           "wb.h1": "Interactive whiteboard",
           "wb.lead": "Write, draw and rub out together. Use a pen, a finger or a stylus. Nothing is saved, so each lesson starts on a clean board.",
@@ -621,7 +624,10 @@
           "games.kahoot.d": "مسابقة مباشرة يشترك فيها الفصل كله: المعلّمة تفتح الكويز، والطلاب يدخلون بكود الحصة على kahoot.it.",
           "games.kahoot.student": "ادخل بالكود",
           "games.kahoot.teacher": "إنشاء كويز",
-          "games.kahoot.note": "الطلاب يفتحون kahoot.it ويكتبون الكود الذي تعرضه المعلّمة على الشاشة.",
+          "games.kahoot.student.t": "للطالب:",
+          "games.kahoot.student.note": "افتح kahoot.it واكتب كود الحصة الذي تعرضه المعلّمة على الشاشة.",
+          "games.kahoot.teacher.t": "للمعلّمة:",
+          "games.kahoot.teacher.note": "صفحة الإنشاء تفتح مباشرة؛ سجّلي الدخول أو أنشئي حسابًا مجانيًا ثم ابدئي الكويز.",
           "wb.eyebrow": "\u062F\u0627\u062E\u0644 \u0627\u0644\u062D\u0635\u0629",
           "wb.h1": "\u0627\u0644\u0633\u0628\u0648\u0631\u0629 \u0627\u0644\u062A\u0641\u0627\u0639\u0644\u064A\u0629",
           "wb.lead": "\u0627\u0643\u062A\u0628 \u0648\u0627\u0631\u0633\u0645 \u0648\u0627\u0645\u0633\u062D \u0645\u0639\u064B\u0627. \u0627\u0633\u062A\u062E\u062F\u0645 \u0627\u0644\u0642\u0644\u0645 \u0623\u0648 \u0627\u0644\u0625\u0635\u0628\u0639 \u0623\u0648 \u0627\u0644\u0642\u0644\u0645 \u0627\u0644\u0631\u0642\u0645\u064A. \u0644\u0627 \u064A\u064F\u062D\u0641\u0638 \u0634\u064A\u0621\u060C \u0641\u0643\u0644 \u062D\u0635\u0629 \u062A\u0628\u062F\u0623 \u0645\u0646 \u0633\u0628\u0648\u0631\u0629 \u0646\u0638\u064A\u0641\u0629.",
@@ -929,13 +935,6 @@
         { word: "\u0648\u064E\u0631\u0652\u062F\u064E\u0629", letters: ["\u0648", "\u0631", "\u062F", "\u0629"], en: "rose", ar: "\u0648\u0631\u062F\u0629", emoji: "\u{1F339}" },
         { word: "\u0639\u064E\u064A\u0652\u0646", letters: ["\u0639", "\u064A", "\u0646"], en: "eye", ar: "\u0639\u064A\u0646", emoji: "\u{1F441}\uFE0F" }
       ];
-      /* Kahoot: one place to change. When the teacher sends her own account or a
-         ready quiz, put that address in create (her quizzes) and, if she has a
-         join link of her own, in join. Everything else picks these up. */
-      var KAHOOT = {
-        join: "https://kahoot.it",
-        create: "https://create.kahoot.it"
-      };
       /* The shape a letter takes inside a word: beginning, middle, end. */
       var SHAPE_LETTERS = [
         { l: "\u0628", f: ["\u0628\u0640", "\u0640\u0628\u0640", "\u0640\u0628"] },
@@ -1577,10 +1576,10 @@
           stageBody.appendChild(box);
           var wrap = document.createElement("div");
           wrap.className = "letter-grid";
-          G.options.forEach(function(letter) {
+          G.options.forEach(function(letter, i) {
             var b = document.createElement("button");
             b.type = "button";
-            b.className = "letter-tile";
+            b.className = "letter-tile tile-c" + (i % 4);
             b.setAttribute("lang", "ar");
             b.textContent = letter;
             b.addEventListener("click", function() {
@@ -1763,10 +1762,10 @@
           if (G.mode === "letter") {
             var wrap = document.createElement("div");
             wrap.className = "letter-grid";
-            G.options.forEach(function(letter) {
+            G.options.forEach(function(letter, i) {
               var b = document.createElement("button");
               b.type = "button";
-              b.className = "letter-tile";
+              b.className = "letter-tile tile-c" + (i % 4);
               b.setAttribute("lang", "ar");
               b.textContent = letter;
               b.addEventListener("click", function() {
@@ -1867,10 +1866,10 @@
             }
             var wrap = document.createElement("div");
             wrap.className = "letter-grid";
-            G.tiles.forEach(function(letter) {
+            G.tiles.forEach(function(letter, i) {
               var b = document.createElement("button");
               b.type = "button";
-              b.className = "letter-tile";
+              b.className = "letter-tile tile-c" + (i % 4);
               b.textContent = letter;
               b.addEventListener("click", function() {
                 spotPick(letter, b);
@@ -3848,10 +3847,6 @@
           renderQuran();
           renderBooks();
           prefetchVideos();
-          var kahootJoin = document.getElementById("kahootJoin");
-          var kahootCreate = document.getElementById("kahootCreate");
-          if (kahootJoin) kahootJoin.setAttribute("href", KAHOOT.join);
-          if (kahootCreate) kahootCreate.setAttribute("href", KAHOOT.create);
           var gameParam = (new RegExp("[?&]game=(spot|memory|build|fatha|shape|sentence|listen|pics)").exec(location.search) || [])[1];
           if (gameParam && state.route === "games") startGame(gameParam);
           var epParam = (new RegExp("[?&]episode=(\\d+)").exec(location.search) || [])[1];
@@ -4112,7 +4107,10 @@
           <a class="btn btn-primary" id="kahootJoin" href="https://kahoot.it" target="_blank" rel="noopener" data-i18n="games.kahoot.student">Enter with the code</a>
           <a class="btn btn-ghost" id="kahootCreate" href="https://create.kahoot.it" target="_blank" rel="noopener" data-i18n="games.kahoot.teacher">Create a quiz</a>
         </div>
-        <p class="kahoot-note" data-i18n="games.kahoot.note">Pupils open kahoot.it and type the code the teacher shows on the screen.</p>
+        <ul class="kahoot-steps">
+          <li><strong data-i18n="games.kahoot.student.t">For the pupil:</strong> <span data-i18n="games.kahoot.student.note">open kahoot.it and type the code the teacher shows on the screen.</span></li>
+          <li><strong data-i18n="games.kahoot.teacher.t">For the teacher:</strong> <span data-i18n="games.kahoot.teacher.note">the create page opens straight away; sign in or make a free account, then start the quiz.</span></li>
+        </ul>
       </div>
     </div>
 
