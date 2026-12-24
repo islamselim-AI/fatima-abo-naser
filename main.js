@@ -1252,6 +1252,9 @@
             holder.style.height = Math.round(h) + "px";
             holder.style.width = Math.round(h * ratio) + "px";
             holder.style.marginInline = "auto";
+            /* The frame now matches the clip, so "cover" never crops the video; it
+               only lets a landscape poster fill this vertical frame while paused. */
+            video.style.objectFit = "cover";
           };
           if (video.readyState >= 1) apply();
           video.addEventListener("loadedmetadata", apply);
