@@ -3480,8 +3480,12 @@ html[lang=ar] .wb-textbox input {
 .book-card {
   display: grid;
   text-decoration: none;
-  grid-template-columns: auto 1fr;
-  gap: 14px;
+  /* title and author on top; page count and buttons on the right, cover on the left */
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "head head"
+    "side cover";
+  gap: 12px 16px;
   align-items: start;
   width: 100%;
   background: #fff;
@@ -3499,22 +3503,59 @@ html[lang=ar] .wb-textbox input {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
 }
+.book-head {
+  grid-area: head;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.book-side {
+  grid-area: side;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+.book-side .book-actions { margin-top: 0; }
 .book-cover {
-  width: 46px;
-  height: 58px;
+  grid-area: cover;
+  align-self: stretch;
+  position: relative;
+  width: 84px;
+  min-height: 132px;
   border-radius: 8px;
+  overflow: hidden;
   display: grid;
   place-items: center;
-  background:
-    linear-gradient(
-      90deg,
-      var(--sky-050),
-      var(--pink-050));
-  color: var(--pink-600);
+  background: linear-gradient(160deg, #ffffff 0%, var(--sky-050) 52%, var(--pink-050) 100%);
+  color: var(--blue-600);
+  border: 1px solid rgba(11, 31, 75, .12);
+  box-shadow: 0 8px 16px rgba(11, 31, 75, .16);
+}
+.book-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to right, rgba(11, 31, 75, .26), rgba(11, 31, 75, 0) 16%);
+}
+[dir="rtl"] .book-cover::after {
+  background: linear-gradient(to left, rgba(11, 31, 75, .26), rgba(11, 31, 75, 0) 16%);
+}
+.book-cover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: top center;
 }
 .book-cover svg {
-  width: 22px;
-  height: 22px;
+  width: 30px;
+  height: 30px;
 }
 .book-body {
   display: flex;

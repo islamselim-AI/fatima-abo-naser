@@ -2915,6 +2915,12 @@
             });
           }
         }
+        /* The cover of each book is page 1 of its published archive.org copy,
+           streamed from archive.org at run time: nothing is hosted here. */
+        function bookCoverUrl(book) {
+          var m = /archive\.org\/details\/([^/?#]+)/.exec(book && book.url || "");
+          return m ? "https://archive.org/download/" + m[1] + "/page/n0_w400.jpg" : "";
+        }
         function renderBooks() {
           renderCourse();
           var grid = document.getElementById("bookGrid");
@@ -2931,7 +2937,7 @@
             b.className = "book-card";
             var bits = [];
             if (book.pages) bits.push(book.pages + " " + (state.lang === "ar" ? "\u0635\u0641\u062D\u0629" : "pages"));
-            b.innerHTML = '<span class="book-cover" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="13" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M17 6h2.5A1.5 1.5 0 0 1 21 7.5v12A1.5 1.5 0 0 1 19.5 21H17" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span class="book-body"><strong>' + escapeHtml(pick(book.title)) + "</strong>" + (book.note ? '<span class="book-note">' + escapeHtml(pick(book.note)) + "</span>" : "") + '<span class="book-foot">' + (bits.length ? '<span class="book-bits">' + escapeHtml(bits.join(" \xB7 ")) + "</span>" : "") + '</span><span class="book-actions"><a class="book-act-open" href="lesson.html?book=' + encodeURIComponent(book.id) + '&page=1">' + escapeHtml(t("books.openHere")) + '</a><a class="book-act-ext" href="' + escapeHtml(book.url || "#") + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(t("books.external")) + " \u2197</a></span></span>";
+            b.innerHTML = '<span class="book-head"><strong>' + escapeHtml(pick(book.title)) + "</strong>" + (book.note ? '<span class="book-note">' + escapeHtml(pick(book.note)) + "</span>" : "") + '</span><span class="book-side">' + (bits.length ? '<span class="book-bits">' + escapeHtml(bits.join(" \xB7 ")) + "</span>" : "") + '<span class="book-actions"><a class="book-act-open" href="lesson.html?book=' + encodeURIComponent(book.id) + '&page=1">' + escapeHtml(t("books.openHere")) + '</a><a class="book-act-ext" href="' + escapeHtml(book.url || "#") + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(t("books.external")) + " \u2197</a></span></span>" + '<span class="book-cover">' + '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="13" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M17 6h2.5A1.5 1.5 0 0 1 21 7.5v12A1.5 1.5 0 0 1 19.5 21H17" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>' + (bookCoverUrl(book) ? '<img class="book-cover-img" src="' + escapeHtml(bookCoverUrl(book)) + '" alt="' + escapeHtml((state.lang === "ar" ? "\u063A\u0644\u0627\u0641 \u0643\u062A\u0627\u0628 " : "Cover of ") + pick(book.title)) + '" loading="lazy" decoding="async" onerror="this.remove()">' : "") + '</span>';
             grid.appendChild(b);
           });
         }
