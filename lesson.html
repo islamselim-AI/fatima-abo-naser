@@ -128,10 +128,8 @@
     object-fit: contain;
     border-radius: 6px;
     touch-action: pan-y;
-    user-select: none;
-    -webkit-user-select: none;
+    /* long-press on a phone must not offer to save the page image */
     -webkit-touch-callout: none;
-    -webkit-user-drag: none;
   }
   .stage img.is-zoomed { max-width: none; max-height: none; }
 
@@ -228,6 +226,21 @@
   }
   .zoom .level:hover { background: none; color: var(--blue-600); }
 
+  .source {
+    flex: 1 1 100%;
+    order: -1;
+    text-align: center;
+    padding-top: 2px;
+    font-size: 14px;
+  }
+  .source a {
+    color: var(--blue-600);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .source a:hover { text-decoration: underline; }
+  .source[hidden] { display: none; }
+
   .jump { display: flex; align-items: center; gap: 10px; font-size: 17px; color: var(--navy-700); }
   .jump input {
     font: inherit;
@@ -263,7 +276,7 @@
 
 <main>
   <div class="stage" id="stage">
-    <img id="page" alt="" draggable="false">
+    <img id="page" alt="">
     <div class="note" id="note">
       <div>
         <span id="noteText">جارٍ تحميل الصفحة…</span>
@@ -286,6 +299,7 @@
     <input id="jump" type="number" inputmode="numeric" min="1" step="1" autocomplete="off">
   </form>
   <button type="button" class="nav-btn" id="prev">السابق</button>
+  <div class="source" id="source" hidden><a id="sourceLink" href="#" target="_blank" rel="noopener">الكتاب على archive.org ↗</a></div>
 </footer>
 
 <script>
@@ -327,12 +341,13 @@
   var zoomIn = document.getElementById("zoomIn");
   var zoomOut = document.getElementById("zoomOut");
   var zoomLevel = document.getElementById("zoomLevel");
+  var source = document.getElementById("source");
+  var sourceLink = document.getElementById("sourceLink");
   var preloads = {};
 
-  /* The page image is not meant to be saved: no right-click / long-press menu and
-     no drag. Zoom, page turning, the jump field and swiping stay untouched. */
+  /* No save menu on the page image (right-click / long-press). Dragging, selecting,
+     zoom, page turning, the jump field and swiping all stay as they were. */
   img.addEventListener("contextmenu", function (e) { e.preventDefault(); });
-  img.addEventListener("dragstart", function (e) { e.preventDefault(); });
 
   function book() { return BOOKS[bookId]; }
   function clamp(n) { return Math.max(1, Math.min(book().pages, n)); }
@@ -341,6 +356,18 @@
     var b = BOOKS[id];
     if (b.local) return b.local + "/" + String(n).padStart(3, "0") + ".jpg";
     return "https://archive.org/download/" + b.archive + "/page/n" + (n - 1) + "_w800.jpg";
+  }
+
+  /* one line under the reader: where the printed book can be found */
+  function renderSource() {
+    var b = book();
+    if (b.archive) {
+      sourceLink.href = "https://archive.org/details/" + b.archive;
+      source.hidden = false;
+    } else {
+      source.hidden = true;
+      sourceLink.removeAttribute("href");
+    }
   }
 
   function syncUrl() {
@@ -411,6 +438,7 @@
       retry.hidden = false;
     };
     img.src = urlFor(bookId, page);
+    renderSource();
     syncUrl();
   }
 
