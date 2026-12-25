@@ -5518,3 +5518,41 @@
     el.innerHTML = '<pre style="padding:24px;color:#b00020;white-space:pre-wrap">' + String(err) + "</pre>";
   });
 })();
+
+/* Games playroom: pointer-driven 3D tilt and lighting (25 Dec 2026) */
+(function () {
+  if (window.__gtTiltBound) return;
+  window.__gtTiltBound = true;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  function bind(card) {
+    if (card.__gtBound) return;
+    card.__gtBound = true;
+    card.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "touch") return;
+      var r = card.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width;
+      var py = (e.clientY - r.top) / r.height;
+      card.style.setProperty("--gt-ry", ((px - .5) * 9).toFixed(2) + "deg");
+      card.style.setProperty("--gt-rx", ((.5 - py) * 7).toFixed(2) + "deg");
+      card.style.setProperty("--gt-mx", (px * 100).toFixed(1) + "%");
+      card.style.setProperty("--gt-my", (py * 100).toFixed(1) + "%");
+    });
+    card.addEventListener("pointerleave", function () {
+      card.style.setProperty("--gt-ry", "0deg");
+      card.style.setProperty("--gt-rx", "0deg");
+      card.style.setProperty("--gt-mx", "50%");
+      card.style.setProperty("--gt-my", "0%");
+    });
+  }
+  function scan() {
+    var cards = document.querySelectorAll(".game-card, .feature.kahoot-card");
+    for (var i = 0; i < cards.length; i++) bind(cards[i]);
+  }
+  var tries = 0;
+  (function waitScan() {
+    if (document.querySelector(".game-card")) { scan(); return; }
+    if (tries++ < 60) setTimeout(waitScan, 200);
+  })();
+  window.addEventListener("hashchange", function () { setTimeout(scan, 80); });
+})();
+
