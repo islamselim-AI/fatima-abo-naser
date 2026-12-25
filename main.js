@@ -31,6 +31,17 @@
       var DATA = {
         videos: [
           {
+            topic: "letters",
+            title: { en: "The letter alif", ar: "\u062D\u0631\u0641 \u0627\u0644\u0623\u0644\u0641" },
+            note: { en: "The alif rises out of the sea and the Arabic letters float around it.", ar: "\u0627\u0644\u0623\u0644\u0641 \u062A\u0638\u0647\u0631 \u0645\u0646 \u0627\u0644\u0628\u062D\u0631\u060C \u0648\u062D\u0631\u0648\u0641 \u0627\u0644\u0639\u0631\u0628\u064A\u0629 \u062A\u0637\u0641\u0648 \u062D\u0648\u0644\u0647\u0627." },
+            badge: { en: "Loops, no sound", ar: "\u0628\u064A\u0644\u0641 \u0645\u0646 \u063A\u064A\u0631 \u0635\u0648\u062A" },
+            duration: "0:07",
+            loop: true,
+            src: "./alif-loop-720.mp4",
+            srcSm: "./alif-loop-540.mp4",
+            poster: "./alif-loop-poster.jpg"
+          },
+          {
             topic: "reading",
             title: { en: "The long vowel waw", ar: "\u0627\u0644\u0645\u062F\u0651 \u0628\u062D\u0631\u0641 \u0627\u0644\u0648\u0627\u0648" },
             note: { en: "Stretching the sound with waw, read slowly and clearly.", ar: "\u0627\u0644\u0645\u062F\u0651 \u0628\u062D\u0631\u0641 \u0627\u0644\u0648\u0627\u0648\u060C \u0645\u0634\u0631\u0648\u062D\u064B\u0627 \u0628\u0647\u062F\u0648\u0621 \u0648\u0648\u0636\u0648\u062D." },
@@ -325,6 +336,12 @@
           "games.eyebrow": "First minutes",
           "games.h1": "Games for young learners",
           "games.lead": "Quick letter games that work on a phone, a tablet or the shared screen. No timer, no score to lose, just practice.",
+          "games.say": "I'm Doly, and I'll show you the way",
+          "games.path.t": "Learning path",
+          "games.path.s1": "Nour al-Bayan foundation",
+          "games.path.s1a": "Level 1: letter names",
+          "games.path.s1b": "Level 2: letter sound with fatha",
+          "games.path.s2": "Advanced Arabic",
           "games.tag.letters": "Letters",
           "games.tag.names": "Letters & names",
           "games.tag.words": "Reading",
@@ -563,6 +580,12 @@
           "games.eyebrow": "\u0623\u0648\u0644 \u0627\u0644\u062F\u0642\u0627\u0626\u0642",
           "games.h1": "\u0623\u0644\u0639\u0627\u0628 \u0644\u0644\u0623\u0637\u0641\u0627\u0644",
           "games.lead": "\u0623\u0644\u0639\u0627\u0628 \u0633\u0631\u064A\u0639\u0629 \u0644\u0644\u062D\u0631\u0648\u0641 \u062A\u0639\u0645\u0644 \u0639\u0644\u0649 \u0627\u0644\u0647\u0627\u062A\u0641 \u0623\u0648 \u0627\u0644\u062C\u0647\u0627\u0632 \u0627\u0644\u0644\u0648\u062D\u064A \u0623\u0648 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0645\u0634\u062A\u0631\u0643\u0629. \u0628\u0644\u0627 \u0645\u0624\u0642\u0651\u062A\u060C \u0648\u0628\u0644\u0627 \u062E\u0633\u0627\u0631\u0629\u060C \u062A\u062F\u0631\u064A\u0628 \u0641\u0642\u0637.",
+          "games.say": "\u0623\u0646\u0627 \u062F\u0648\u0644\u064A\u060C \u0648\u0647\u0648\u0631\u064A\u0643 \u0627\u0644\u0637\u0631\u064A\u0642",
+          "games.path.t": "\u0645\u0633\u0627\u0631 \u0627\u0644\u062A\u0639\u0644\u0651\u0645",
+          "games.path.s1": "\u062A\u0623\u0633\u064A\u0633 \u0646\u0648\u0631 \u0627\u0644\u0628\u064A\u0627\u0646",
+          "games.path.s1a": "\u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0627\u0644\u0623\u0648\u0644: \u0623\u0633\u0645\u0627\u0621 \u0627\u0644\u062D\u0631\u0648\u0641",
+          "games.path.s1b": "\u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0627\u0644\u062B\u0627\u0646\u064A: \u0635\u0648\u062A \u0627\u0644\u062D\u0631\u0641 \u0628\u0627\u0644\u0641\u062A\u062D",
+          "games.path.s2": "\u0644\u063A\u0629 \u0639\u0631\u0628\u064A\u0629 \u0645\u062A\u0642\u062F\u0645\u0629",
           "games.tag.letters": "\u062D\u0631\u0648\u0641",
           "games.tag.names": "\u062D\u0631\u0648\u0641 \u0648\u0623\u0633\u0645\u0627\u0621",
           "games.tag.words": "\u0642\u0631\u0627\u0621\u0629",
@@ -1074,6 +1097,7 @@
             renderSeries();
             renderQuran();
             renderBooks();
+            renderGameMap();
             if (state.game) renderGame();
             resizeCanvas(true);
           }
@@ -1105,6 +1129,69 @@
           showRoute(routeFromHash(), false);
         }
         var VIDEO_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 8.5l6 3.5-6 3.5z" fill="currentColor"/></svg>';
+        /* the eight chests drawn in the games scene (image px, 1280x720), in learning-path order */
+        var SCENE = { w: 1280, h: 720 };
+        var GAME_SPOTS = [
+          { game: "spot", key: "games.spot.t", x: 196, y: 402, lx: 0 },
+          { game: "memory", key: "games.memory.t", x: 371, y: 428, lx: 0 },
+          { game: "build", key: "games.build.t", x: 481, y: 396, lx: 0 },
+          { game: "fatha", key: "games.fatha.t", x: 752, y: 313, lx: 0 },
+          { game: "shape", key: "games.shape.t", x: 872, y: 325, lx: -16 },
+          { game: "sentence", key: "games.sentence.t", x: 958, y: 307, lx: 18 },
+          { game: "listen", key: "games.listen.t", x: 890, y: 510, lx: 0 },
+          { game: "pics", key: "games.pics.t", x: 1037, y: 545, lx: 0 }
+        ];
+        function renderGameMap() {
+          var pins = document.getElementById("ghPins");
+          var legend = document.getElementById("ghLegend");
+          if (!pins || !legend) return;
+          pins.innerHTML = "";
+          legend.innerHTML = "";
+          GAME_SPOTS.forEach(function(g, i) {
+            var pin = document.createElement("button");
+            pin.type = "button";
+            pin.className = "gh-pin";
+            pin.setAttribute("data-game", g.game);
+            pin.innerHTML = "<b>" + (i + 1) + "</b><span" + (g.lx ? ' style="margin-left:' + g.lx + 'px"' : "") + ">" + escapeHtml(t(g.key)) + "</span>";
+            pins.appendChild(pin);
+            var tile = document.createElement("button");
+            tile.type = "button";
+            tile.className = "gh-tile";
+            tile.setAttribute("data-game", g.game);
+            tile.innerHTML = "<b>" + (i + 1) + "</b><span>" + escapeHtml(t(g.key)) + "</span>";
+            legend.appendChild(tile);
+          });
+          placeGameMap();
+        }
+        function placeGameMap() {
+          var scene = document.getElementById("ghScene");
+          var pins = document.getElementById("ghPins");
+          if (!scene || !pins || !pins.children.length) return;
+          var W = scene.clientWidth, H = scene.clientHeight;
+          var mob = window.matchMedia("(max-width:760px)").matches;
+          var sc = mob ? W * 1.28 / SCENE.w : Math.max(W / SCENE.w, H / SCENE.h);
+          var ox = (W - SCENE.w * sc) / 2;
+          var oy = mob ? 0 : (H - SCENE.h * sc) / 2;
+          var els = pins.children;
+          GAME_SPOTS.forEach(function(g, i) {
+            if (!els[i]) return;
+            els[i].style.left = (ox + g.x * sc) + "px";
+            els[i].style.top = (oy + g.y * sc) + "px";
+          });
+          var say = document.getElementById("ghSay");
+          if (say) {
+            if (mob) {
+              say.style.left = "";
+              say.style.top = "";
+            } else {
+              say.style.left = (ox + 612 * sc) + "px";
+              say.style.top = (oy + 372 * sc) + "px";
+            }
+          }
+        }
+        window.addEventListener("resize", function() {
+          placeGameMap();
+        });
         function renderVideos() {
           var grid = document.getElementById("videoGrid");
           var empty = document.getElementById("videoEmpty");
@@ -1116,15 +1203,46 @@
           if (vc) vc.textContent = countLabel(items.length, "videos");
           var sc = document.getElementById("vSeriesCount");
           if (sc) sc.textContent = countLabel(((DATA.series || {}).episodes || []).length, "episodes");
+          grid.querySelectorAll("video").forEach(function(old) {
+            old.pause();
+          });
           grid.innerHTML = "";
           items.forEach(function(v) {
             var card = document.createElement("button");
             card.type = "button";
-            card.className = "video-card";
+            card.className = "video-card" + (v.loop ? " is-loop" : "");
             var thumb = document.createElement("span");
             thumb.className = "video-thumb" + (v.poster ? " has-img" : "");
-            if (v.poster) thumb.style.backgroundImage = 'url("' + assetUrl(v.poster) + '")';
-            thumb.innerHTML = VIDEO_ICON + (v.duration ? '<span class="dur">' + escapeHtml(v.duration) + "</span>" : "");
+            var posterUrl = v.poster ? assetUrl(v.poster) : "";
+            if (posterUrl) thumb.style.backgroundImage = 'url("' + posterUrl + '")';
+            if (v.loop) {
+              var clip = document.createElement("video");
+              clip.muted = true;
+              clip.loop = true;
+              clip.autoplay = true;
+              clip.playsInline = true;
+              clip.preload = "metadata";
+              clip.setAttribute("muted", "");
+              clip.setAttribute("playsinline", "");
+              clip.setAttribute("aria-hidden", "true");
+              clip.tabIndex = -1;
+              if (posterUrl) clip.poster = posterUrl;
+              var small = window.matchMedia && window.matchMedia("(max-width: 760px)").matches;
+              clip.src = assetUrl(small && v.srcSm ? v.srcSm : v.src);
+              thumb.appendChild(clip);
+              var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              if (still) {
+                clip.autoplay = false;
+                thumb.insertAdjacentHTML("beforeend", VIDEO_ICON);
+              } else {
+                var started = clip.play();
+                if (started && started.catch) started.catch(function() {
+                });
+              }
+              thumb.insertAdjacentHTML("beforeend", '<span class="dur">' + escapeHtml(pick(v.badge) || v.duration || "") + "</span>");
+            } else {
+              thumb.innerHTML = VIDEO_ICON + (v.duration ? '<span class="dur">' + escapeHtml(v.duration) + "</span>" : "");
+            }
             var meta = document.createElement("span");
             meta.className = "video-meta";
             meta.innerHTML = "<h3>" + escapeHtml(pick(v.title)) + "</h3>" + (v.note ? "<p>" + escapeHtml(pick(v.note)) + "</p>" : "");
@@ -3818,10 +3936,9 @@
               renderVideos();
             });
           });
-          document.querySelectorAll(".game-card").forEach(function(card) {
-            card.addEventListener("click", function() {
-              startGame(card.getAttribute("data-game"));
-            });
+          document.addEventListener("click", function(e) {
+            var hit = e.target && e.target.closest ? e.target.closest("[data-game]") : null;
+            if (hit && hit.getAttribute("data-game")) startGame(hit.getAttribute("data-game"));
           });
           document.getElementById("gameClose").addEventListener("click", function() {
             stage.hidden = true;
@@ -3886,6 +4003,7 @@
           renderSeries();
           renderQuran();
           renderBooks();
+          renderGameMap();
           prefetchVideos();
           var gameParam = (new RegExp("[?&]game=(spot|memory|build|fatha|shape|sentence|listen|pics)").exec(location.search) || [])[1];
           if (gameParam && state.route === "games") startGame(gameParam);
@@ -4085,88 +4203,39 @@
   </section>
 
 <!-- ================= GAMES ================= -->
-<section class="page" data-page="games">
+<section class="page page-games" data-page="games">
   <div class="wrap">
-    <header class="page-head">
-      <p class="eyebrow" data-i18n="games.eyebrow">First minutes</p>
-      <h1 data-i18n="games.h1">Games for young learners</h1>
-      <p class="lead" data-i18n="games.lead">Quick letter games that work on a phone, a tablet or the shared screen. No timer, no score to lose, just practice.</p>
-    </header>
+      </div>
 
+  <div class="games-hero">
+    <div class="gh-head">
+      <div class="wrap">
+        <p class="eyebrow" data-i18n="games.eyebrow">First minutes</p>
+        <h1 data-i18n="games.h1">Games for young learners</h1>
+        <p class="lead" data-i18n="games.lead">Quick letter games that work on a phone, a tablet or the shared screen. No timer, no score to lose, just practice.</p>
+      </div>
+    </div>
+    <div class="gh-scene" id="ghScene">
+      <div class="gh-veil" aria-hidden="true"></div>
+      <div class="gh-pins" id="ghPins"></div>
+      <div class="gh-say" id="ghSay"><span data-i18n="games.say">I'm Doly, and I'll show you the way</span></div>
+    </div>
+    <div class="gh-legend" id="ghLegend"></div>
+    <div class="gh-path">
+      <div class="gh-path-in">
+        <span class="gh-path-t" data-i18n="games.path.t">Learning path</span>
+        <span class="gh-step on"><b>1</b><span data-i18n="games.path.s1">Nour al-Bayan foundation</span></span>
+        <span class="gh-step"><i data-i18n="games.path.s1a">Level 1: letter names</i></span>
+        <span class="gh-step"><i data-i18n="games.path.s1b">Level 2: letter sound with fatha</i></span>
+        <span class="gh-step"><b>2</b><i data-i18n="games.path.s2">Advanced Arabic</i></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
     <div class="game-cards">
-      <button class="game-card" type="button" data-game="spot">
-        <span class="game-body">
-          <span class="game-tag" data-i18n="games.tag.letters">Letters</span>
-          <h2 data-i18n="games.spot.t">Spot the letter</h2>
-          <p data-i18n="games.spot.d">One letter is called out. Find it among letters that look almost the same.</p>
-          <span class="game-play" data-i18n="games.play">Play</span>
-        </span>
-        <span class="game-art" aria-hidden="true"><img src="game-spot.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
-      </button>
-      <button class="game-card" type="button" data-game="memory">
-        <span class="game-body">
-          <span class="game-tag" data-i18n="games.tag.names">Letters &amp; names</span>
-          <h2 data-i18n="games.memory.t">Memory pairs</h2>
-          <p data-i18n="games.memory.d">Turn the cards and pair every Arabic letter with its name.</p>
-          <span class="game-play" data-i18n="games.play">Play</span>
-        </span>
-        <span class="game-art" aria-hidden="true"><img src="game-memory.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
-      </button>
-      <button class="game-card" type="button" data-game="build">
-        <span class="game-body">
-          <span class="game-tag" data-i18n="games.tag.words">Reading</span>
-          <h2 data-i18n="games.build.t">Build the word</h2>
-          <p data-i18n="games.build.d">The letters of a word are shuffled. Put them back in order.</p>
-          <span class="game-play" data-i18n="games.play">Play</span>
-        </span>
-        <span class="game-art" aria-hidden="true"><img src="game-build.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
-      </button>
-      <button class="game-card" type="button" data-game="fatha">
-        <span class="game-body">
-          <span class="game-tag" data-i18n="games.tag.fatha">Words with fatha</span>
-          <h2 data-i18n="games.fatha.t">Words with fatha</h2>
-          <p data-i18n="games.fatha.d">Every letter carries a fatha. Find each word and its picture.</p>
-          <span class="game-play" data-i18n="games.play">Play</span>
-        </span>
-        <span class="game-art" aria-hidden="true"><img src="game-fatha.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
-      </button>
-      <button class="game-card" type="button" data-game="shape">
-        <span class="game-body">
-          <span class="game-tag" data-i18n="games.tag.shapes">Letter shapes</span>
-          <h2 data-i18n="games.shape.t">Letter shapes</h2>
-          <p data-i18n="games.shape.d">A letter shows the shape it takes inside a word. Pick the letter it belongs to.</p>
-          <span class="game-play" data-i18n="games.play">Play</span>
-        </span>
-        <span class="game-art" aria-hidden="true"><img src="game-shape.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
-      </button>
-      <button class="game-card" type="button" data-game="sentence">
-        <span class="game-body">
-          <span class="game-tag" data-i18n="games.tag.sentence">Sentences</span>
-          <h2 data-i18n="games.sentence.t">Build a sentence</h2>
-          <p data-i18n="games.sentence.d">The words of a short sentence are mixed. Tap them in the right order.</p>
-          <span class="game-play" data-i18n="games.play">Play</span>
-        </span>
-        <span class="game-art" aria-hidden="true"><img src="game-sentence.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
-      </button>
-      <button class="game-card" type="button" data-game="listen">
-        <span class="game-body">
-          <span class="game-tag" data-i18n="games.tag.listen">Listening</span>
-          <h2 data-i18n="games.listen.t">Listen and choose</h2>
-          <p data-i18n="games.listen.d">A letter or a word is read aloud. Tap what you hear.</p>
-          <span class="game-play" data-i18n="games.play">Play</span>
-        </span>
-        <span class="game-art" aria-hidden="true"><img src="game-listen.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
-      </button>
-      <button class="game-card" type="button" data-game="pics">
-        <span class="game-body">
-          <span class="game-tag" data-i18n="games.tag.pics">Words &amp; pictures</span>
-          <h2 data-i18n="games.pics.t">Words and pictures</h2>
-          <p data-i18n="games.pics.d">Turn the cards and pair every word with its picture.</p>
-          <span class="game-play" data-i18n="games.play">Play</span>
-        </span>
-        <span class="game-art" aria-hidden="true"><img src="game-pics.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
-      </button>
       <div class="feature kahoot-card">
+        <span class="gt-deco" aria-hidden="true"><span class="gt-glow"></span><span class="gt-shadow"></span><span class="gt-spark s1"></span><span class="gt-spark s2"></span><span class="gt-spark s3"></span><span class="gt-cube"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></span></span>
         <span class="game-body">
         <span class="game-tag" data-i18n="games.kahoot.tag">Live quiz</span>
         <h3 data-i18n="games.kahoot.t">Kahoot</h3>
@@ -4177,6 +4246,9 @@
         </div>
         </span>
         <span class="game-art" aria-hidden="true"><img src="game-kahoot.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+      </div>
+    </div>
+
     <div class="game-stage" id="gameStage" hidden>
       <div class="stage-head">
         <div>
