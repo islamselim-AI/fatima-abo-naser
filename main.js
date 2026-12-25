@@ -1135,9 +1135,9 @@
           { game: "spot", key: "games.spot.t", x: 196, y: 402, lx: 0 },
           { game: "memory", key: "games.memory.t", x: 371, y: 428, lx: 0 },
           { game: "build", key: "games.build.t", x: 481, y: 396, lx: 0 },
-          { game: "fatha", key: "games.fatha.t", x: 752, y: 313, lx: 0 },
-          { game: "shape", key: "games.shape.t", x: 872, y: 325, lx: -16 },
-          { game: "sentence", key: "games.sentence.t", x: 958, y: 307, lx: 18 },
+          { game: "fatha", key: "games.fatha.t", x: 752, y: 313, lx: 10 },
+          { game: "shape", key: "games.shape.t", x: 872, y: 325, lx: 0, ly: -104 },
+          { game: "sentence", key: "games.sentence.t", x: 958, y: 307, lx: 40 },
           { game: "listen", key: "games.listen.t", x: 890, y: 510, lx: 0 },
           { game: "pics", key: "games.pics.t", x: 1037, y: 545, lx: 0 }
         ];
@@ -1147,12 +1147,20 @@
           if (!pins || !legend) return;
           pins.innerHTML = "";
           legend.innerHTML = "";
+          /* the numbers read from the right in Arabic and from the left in English */
+          var spots = state.lang === "ar" ? GAME_SPOTS.slice().reverse() : GAME_SPOTS.slice();
           GAME_SPOTS.forEach(function(g, i) {
+            var s = spots[i] || g;
             var pin = document.createElement("button");
             pin.type = "button";
             pin.className = "gh-pin";
             pin.setAttribute("data-game", g.game);
-            pin.innerHTML = "<b>" + (i + 1) + "</b><span" + (g.lx ? ' style="margin-left:' + g.lx + 'px"' : "") + ">" + escapeHtml(t(g.key)) + "</span>";
+            pin.setAttribute("data-x", s.x);
+            pin.setAttribute("data-y", s.y);
+            var st = [];
+            if (s.lx) st.push("margin-left:" + s.lx + "px");
+            if (s.ly) st.push("top:calc(60px + " + s.ly + "px)");
+            pin.innerHTML = "<b>" + (i + 1) + "</b><span" + (st.length ? ' style="' + st.join(";") + '"' : "") + ">" + escapeHtml(t(g.key)) + "</span>";
             pins.appendChild(pin);
             var tile = document.createElement("button");
             tile.type = "button";
@@ -1169,23 +1177,25 @@
           if (!scene || !pins || !pins.children.length) return;
           var W = scene.clientWidth, H = scene.clientHeight;
           var mob = window.matchMedia("(max-width:760px)").matches;
-          var sc = mob ? W * 1.28 / SCENE.w : Math.max(W / SCENE.w, H / SCENE.h);
+          var sc = Math.max(W / SCENE.w, H / SCENE.h);
           var ox = (W - SCENE.w * sc) / 2;
-          var oy = mob ? 0 : (H - SCENE.h * sc) / 2;
+          var oy = (H - SCENE.h * sc) / 2;
           var els = pins.children;
-          GAME_SPOTS.forEach(function(g, i) {
-            if (!els[i]) return;
-            els[i].style.left = (ox + g.x * sc) + "px";
-            els[i].style.top = (oy + g.y * sc) + "px";
-          });
+          for (var i = 0; i < els.length; i++) {
+            var gx = parseFloat(els[i].getAttribute("data-x"));
+            var gy = parseFloat(els[i].getAttribute("data-y"));
+            if (isNaN(gx) || isNaN(gy)) continue;
+            els[i].style.left = (ox + gx * sc) + "px";
+            els[i].style.top = (oy + gy * sc) + "px";
+          }
           var say = document.getElementById("ghSay");
           if (say) {
             if (mob) {
               say.style.left = "";
               say.style.top = "";
             } else {
-              say.style.left = (ox + 612 * sc) + "px";
-              say.style.top = (oy + 372 * sc) + "px";
+              say.style.left = (ox + 520 * sc) + "px";
+              say.style.top = (oy + 330 * sc) + "px";
             }
           }
         }
@@ -4204,9 +4214,6 @@
 
 <!-- ================= GAMES ================= -->
 <section class="page page-games" data-page="games">
-  <div class="wrap">
-      </div>
-
   <div class="games-hero">
     <div class="gh-head">
       <div class="wrap">
@@ -4233,22 +4240,6 @@
   </div>
 
   <div class="wrap">
-    <div class="game-cards">
-      <div class="feature kahoot-card">
-        <span class="gt-deco" aria-hidden="true"><span class="gt-glow"></span><span class="gt-shadow"></span><span class="gt-spark s1"></span><span class="gt-spark s2"></span><span class="gt-spark s3"></span><span class="gt-cube"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></span></span>
-        <span class="game-body">
-        <span class="game-tag" data-i18n="games.kahoot.tag">Live quiz</span>
-        <h3 data-i18n="games.kahoot.t">Kahoot</h3>
-        <p data-i18n="games.kahoot.d">A live quiz the whole class joins: the teacher opens the quiz and the pupils enter the game code at kahoot.it.</p>
-        <div class="kahoot-actions">
-          <a class="btn btn-primary" id="kahootJoin" href="https://kahoot.it" target="_blank" rel="noopener" data-i18n="games.kahoot.student">Enter with the code</a>
-          <a class="btn btn-ghost" id="kahootCreate" href="https://create.kahoot.it" target="_blank" rel="noopener" data-i18n="games.kahoot.teacher">Create a quiz</a>
-        </div>
-        </span>
-        <span class="game-art" aria-hidden="true"><img src="game-kahoot.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
-      </div>
-    </div>
-
     <div class="game-stage" id="gameStage" hidden>
       <div class="stage-head">
         <div>
@@ -4266,6 +4257,23 @@
       <div class="stage-body" id="gameBody"></div>
       <p class="stage-note" id="gameNote" aria-live="polite"></p>
     </div>
+
+    <div class="game-cards">
+      <div class="feature kahoot-card">
+        <span class="game-body">
+        <span class="game-tag" data-i18n="games.kahoot.tag">Live quiz</span>
+        <h3 data-i18n="games.kahoot.t">Kahoot</h3>
+        <p data-i18n="games.kahoot.d">A live quiz the whole class joins: the teacher opens the quiz and the pupils enter the game code at kahoot.it.</p>
+        <div class="kahoot-actions">
+          <a class="btn btn-primary" id="kahootJoin" href="https://kahoot.it" target="_blank" rel="noopener" data-i18n="games.kahoot.student">Enter with the code</a>
+          <a class="btn btn-ghost" id="kahootCreate" href="https://create.kahoot.it" target="_blank" rel="noopener" data-i18n="games.kahoot.teacher">Create a quiz</a>
+        </div>
+        </span>
+        <span class="game-art" aria-hidden="true"><img src="game-kahoot.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+      </div>
+    </div>
+
+
   </div>
 </section>
 
