@@ -4,7 +4,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("PWNICP73.woff2") format("woff2");
+  src: url("../fonts/PWNICP73.woff2") format("woff2");
   unicode-range:
     U+0600-06FF,
     U+0750-077F,
@@ -63,7 +63,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("MOGPTU57.woff2") format("woff2");
+  src: url("../fonts/MOGPTU57.woff2") format("woff2");
   unicode-range:
     U+0100-02BA,
     U+02BD-02C5,
@@ -88,7 +88,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("KQSTBPVI.woff2") format("woff2");
+  src: url("../fonts/KQSTBPVI.woff2") format("woff2");
   unicode-range:
     U+0000-00FF,
     U+0131,
@@ -115,7 +115,7 @@
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("PWNICP73.woff2") format("woff2");
+  src: url("../fonts/PWNICP73.woff2") format("woff2");
   unicode-range:
     U+0600-06FF,
     U+0750-077F,
@@ -174,7 +174,7 @@
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("MOGPTU57.woff2") format("woff2");
+  src: url("../fonts/MOGPTU57.woff2") format("woff2");
   unicode-range:
     U+0100-02BA,
     U+02BD-02C5,
@@ -199,7 +199,7 @@
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("KQSTBPVI.woff2") format("woff2");
+  src: url("../fonts/KQSTBPVI.woff2") format("woff2");
   unicode-range:
     U+0000-00FF,
     U+0131,
@@ -226,7 +226,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("PWNICP73.woff2") format("woff2");
+  src: url("../fonts/PWNICP73.woff2") format("woff2");
   unicode-range:
     U+0600-06FF,
     U+0750-077F,
@@ -285,7 +285,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("MOGPTU57.woff2") format("woff2");
+  src: url("../fonts/MOGPTU57.woff2") format("woff2");
   unicode-range:
     U+0100-02BA,
     U+02BD-02C5,
@@ -310,7 +310,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("KQSTBPVI.woff2") format("woff2");
+  src: url("../fonts/KQSTBPVI.woff2") format("woff2");
   unicode-range:
     U+0000-00FF,
     U+0131,
@@ -337,7 +337,7 @@
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url("PWNICP73.woff2") format("woff2");
+  src: url("../fonts/PWNICP73.woff2") format("woff2");
   unicode-range:
     U+0600-06FF,
     U+0750-077F,
@@ -396,7 +396,7 @@
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url("MOGPTU57.woff2") format("woff2");
+  src: url("../fonts/MOGPTU57.woff2") format("woff2");
   unicode-range:
     U+0100-02BA,
     U+02BD-02C5,
@@ -421,7 +421,7 @@
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url("KQSTBPVI.woff2") format("woff2");
+  src: url("../fonts/KQSTBPVI.woff2") format("woff2");
   unicode-range:
     U+0000-00FF,
     U+0131,
@@ -448,7 +448,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("JQUONSEA.woff2") format("woff2");
+  src: url("../fonts/JQUONSEA.woff2") format("woff2");
   unicode-range:
     U+0460-052F,
     U+1C80-1C8A,
@@ -462,7 +462,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("TOS5SH3L.woff2") format("woff2");
+  src: url("../fonts/TOS5SH3L.woff2") format("woff2");
   unicode-range:
     U+0102-0103,
     U+0110-0111,
@@ -483,7 +483,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("UBEBQO7H.woff2") format("woff2");
+  src: url("../fonts/UBEBQO7H.woff2") format("woff2");
   unicode-range:
     U+0100-02BA,
     U+02BD-02C5,
@@ -508,7 +508,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("XZSBT77D.woff2") format("woff2");
+  src: url("../fonts/XZSBT77D.woff2") format("woff2");
   unicode-range:
     U+0000-00FF,
     U+0131,
@@ -535,7 +535,7 @@
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("JQUONSEA.woff2") format("woff2");
+  src: url("../fonts/JQUONSEA.woff2") format("woff2");
   unicode-range:
     U+0460-052F,
     U+1C80-1C8A,
@@ -549,7 +549,7 @@
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("TOS5SH3L.woff2") format("woff2");
+  src: url("../fonts/TOS5SH3L.woff2") format("woff2");
   unicode-range:
     U+0102-0103,
     U+0110-0111,
@@ -570,7 +570,7 @@
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("UBEBQO7H.woff2") format("woff2");
+  src: url("../fonts/UBEBQO7H.woff2") format("woff2");
   unicode-range:
     U+0100-02BA,
     U+02BD-02C5,
@@ -595,7 +595,7 @@
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("XZSBT77D.woff2") format("woff2");
+  src: url("../fonts/XZSBT77D.woff2") format("woff2");
   unicode-range:
     U+0000-00FF,
     U+0131,
@@ -622,7 +622,7 @@
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("JQUONSEA.woff2") format("woff2");
+  src: url("../fonts/JQUONSEA.woff2") format("woff2");
   unicode-range:
     U+0460-052F,
     U+1C80-1C8A,
@@ -636,7 +636,7 @@
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("TOS5SH3L.woff2") format("woff2");
+  src: url("../fonts/TOS5SH3L.woff2") format("woff2");
   unicode-range:
     U+0102-0103,
     U+0110-0111,
@@ -657,7 +657,7 @@
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("UBEBQO7H.woff2") format("woff2");
+  src: url("../fonts/UBEBQO7H.woff2") format("woff2");
   unicode-range:
     U+0100-02BA,
     U+02BD-02C5,
@@ -682,7 +682,7 @@
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("XZSBT77D.woff2") format("woff2");
+  src: url("../fonts/XZSBT77D.woff2") format("woff2");
   unicode-range:
     U+0000-00FF,
     U+0131,
@@ -709,7 +709,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("JQUONSEA.woff2") format("woff2");
+  src: url("../fonts/JQUONSEA.woff2") format("woff2");
   unicode-range:
     U+0460-052F,
     U+1C80-1C8A,
@@ -723,7 +723,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("TOS5SH3L.woff2") format("woff2");
+  src: url("../fonts/TOS5SH3L.woff2") format("woff2");
   unicode-range:
     U+0102-0103,
     U+0110-0111,
@@ -744,7 +744,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("UBEBQO7H.woff2") format("woff2");
+  src: url("../fonts/UBEBQO7H.woff2") format("woff2");
   unicode-range:
     U+0100-02BA,
     U+02BD-02C5,
@@ -769,7 +769,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("XZSBT77D.woff2") format("woff2");
+  src: url("../fonts/XZSBT77D.woff2") format("woff2");
   unicode-range:
     U+0000-00FF,
     U+0131,
@@ -796,7 +796,7 @@
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url("JQUONSEA.woff2") format("woff2");
+  src: url("../fonts/JQUONSEA.woff2") format("woff2");
   unicode-range:
     U+0460-052F,
     U+1C80-1C8A,
@@ -810,7 +810,7 @@
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url("TOS5SH3L.woff2") format("woff2");
+  src: url("../fonts/TOS5SH3L.woff2") format("woff2");
   unicode-range:
     U+0102-0103,
     U+0110-0111,
@@ -831,7 +831,7 @@
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url("UBEBQO7H.woff2") format("woff2");
+  src: url("../fonts/UBEBQO7H.woff2") format("woff2");
   unicode-range:
     U+0100-02BA,
     U+02BD-02C5,
@@ -856,7 +856,7 @@
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url("XZSBT77D.woff2") format("woff2");
+  src: url("../fonts/XZSBT77D.woff2") format("woff2");
   unicode-range:
     U+0000-00FF,
     U+0131,
@@ -4507,7 +4507,7 @@ body {
   position: relative;
   overflow: hidden;
   height: clamp(360px, min(calc(100vh - var(--head-h)), calc(100vw * 0.5625 + 60px)), 1100px);
-  background: #54a4e3 url(games-scene.jpg) center bottom / 100% auto no-repeat;
+  background: #54a4e3 url(../images/games-scene.jpg) center bottom / 100% auto no-repeat;
 }
 .gh-veil {
   position: absolute;

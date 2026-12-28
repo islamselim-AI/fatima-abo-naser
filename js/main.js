@@ -37,9 +37,9 @@
             badge: { en: "Loops, no sound", ar: "\u0628\u064A\u0644\u0641 \u0645\u0646 \u063A\u064A\u0631 \u0635\u0648\u062A" },
             duration: "0:07",
             loop: true,
-            src: "./alif-loop-720.mp4",
-            srcSm: "./alif-loop-540.mp4",
-            poster: "./alif-loop-poster.jpg"
+            src: "videos/alif-loop-720.mp4",
+            srcSm: "videos/alif-loop-540.mp4",
+            poster: "images/alif-loop-poster.jpg"
           },
           {
             topic: "reading",
@@ -3111,7 +3111,7 @@
             b.className = "book-card";
             var bits = [];
             if (book.pages) bits.push(book.pages + " " + (state.lang === "ar" ? "\u0635\u0641\u062D\u0629" : "pages"));
-            b.innerHTML = '<span class="book-head"><strong>' + escapeHtml(pick(book.title)) + "</strong>" + (book.note ? '<span class="book-note">' + escapeHtml(pick(book.note)) + "</span>" : "") + '</span><span class="book-side">' + (bits.length ? '<span class="book-bits">' + escapeHtml(bits.join(" \xB7 ")) + "</span>" : "") + '<span class="book-actions"><a class="book-act-open" href="lesson.html?book=' + encodeURIComponent(book.id) + '&page=1">' + escapeHtml(t("books.openHere")) + '</a><a class="book-act-ext" href="' + escapeHtml(book.url || "#") + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(t("books.external")) + " \u2197</a></span></span>" + '<span class="book-cover">' + '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="13" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M17 6h2.5A1.5 1.5 0 0 1 21 7.5v12A1.5 1.5 0 0 1 19.5 21H17" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>' + (bookCoverUrl(book) ? '<img class="book-cover-img" src="' + escapeHtml(bookCoverUrl(book)) + '" alt="' + escapeHtml((state.lang === "ar" ? "\u063A\u0644\u0627\u0641 \u0643\u062A\u0627\u0628 " : "Cover of ") + pick(book.title)) + '" loading="lazy" decoding="async" onerror="this.remove()">' : "") + '</span>';
+            b.innerHTML = '<span class="book-head"><strong>' + escapeHtml(pick(book.title)) + "</strong>" + (book.note ? '<span class="book-note">' + escapeHtml(pick(book.note)) + "</span>" : "") + '</span><span class="book-side">' + (bits.length ? '<span class="book-bits">' + escapeHtml(bits.join(" \xB7 ")) + "</span>" : "") + '<span class="book-actions"><a class="book-act-open" href="html/lesson.html?book=' + encodeURIComponent(book.id) + '&page=1">' + escapeHtml(t("books.openHere")) + '</a><a class="book-act-ext" href="' + escapeHtml(book.url || "#") + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(t("books.external")) + " \u2197</a></span></span>" + '<span class="book-cover">' + '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="13" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M17 6h2.5A1.5 1.5 0 0 1 21 7.5v12A1.5 1.5 0 0 1 19.5 21H17" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>' + (bookCoverUrl(book) ? '<img class="book-cover-img" src="' + escapeHtml(bookCoverUrl(book)) + '" alt="' + escapeHtml((state.lang === "ar" ? "\u063A\u0644\u0627\u0641 \u0643\u062A\u0627\u0628 " : "Cover of ") + pick(book.title)) + '" loading="lazy" decoding="async" onerror="this.remove()">' : "") + '</span>';
             grid.appendChild(b);
           });
         }
@@ -4119,7 +4119,7 @@
         </span>
         <h3 data-i18n="home.f.videos.t">Videos</h3>
         <p data-i18n="home.f.videos.d">Explanation clips used during lessons, sorted by topic and ready to play when the lesson reaches them.</p>
-        <span class="feature-art" aria-hidden="true"><img src="home-videos.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+        <span class="feature-art" aria-hidden="true"><img src="images/home-videos.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
       </a>
       <a class="feature" href="#/games">
         <span class="feature-icon" aria-hidden="true">
@@ -4127,7 +4127,7 @@
         </span>
         <h3 data-i18n="home.f.games.t">Games</h3>
         <p data-i18n="home.f.games.d">Eight games for the first minutes of a lesson: letters and their shapes, memory pairs, building words and sentences, listening, and a Kahoot quiz.</p>
-        <span class="feature-art" aria-hidden="true"><img src="home-games.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+        <span class="feature-art" aria-hidden="true"><img src="images/home-games.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
       </a>
       <a class="feature" href="#/whiteboard">
         <span class="feature-icon" aria-hidden="true">
@@ -4135,7 +4135,7 @@
         </span>
         <h3 data-i18n="home.f.wb.t">Whiteboard</h3>
         <p data-i18n="home.f.wb.d">A shared board for writing letters, joining words and marking the verse being memorised.</p>
-        <span class="feature-art" aria-hidden="true"><img src="home-whiteboard.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+        <span class="feature-art" aria-hidden="true"><img src="images/home-whiteboard.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
       </a>
       <a class="feature" href="#/series">
         <span class="feature-icon" aria-hidden="true">
@@ -4143,7 +4143,7 @@
         </span>
         <h3 data-i18n="home.f.series.t">Series</h3>
         <p data-i18n="home.f.series.d">A full series in order, episode by episode, for students who follow along between lessons.</p>
-        <span class="feature-art" aria-hidden="true"><img src="home-series.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+        <span class="feature-art" aria-hidden="true"><img src="images/home-series.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
       </a>
       <a class="feature" href="#/quran">
         <span class="feature-icon" aria-hidden="true">
@@ -4151,7 +4151,7 @@
         </span>
         <h3 data-i18n="home.f.quran.t">Qur'an pages</h3>
         <p data-i18n="home.f.quran.d">Coloured tajweed pages that turn quickly while a student recites.</p>
-        <span class="feature-art" aria-hidden="true"><img src="home-quran.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+        <span class="feature-art" aria-hidden="true"><img src="images/home-quran.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
       </a>
       <a class="feature" href="#/books">
         <span class="feature-icon" aria-hidden="true">
@@ -4159,7 +4159,7 @@
         </span>
         <h3 data-i18n="home.f.books.t">Books</h3>
         <p data-i18n="home.f.books.d">Books we teach from, each linking to a published copy students can open.</p>
-        <span class="feature-art" aria-hidden="true"><img src="home-books.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+        <span class="feature-art" aria-hidden="true"><img src="images/home-books.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
       </a>
     </div>
 
@@ -4273,7 +4273,7 @@
           <a class="btn btn-ghost" id="kahootCreate" href="https://create.kahoot.it" target="_blank" rel="noopener" data-i18n="games.kahoot.teacher">Create a quiz</a>
         </div>
         </span>
-        <span class="game-art" aria-hidden="true"><img src="game-kahoot.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+        <span class="game-art" aria-hidden="true"><img src="images/game-kahoot.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
       </div>
     </div>
 
@@ -4578,54 +4578,54 @@
 `;
 
   // src/site/videos/series-01-welcome-poster.jpg
-  var series_01_welcome_poster_default = "./FVLYEC4Z.jpg";
+  var series_01_welcome_poster_default = "images/FVLYEC4Z.jpg";
 
   // src/site/videos/series-01-welcome.mp4
-  var series_01_welcome_default = "./U2V2CV3X.mp4";
+  var series_01_welcome_default = "videos/U2V2CV3X.mp4";
 
 
 
   // src/site/videos/series-03-basmala-poster.jpg
-  var series_03_basmala_poster_default = "./GPA4VQ2I.jpg";
+  var series_03_basmala_poster_default = "images/GPA4VQ2I.jpg";
 
   // src/site/videos/series-03-basmala.mp4
-  var series_03_basmala_default = "./QQH6W7TV.mp4";
+  var series_03_basmala_default = "videos/QQH6W7TV.mp4";
 
   // src/site/videos/series-04-ikhlas-poster.jpg
-  var series_04_ikhlas_poster_default = "./27O2EVZ7.jpg";
+  var series_04_ikhlas_poster_default = "images/27O2EVZ7.jpg";
 
   // src/site/videos/series-04-ikhlas.mp4
-  var series_04_ikhlas_default = "./77V3BDGS.mp4";
+  var series_04_ikhlas_default = "videos/77V3BDGS.mp4";
 
   // src/site/videos/series-05-kawthar-poster.jpg
-  var series_05_kawthar_poster_default = "./WYNF7JWN.jpg";
+  var series_05_kawthar_poster_default = "images/WYNF7JWN.jpg";
 
   // src/site/videos/series-05-kawthar.mp4
-  var series_05_kawthar_default = "./3N6A2JGL.mp4";
+  var series_05_kawthar_default = "videos/3N6A2JGL.mp4";
 
   // src/site/videos/series-06-asr-poster.jpg
-  var series_06_asr_poster_default = "./QPV5A7U4.jpg";
+  var series_06_asr_poster_default = "images/QPV5A7U4.jpg";
 
   // src/site/videos/series-06-asr.mp4
-  var series_06_asr_default = "./5BPHPT4M.mp4";
+  var series_06_asr_default = "videos/5BPHPT4M.mp4";
 
   // src/site/videos/series-07-falaq-poster.jpg
-  var series_07_falaq_poster_default = "./WYEOHKTG.jpg";
+  var series_07_falaq_poster_default = "images/WYEOHKTG.jpg";
 
   // src/site/videos/series-07-falaq.mp4
-  var series_07_falaq_default = "./CMAOWPLE.mp4";
+  var series_07_falaq_default = "videos/CMAOWPLE.mp4";
 
   // src/site/videos/series-08-nas-poster.jpg
-  var series_08_nas_poster_default = "./BV3CCRFX.jpg";
+  var series_08_nas_poster_default = "images/BV3CCRFX.jpg";
 
   // src/site/videos/series-08-nas.mp4
-  var series_08_nas_default = "./4J66RD5C.mp4";
+  var series_08_nas_default = "videos/4J66RD5C.mp4";
 
   // src/site/videos/lesson-01-mad-waw.mp4
-  var lesson_01_mad_waw_default = "./FFMVNWYB.mp4";
+  var lesson_01_mad_waw_default = "videos/FFMVNWYB.mp4";
 
   // src/site/videos/lesson-01-mad-waw-poster.jpg
-  var lesson_01_mad_waw_poster_default = "./RAFBHOF4.jpg";
+  var lesson_01_mad_waw_poster_default = "images/RAFBHOF4.jpg";
 
 
 
