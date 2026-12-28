@@ -1,36 +1,29 @@
-# WIP: Doly + 3D cards (not published)
+# Doly + the 3D games page (published)
 
-This branch keeps the work that was finished locally but never went live. `main` is
-untouched, and GitHub Pages serves `main` only, so the live site does not change
-while this branch exists.
+This branch was parked while the work was unfinished. It is now live on `main`, so
+this file only records what shipped and how it hangs together.
 
-Base: `main` at commit `5a46988` (the published games hero: full-width island scene,
-heading pill, eight cards below the fold, Kahoot card last).
+## What is live
 
-## What is here
+- `doly.js` - Doly, the dolphin guide: a hand-written WebGL dolphin on a water-islands
+  banner (`.play-scene` on the games page), the learning-path strip under it, the
+  encouragement chip in the game stage head, speech bubbles for right and wrong
+  answers, and the end-of-game celebration with stars and "play again".
+  It follows the page language: switching language rebuilds the scene and the strip.
+  Without WebGL it falls back to a flat SVG Doly.
+- `main.js` - the pointer-driven 3D tilt for the eight game boxes (`.gh-tile`) and the
+  Kahoot card, plus the playroom markup hooks the CSS expects.
+- `main.css` - the playroom and Doly styles (`.play-scene`, `.doly-*`, `.gt-*`,
+  the `.gh-tile` tilt) appended to the published sheet.
 
-- `main.js` - the published file plus one appended block: the games playroom
-  pointer-driven 3D tilt (`window.__gtTiltBound`, sets `--gt-rx/--gt-ry/--gt-mx/--gt-my`
-  on `.game-card` and `.feature.kahoot-card` on pointer move).
-- `main.css` - the published file plus one appended block (740 lines): the CSS-3D
-  playroom (`.play-scene`, `.gt-*`, per-game accent colours) and the Doly stage-one
-  styles (`.doly-*`: water islands, sun and rays, bubbles, the chip, the party card).
-- `doly.js` - Doly stage one: a hand-written WebGL dolphin, speech bubbles for right
-  and wrong answers, the reward party and the learning path panel. It mounts into
-  `.play-scene` / `.doly-scene` / `.game-stage`, so it needs the playroom markup to be
-  on the page and a `<script src="doly.js"></script>` tag in `index.html`; neither is
-  wired here yet. The file itself is unchanged from the local copy.
+## How the page is put together now
 
-## Deliberately left out
+Heading pill over the island scene -> the eight chests and their eight boxes -> Doly's
+banner and the learning path -> the game stage (opens in place when a box is clicked)
+-> the Kahoot card. The old static learning-path strip was removed: Doly's strip
+carries the same steps plus the three later stages.
 
-- The games-hero markup and CSS from the same local snapshot: that work was published
-  separately as `5a46988`, and the snapshot predates it.
-- The `.gt-deco` decorative markup that sat inside the Kahoot card in the snapshot;
-  the published card has a different layout, so it was not carried over.
+## Publishing
 
-## Before this can ship
-
-1. Put the playroom / Doly markup on the games page and add the `doly.js` script tag.
-2. Re-check the tilt against the published eight-card grid.
-3. Preview it to the teacher's account owner and get an explicit yes, then publish
-   from `main` as usual (index.html `?v=` hashes must be regenerated).
+Bump the `?v=` hashes in `index.html` for `main.css`, `main.js` and `doly.js` on every
+change; GitHub Pages serves `main` only.

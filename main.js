@@ -4239,14 +4239,8 @@
       <div class="gh-say" id="ghSay"><span data-i18n="games.say">I'm Doly, and I'll show you the way</span></div>
     </div>
     <div class="gh-legend" id="ghLegend"></div>
-    <div class="gh-path">
-      <div class="gh-path-in">
-        <span class="gh-path-t" data-i18n="games.path.t">Learning path</span>
-        <span class="gh-step on"><b>1</b><span data-i18n="games.path.s1">Nour al-Bayan foundation</span></span>
-        <span class="gh-step"><i data-i18n="games.path.s1a">Level 1: letter names</i></span>
-        <span class="gh-step"><i data-i18n="games.path.s1b">Level 2: letter sound with fatha</i></span>
-        <span class="gh-step"><b>2</b><i data-i18n="games.path.s2">Advanced Arabic</i></span>
-      </div>
+    <div class="wrap play-hero">
+      <div class="play-scene" id="playScene"></div>
     </div>
   </div>
 
@@ -5519,40 +5513,40 @@
   });
 })();
 
-/* Games playroom: pointer-driven 3D tilt and lighting (25 Dec 2026) */
+/* Games playroom: pointer-driven 3D tilt and lighting (25 Dec 2026, reworked 28 Dec 2026)
+   One delegated listener instead of per-card binding, so the eight game boxes keep
+   tilting after the page re-renders them (language switch rebuilds the legend). */
 (function () {
   if (window.__gtTiltBound) return;
   window.__gtTiltBound = true;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  function bind(card) {
-    if (card.__gtBound) return;
-    card.__gtBound = true;
-    card.addEventListener("pointermove", function (e) {
-      if (e.pointerType === "touch") return;
-      var r = card.getBoundingClientRect();
-      var px = (e.clientX - r.left) / r.width;
-      var py = (e.clientY - r.top) / r.height;
-      card.style.setProperty("--gt-ry", ((px - .5) * 9).toFixed(2) + "deg");
-      card.style.setProperty("--gt-rx", ((.5 - py) * 7).toFixed(2) + "deg");
-      card.style.setProperty("--gt-mx", (px * 100).toFixed(1) + "%");
-      card.style.setProperty("--gt-my", (py * 100).toFixed(1) + "%");
-    });
-    card.addEventListener("pointerleave", function () {
-      card.style.setProperty("--gt-ry", "0deg");
-      card.style.setProperty("--gt-rx", "0deg");
-      card.style.setProperty("--gt-mx", "50%");
-      card.style.setProperty("--gt-my", "0%");
-    });
+  var SEL = ".game-card, .gh-tile, .feature.kahoot-card";
+  function cardOf(el) { return el && el.closest ? el.closest(SEL) : null; }
+  function tilt(card, e) {
+    var r = card.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    var px = (e.clientX - r.left) / r.width;
+    var py = (e.clientY - r.top) / r.height;
+    card.style.setProperty("--gt-ry", ((px - .5) * 9).toFixed(2) + "deg");
+    card.style.setProperty("--gt-rx", ((.5 - py) * 7).toFixed(2) + "deg");
+    card.style.setProperty("--gt-mx", (px * 100).toFixed(1) + "%");
+    card.style.setProperty("--gt-my", (py * 100).toFixed(1) + "%");
   }
-  function scan() {
-    var cards = document.querySelectorAll(".game-card, .feature.kahoot-card");
-    for (var i = 0; i < cards.length; i++) bind(cards[i]);
+  function flat(card) {
+    card.style.setProperty("--gt-ry", "0deg");
+    card.style.setProperty("--gt-rx", "0deg");
+    card.style.setProperty("--gt-mx", "50%");
+    card.style.setProperty("--gt-my", "0%");
   }
-  var tries = 0;
-  (function waitScan() {
-    if (document.querySelector(".game-card")) { scan(); return; }
-    if (tries++ < 60) setTimeout(waitScan, 200);
-  })();
-  window.addEventListener("hashchange", function () { setTimeout(scan, 80); });
+  document.addEventListener("pointermove", function (e) {
+    if (e.pointerType === "touch") return;
+    var card = cardOf(e.target);
+    if (card) tilt(card, e);
+  }, { passive: true });
+  document.addEventListener("pointerout", function (e) {
+    var card = cardOf(e.target);
+    if (!card) return;
+    if (cardOf(e.relatedTarget) === card) return;
+    flat(card);
+  }, { passive: true });
 })();
-

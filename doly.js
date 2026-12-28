@@ -760,7 +760,7 @@
     var en = /Round finished|All pairs found/i.test(t);
     if (!ar && !en) return null;
     var nums = t.match(/\d+/g) || [];
-    return { n: parseInt(nums[0] || "0", 10), m: parseInt(nums[1] || "0", 10) };
+    return { n: parseInt(nums[0] || "0", 10), m: parseInt(nums[1] || nums[0] || "0", 10) };
   }
 
   function watchStage() {
@@ -800,12 +800,40 @@
     }
   }
 
+  function rebuild() {
+    // language changed: throw the scene away and build it again in the new language
+    if (hero) { try { hero.destroy(); } catch (e) {} hero = null; }
+    stage = null;
+    var scene = document.querySelector(".play-scene");
+    if (scene) {
+      scene.__doly = false;
+      scene.classList.remove("doly-scene", "doly-no-gl");
+      scene.innerHTML = "";
+    }
+    var strip = document.querySelector(".doly-path");
+    if (strip) strip.remove();
+    var chip = document.querySelector(".doly-chip");
+    if (chip) chip.remove();
+    boot();
+  }
+
+  var langWatched = false;
+  function watchLang() {
+    if (langWatched || !window.MutationObserver) return;
+    langWatched = true;
+    new MutationObserver(function () {
+      var nowAr = (document.documentElement.lang || "ar").indexOf("ar") === 0;
+      if (nowAr !== AR) rebuild();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  }
+
   function boot() {
     pickLang();
     buildHeroScene();
     buildPathStrip();
     buildStageChip();
     watchStage();
+    watchLang();
     // stage may be re-rendered when a game starts
     var host = document.querySelector(".game-stage");
     if (host) {

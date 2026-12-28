@@ -5602,3 +5602,25 @@ html[dir=rtl] .doly-say { border-radius: 14px 14px 4px 14px; }
 .doly-island.far.f2 { inset-inline-end: 24%; width: 120px; bottom: 92px; opacity: .32; }
 .doly-bubbles i { animation-duration: var(--t, 9s); }
 
+
+/* ---------- games page: the eight game boxes tilt with the pointer (28 Dec 2026) ---------- */
+/* main.js sets --gt-rx / --gt-ry on each .gh-tile as the pointer moves over it. */
+.gh-tile {
+  transform-style: preserve-3d;
+  transform: perspective(760px) rotateX(var(--gt-rx, 0deg)) rotateY(var(--gt-ry, 0deg));
+  transition: transform .35s cubic-bezier(.22, .61, .36, 1), box-shadow .16s ease;
+  will-change: transform;
+}
+.gh-tile:hover,
+.gh-tile:focus-visible {
+  transform: perspective(760px) rotateX(var(--gt-rx, 0deg)) rotateY(var(--gt-ry, 0deg)) translateY(-3px);
+}
+.gh-tile > * { transform: translateZ(10px); }
+@media (prefers-reduced-motion: reduce) {
+  .gh-tile, .gh-tile:hover, .gh-tile:focus-visible { transform: none; }
+  .gh-tile > * { transform: none; }
+}
+
+/* ---------- games page: Doly's hero banner sits under the eight game boxes ---------- */
+.play-hero { padding-top: 14px; }
+@media (max-width: 760px) { .play-hero { padding-top: 10px; } }
