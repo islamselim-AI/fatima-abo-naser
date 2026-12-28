@@ -1144,9 +1144,9 @@
         function renderGameMap() {
           var pins = document.getElementById("ghPins");
           var legend = document.getElementById("ghLegend");
-          if (!pins || !legend) return;
+          if (!pins) return;
           pins.innerHTML = "";
-          legend.innerHTML = "";
+          if (legend) legend.innerHTML = "";
           /* the numbers read from the right in Arabic and from the left in English */
           var spots = state.lang === "ar" ? GAME_SPOTS.slice().reverse() : GAME_SPOTS.slice();
           GAME_SPOTS.forEach(function(g, i) {
@@ -1167,7 +1167,7 @@
             tile.className = "gh-tile";
             tile.setAttribute("data-game", g.game);
             tile.innerHTML = "<b>" + (i + 1) + "</b><span>" + escapeHtml(t(g.key)) + "</span>";
-            legend.appendChild(tile);
+            if (legend) legend.appendChild(tile);
           });
           placeGameMap();
         }
@@ -4238,7 +4238,6 @@
       <div class="gh-pins" id="ghPins"></div>
       <div class="gh-say" id="ghSay"><span data-i18n="games.say">I'm Doly, and I'll show you the way</span></div>
     </div>
-    <div class="gh-legend" id="ghLegend"></div>
     <div class="wrap play-hero">
       <div class="play-scene" id="playScene"></div>
     </div>
