@@ -104,7 +104,24 @@
       sessionLabel: "الجلسة",
       nameLabel: "الاسم",
       pending: "بانتظار الواجب",
-      liveLead: "جلسة مباشرة: تكتبين على سبورتك والأستاذة تشوفك وأنتِ بتكتبي."
+      liveLead: "جلسة مباشرة: تكتبين على سبورتك والأستاذة تشوفك وأنتِ بتكتبي.",
+      sheetLabel: "خلفية السبورة",
+      mushaf: "صفحة مصحف",
+      insertImage: "صورة",
+      insertPdf: "ملف PDF",
+      removeSheet: "إزالة الخلفية",
+      prevPage: "الصفحة السابقة",
+      nextPage: "الصفحة التالية",
+      pageOf: "صفحة {n} من {total}",
+      pageN: "صفحة {n}",
+      mushafTitle: "صفحة من المصحف",
+      mushafLead: "اختاري السورة أو اكتبي رقم الصفحة، وتظهر خلف السبورة وتكتبين عليها.",
+      pageNumber: "رقم الصفحة",
+      go: "افتحي",
+      imageFailed: "الصورة دي مش بتتفتح، جرّبي صورة تانية.",
+      pdfFailed: "الملف مش بيتفتح، جرّبي ملف تاني.",
+      pdfMissing: "قارئ PDF مش محمّل.",
+      sheetShared: "الخلفية دي بتوصل للطلاب معاكي."
     },
     en: {
       openSession: "Student session",
@@ -195,7 +212,24 @@
       sessionLabel: "Session",
       nameLabel: "Name",
       pending: "Waiting for homework",
-      liveLead: "A live session: you write on your own board and your teacher sees it as you write."
+      liveLead: "A live session: you write on your own board and your teacher sees it as you write.",
+      sheetLabel: "Board background",
+      mushaf: "Mushaf page",
+      insertImage: "Image",
+      insertPdf: "PDF",
+      removeSheet: "Remove background",
+      prevPage: "Previous page",
+      nextPage: "Next page",
+      pageOf: "Page {n} of {total}",
+      pageN: "Page {n}",
+      mushafTitle: "A page from the mushaf",
+      mushafLead: "Pick a surah or type a page number; the page shows behind the board and you write on it.",
+      pageNumber: "Page number",
+      go: "Open",
+      imageFailed: "That image will not open. Try another one.",
+      pdfFailed: "That file will not open. Try another one.",
+      pdfMissing: "The PDF reader is not loaded.",
+      sheetShared: "This background goes to your students too."
     }
   };
   function L(k, vars) {
@@ -340,8 +374,13 @@
   function onMessage(topic, text) {
     var m;
     try { m = JSON.parse(text); } catch (e) { return; }
-    if (!m || !m.t) return;
+    if (!m) return;
     var base = topicOf(S.code, "");
+    if (topic === base + "/sheet") {
+      if (S.role === "student" && m.kind) applySheet(m, false);
+      return;
+    }
+    if (!m.t) return;
     if (topic === base + "/hw") { S.hw = m; renderHwAll(); return; }
     if (topic.indexOf(base + "/sub/") === 0) { S.subs[m.sid] = m; renderTeacherHw(); renderCards(); return; }
     if (topic.indexOf(base + "/grade/") === 0) { S.grades[m.sid] = m; renderStudentHw(); renderTeacherHw(); return; }
@@ -1383,6 +1422,177 @@
     }
   }
 
+
+  /* ---------------- sheet behind the board: mushaf, image, PDF ---------------- */
+  var SHEET = { kind: null, page: 0, total: 0, src: null, label: "" };
+  var pdfDoc = null, pdfName = "";
+  var MUSHAF_TOTAL = 604;
+  var MUSHAF_BASE = "https://cdn.jsdelivr.net/gh/QuranHub/quran-pages-images@main/ayat/tajweed/";
+  var MUSHAF_PAGES = [
+    { page: 1, ar: "\u0627\u0644\u0641\u0627\u062a\u062d\u0629", en: "Al-Fatihah" },
+    { page: 601, ar: "\u0627\u0644\u0639\u0635\u0631", en: "Al-'Asr" },
+    { page: 602, ar: "\u0627\u0644\u0643\u0648\u062b\u0631", en: "Al-Kawthar" },
+    { page: 603, ar: "\u0627\u0644\u0643\u0627\u0641\u0631\u0648\u0646", en: "Al-Kafirun" },
+    { page: 604, ar: "\u0627\u0644\u0625\u062e\u0644\u0627\u0635 \u0648\u0627\u0644\u0645\u0639\u0648\u0630\u062a\u0627\u0646", en: "Al-Ikhlas, Al-Falaq, An-Nas" }
+  ];
+  function isAr() { return document.documentElement.getAttribute("lang") === "ar"; }
+  function mushafLocal(n) { return "images/mushaf/page-" + n + ".png"; }
+  function buildSheetUI() {
+    var wb = q('.page[data-page="whiteboard"] .wb');
+    var board = q("#wbBoard");
+    if (!wb || !board || q("#wbsSheetBar")) return;
+    var bar = el("div", "wbs-sheet-bar");
+    bar.id = "wbsSheetBar";
+    bar.innerHTML =
+      '<span class="wbs-sheet-label" data-wbs-key="sheetLabel">' + L("sheetLabel") + "</span>" +
+      '<button type="button" class="wbs-tool" id="wbsMushaf" data-wbs-key="mushaf">' + L("mushaf") + "</button>" +
+      '<button type="button" class="wbs-tool" id="wbsImage" data-wbs-key="insertImage">' + L("insertImage") + "</button>" +
+      '<button type="button" class="wbs-tool" id="wbsPdf" data-wbs-key="insertPdf">' + L("insertPdf") + "</button>" +
+      '<span class="wbs-sheet-nav" id="wbsSheetNav" hidden>' +
+      '<button type="button" class="wbs-tool" id="wbsSheetPrev" aria-label="' + esc(L("prevPage")) + '">&#8249;</button>' +
+      '<span class="wbs-sheet-page" id="wbsSheetPage"></span>' +
+      '<button type="button" class="wbs-tool" id="wbsSheetNext" aria-label="' + esc(L("nextPage")) + '">&#8250;</button>' +
+      "</span>" +
+      '<span class="wbs-grow"></span>' +
+      '<button type="button" class="wbs-tool" id="wbsSheetClear" data-wbs-key="removeSheet" hidden>' + L("removeSheet") + "</button>";
+    wb.insertBefore(bar, board);
+    var layer = el("div", "wb-sheet");
+    layer.id = "wbSheet";
+    layer.hidden = true;
+    layer.innerHTML = '<img id="wbSheetImg" alt="">';
+    board.insertBefore(layer, board.firstChild);
+    var imgInput = el("input");
+    imgInput.type = "file"; imgInput.accept = "image/*"; imgInput.id = "wbsSheetFile"; imgInput.hidden = true;
+    document.body.appendChild(imgInput);
+    var pdfInput = el("input");
+    pdfInput.type = "file"; pdfInput.accept = "application/pdf"; pdfInput.id = "wbsPdfFile"; pdfInput.hidden = true;
+    document.body.appendChild(pdfInput);
+    q("#wbsMushaf").addEventListener("click", openMushafPicker);
+    q("#wbsImage").addEventListener("click", function () { imgInput.click(); });
+    q("#wbsPdf").addEventListener("click", function () { pdfInput.click(); });
+    q("#wbsSheetPrev").addEventListener("click", function () { sheetStep(-1); });
+    q("#wbsSheetNext").addEventListener("click", function () { sheetStep(1); });
+    q("#wbsSheetClear").addEventListener("click", function () { setSheet(null, true); });
+    imgInput.addEventListener("change", function (ev) {
+      var f = ev.target.files && ev.target.files[0];
+      ev.target.value = "";
+      if (f) insertSheetImage(f);
+    });
+    pdfInput.addEventListener("change", function (ev) {
+      var f = ev.target.files && ev.target.files[0];
+      ev.target.value = "";
+      if (f) openPdf(f);
+    });
+    if (S.sheet && S.sheet.kind) applySheet(S.sheet, false);
+  }
+  function applySheet(s, share) {
+    SHEET = s && s.kind ? s : { kind: null, page: 0, total: 0, src: null, label: "" };
+    S.sheet = SHEET.kind ? SHEET : null;
+    var layer = q("#wbSheet"), img = q("#wbSheetImg"), nav = q("#wbsSheetNav"), clearBtn = q("#wbsSheetClear");
+    if (!layer || !img) return;
+    if (!SHEET.kind) { layer.hidden = true; img.removeAttribute("src"); }
+    else { img.src = SHEET.src; layer.hidden = false; }
+    if (nav) nav.hidden = !(SHEET.kind === "mushaf" || SHEET.kind === "pdf");
+    var lbl = q("#wbsSheetPage");
+    if (lbl) lbl.textContent = (SHEET.kind === "mushaf" || SHEET.kind === "pdf") ? L("pageOf", { n: SHEET.page, total: SHEET.total }) : "";
+    if (clearBtn) clearBtn.hidden = !SHEET.kind;
+    if (share && S.code && S.client) publishRetained("sheet", SHEET);
+  }
+  function setSheet(s, share) { applySheet(s, share); }
+  function sheetStep(d) {
+    if (SHEET.kind === "mushaf") showMushafPage(SHEET.page + d);
+    else if (SHEET.kind === "pdf") renderPdfPage(SHEET.page + d);
+  }
+  function showMushafPage(n) {
+    n = Math.max(1, Math.min(MUSHAF_TOTAL, parseInt(n, 10) || 1));
+    setSheet({ t: "sheet", kind: "mushaf", page: n, total: MUSHAF_TOTAL, src: mushafLocal(n), label: "" }, true);
+    var probe = new Image();
+    probe.onerror = function () {
+      setSheet({ t: "sheet", kind: "mushaf", page: n, total: MUSHAF_TOTAL, src: MUSHAF_BASE + n + ".png", label: "" }, true);
+    };
+    probe.src = mushafLocal(n);
+  }
+  function openMushafPicker() {
+    if (q("#wbsMushafDlg")) return;
+    var m = el("div", "wbs-modal");
+    m.id = "wbsMushafDlg";
+    var picks = MUSHAF_PAGES.map(function (p) {
+      return '<button type="button" class="wbs-mushaf-btn" data-page="' + p.page + '"><b>' +
+        esc(isAr() ? p.ar : p.en) + "</b><span>" + L("pageN", { n: p.page }) + "</span></button>";
+    }).join("");
+    m.innerHTML =
+      '<div class="wbs-dlg wbs-dlg-sm" role="dialog" aria-modal="true">' +
+      '<button type="button" class="wbs-x" id="wbsMushafClose" aria-label="' + esc(L("close")) + '">&times;</button>' +
+      '<h2 data-wbs-key="mushafTitle">' + L("mushafTitle") + "</h2>" +
+      '<p class="wbs-lead" data-wbs-key="mushafLead">' + L("mushafLead") + "</p>" +
+      '<div class="wbs-mushaf-grid">' + picks + "</div>" +
+      '<div class="wbs-mushaf-go"><input id="wbsMushafPage" type="number" min="1" max="' + MUSHAF_TOTAL +
+      '" inputmode="numeric" placeholder="' + esc(L("pageNumber")) + '"><button type="button" class="wbs-btn primary" id="wbsMushafGo">' + L("go") + "</button></div>" +
+      "</div>";
+    document.body.appendChild(m);
+    function close() { if (m.parentNode) m.parentNode.removeChild(m); }
+    q("#wbsMushafClose", m).addEventListener("click", close);
+    m.addEventListener("click", function (e) { if (e.target === m) close(); });
+    m.querySelectorAll("[data-page]").forEach(function (b) {
+      b.addEventListener("click", function () { showMushafPage(b.getAttribute("data-page")); close(); });
+    });
+    q("#wbsMushafGo", m).addEventListener("click", function () {
+      var v = parseInt(q("#wbsMushafPage", m).value, 10);
+      if (v) { showMushafPage(v); close(); }
+    });
+    q("#wbsMushafPage", m).addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { var v = parseInt(this.value, 10); if (v) { showMushafPage(v); close(); } }
+    });
+  }
+  function insertSheetImage(file) {
+    var r = new FileReader();
+    r.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var max = 1600, w = img.width, h = img.height;
+        if (w > max) { h = Math.round(h * max / w); w = max; }
+        var cv = document.createElement("canvas");
+        cv.width = w; cv.height = h;
+        cv.getContext("2d").drawImage(img, 0, 0, w, h);
+        var q2 = 0.85, data = cv.toDataURL("image/jpeg", q2);
+        while (data.length > 700000 && q2 > 0.4) { q2 -= 0.1; data = cv.toDataURL("image/jpeg", q2); }
+        setSheet({ t: "sheet", kind: "image", page: 1, total: 1, src: data, label: file.name }, true);
+      };
+      img.onerror = function () { alert(L("imageFailed")); };
+      img.src = r.result;
+    };
+    r.readAsDataURL(file);
+  }
+  function openPdf(file) {
+    if (!window.pdfjsLib) { alert(L("pdfMissing")); return; }
+    try { pdfjsLib.GlobalWorkerOptions.workerSrc = "js/vendor/pdf.worker.min.js"; } catch (e) {}
+    var r = new FileReader();
+    r.onload = function () {
+      pdfjsLib.getDocument({ data: new Uint8Array(r.result) }).promise.then(function (doc) {
+        pdfDoc = doc;
+        pdfName = file.name;
+        renderPdfPage(1);
+      }, function () { alert(L("pdfFailed")); });
+    };
+    r.readAsArrayBuffer(file);
+  }
+  function renderPdfPage(n) {
+    if (!pdfDoc) return;
+    n = Math.max(1, Math.min(pdfDoc.numPages, parseInt(n, 10) || 1));
+    pdfDoc.getPage(n).then(function (page) {
+      var base = page.getViewport({ scale: 1 });
+      var scale = Math.min(2.2, 1600 / base.width);
+      var v = page.getViewport({ scale: scale });
+      var cv = document.createElement("canvas");
+      cv.width = Math.round(v.width);
+      cv.height = Math.round(v.height);
+      page.render({ canvasContext: cv.getContext("2d"), viewport: v }).promise.then(function () {
+        var data = cv.toDataURL("image/jpeg", 0.8);
+        setSheet({ t: "sheet", kind: "pdf", page: n, total: pdfDoc.numPages, src: data, label: pdfName }, true);
+      });
+    });
+  }
+
   /* ---------------- init ---------------- */
   function resumeTeacher() {
     var last = store("fan.wbs.last");
@@ -1430,6 +1640,7 @@
       buildTeacher();
       resumeTeacher();
     }
+    buildSheetUI();
     attachRecorder();
     window.addEventListener("hashchange", function () {
       var m2 = /[?&]session=(\d{6})/.exec(location.hash || "");

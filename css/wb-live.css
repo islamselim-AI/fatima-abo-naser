@@ -487,3 +487,49 @@ html.wbs-modal-open { overflow: hidden; }
 .wbs-photo .wbs-x { background: #fff; }
 .wbs-sub img { cursor: zoom-in; }
 .wbs-hw-photo img { cursor: zoom-in; }
+
+/* --- background sheet: mushaf page, image, PDF page --- */
+.wbs-sheet-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #FBFDFF;
+}
+.wbs-sheet-label { font-size: 13.5px; font-weight: 800; color: var(--muted); }
+.wbs-sheet-nav { display: inline-flex; align-items: center; gap: 6px; }
+.wbs-sheet-nav[hidden] { display: none !important; }
+.wbs-sheet-page { font-size: 13px; font-weight: 800; color: var(--navy); }
+.wb-sheet { position: absolute; inset: 0; z-index: 1; background: #fff; }
+.wb-sheet[hidden] { display: none !important; }
+.wb-sheet img { width: 100%; height: 100%; object-fit: contain; display: block; }
+#wbCanvas { z-index: 2; }
+#wbPreview { z-index: 3; }
+.wbs-dlg-sm { width: min(560px, 100%); }
+.wbs-mushaf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.wbs-mushaf-btn {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.wbs-mushaf-btn b { color: var(--navy); font-size: 15px; }
+.wbs-mushaf-btn span { color: var(--muted); font-size: 12.5px; }
+.wbs-mushaf-btn:hover { border-color: var(--pink); }
+.wbs-mushaf-go { display: flex; gap: 8px; margin-top: 12px; }
+.wbs-mushaf-go input {
+  flex: 1;
+  font: inherit;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+}
