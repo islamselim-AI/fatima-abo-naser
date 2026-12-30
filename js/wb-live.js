@@ -11,7 +11,8 @@
   var RELAY = "wss://broker.emqx.io:8084/mqtt";
   var SITE = "https://islamselim-ai.github.io/fatima-abo-naser/";
   var NS = "fan-wb/v2/";
-  var MAX_IMG = 190000;
+  var MAX_IMG = 2600000;
+  var MAX_THUMB = 90000;
 
   var T = {
     ar: {
@@ -249,6 +250,7 @@
     hw: null,
     subs: {},
     grades: {},
+    fullPhotos: {},
     connected: false,
     active: false
   };
@@ -1034,6 +1036,13 @@
         '<input type="text" class="wbs-note" value="' + esc(g.note || "") + '" placeholder="' + esc(L("hwNotePh")) + '">' +
         '<button type="button" class="wbs-btn primary" data-save="' + esc(sid) + '">' + L("gradeSave") + "</button></div>";
       subs.appendChild(card);
+      q("img", card).addEventListener("click", function () {
+        if (S.client && S.client.getPhoto) {
+          S.client.getPhoto(S.code, sid).then(function (full) { openPhoto(full || sub.img); }, function () { openPhoto(sub.img); });
+        } else {
+          openPhoto(sub.img);
+        }
+      });
       var stars = 0;
       card.querySelectorAll(".wbs-star").forEach(function (sEl, i) {
         sEl.addEventListener("click", function () {
@@ -1111,12 +1120,17 @@
       var card = q("#wbsStuHw");
       var note = q("#wbsHwStatus");
       if (note) note.textContent = L("hwSending");
-      shrink(f, function (data) {
-        var sub = { t: "sub", sid: S.sid, name: S.name || "?", ts: nowMs(), img: data };
-        S.subs[S.sid] = sub;
-        publishRetained("sub/" + S.sid, sub);
-        store("fan.wbs.sub." + code, { ts: sub.ts });
-        renderStudentHw();
+      shrink(f, function (full) {
+        if (!full) return;
+        makeThumb(full, function (thumb) {
+          var sub = { t: "sub", sid: S.sid, name: S.name || "?", ts: nowMs(), img: thumb };
+          S.subs[S.sid] = sub;
+          S.fullPhotos[S.sid] = full;
+          publishRetained("sub/" + S.sid, sub);
+          publishRetained("photo/" + S.sid, full);
+          store("fan.wbs.sub." + code, { ts: sub.ts });
+          renderStudentHw();
+        });
       });
     });
 
@@ -1199,23 +1213,51 @@
     reader.onload = function () {
       var img = new Image();
       img.onload = function () {
-        var w = img.width, h = img.height, max = 1100;
+        var w = img.width, h = img.height, max = 1600;
         if (w > max) { h = Math.round(h * max / w); w = max; }
         function attempt(width, height, q) {
           var cv = document.createElement("canvas");
           cv.width = width; cv.height = height;
           cv.getContext("2d").drawImage(img, 0, 0, width, height);
           var data = cv.toDataURL("image/jpeg", q);
-          if (data.length > MAX_IMG && q > 0.34) return attempt(width, height, q - 0.12);
-          if (data.length > MAX_IMG) return attempt(Math.round(width * 0.72), Math.round(height * 0.72), 0.7);
+          if (data.length > MAX_IMG && q > 0.5) return attempt(width, height, q - 0.08);
+          if (data.length > MAX_IMG) return attempt(Math.round(width * 0.78), Math.round(height * 0.78), 0.8);
           return data;
         }
-        cb(attempt(w, h, 0.74));
+        cb(attempt(w, h, 0.86));
       };
       img.onerror = function () { cb(null); };
       img.src = reader.result;
     };
     reader.readAsDataURL(file);
+  }
+  function makeThumb(full, cb) {
+    var img = new Image();
+    img.onload = function () {
+      var w = img.width, h = img.height, max = 720;
+      if (w > max) { h = Math.round(h * max / w); w = max; }
+      function attempt(width, height, q) {
+        var cv = document.createElement("canvas");
+        cv.width = width; cv.height = height;
+        cv.getContext("2d").drawImage(img, 0, 0, width, height);
+        var data = cv.toDataURL("image/jpeg", q);
+        if (data.length > MAX_THUMB && q > 0.34) return attempt(width, height, q - 0.1);
+        return data;
+      }
+      cb(attempt(w, h, 0.62));
+    };
+    img.onerror = function () { cb(full); };
+    img.src = full;
+  }
+  function openPhoto(src) {
+    if (!src) return;
+    var m = el("div", "wbs-modal");
+    m.id = "wbsPhoto";
+    m.innerHTML = '<div class="wbs-photo"><img alt=""><button type="button" class="wbs-x" aria-label="' + esc(L("close")) + '">&times;</button></div>';
+    var im = m.querySelector("img");
+    im.src = src;
+    m.addEventListener("click", function (e) { if (e.target === m || e.target.className === "wbs-x") m.parentNode.removeChild(m); });
+    document.body.appendChild(m);
   }
   function renderStudentHw() {
     var box = q("#wbsStuHw");
@@ -1241,6 +1283,8 @@
       "</div>";
     var btn = q("#wbsHwBtn");
     if (btn) btn.addEventListener("click", function () { var f = q("#wbsHwFile"); if (f) f.click(); });
+    var shot = q("#wbsStuHw .wbs-hw-photo img");
+    if (shot) shot.addEventListener("click", function () { openPhoto(S.fullPhotos[S.sid] || (S.subs[S.sid] && S.subs[S.sid].img)); });
 
   }
 

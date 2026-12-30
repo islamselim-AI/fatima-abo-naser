@@ -94,6 +94,7 @@
     else if (rest === "hw") path = "sessions/" + code + "/hw";
     else if (rest.indexOf("sub/") === 0) path = "sessions/" + code + "/subs/" + rest.slice(4);
     else if (rest.indexOf("grade/") === 0) path = "sessions/" + code + "/grades/" + rest.slice(6);
+    else if (rest.indexOf("photo/") === 0) path = "photos/" + code + "/" + rest.slice(6);
     else return false;
     var body;
     if (payload == null) body = "null";
@@ -103,10 +104,20 @@
     fetch(self.base + "/" + path + ".json", {
       method: method,
       headers: { "Content-Type": "application/json" },
-      body: body,
-      keepalive: true
-    }).catch(function () {});
+      body: body
+    }).then(function (r) {
+      if (!r.ok && window.console) console.warn("[wb] write refused", path, r.status);
+    }).catch(function (e) {
+      if (window.console) console.warn("[wb] write failed", path, e && e.message);
+    });
     return true;
+  };
+  Client.prototype.getPhoto = function (code, sid) {
+    var self = this;
+    return fetch(self.base + "/photos/" + code + "/" + sid + ".json").then(function (r) {
+      if (!r.ok) return null;
+      return r.json();
+    });
   };
   Client.prototype.close = function () {
     this.ready = false;

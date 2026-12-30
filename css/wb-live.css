@@ -467,3 +467,23 @@ html.wbs-modal-open { overflow: hidden; }
   .wbs-grid { grid-template-columns: 1fr 1fr; }
   .wbs-card-foot .wbs-state { display: none; }
 }
+
+.wbs-photo {
+  position: relative;
+  max-width: min(920px, 94vw);
+  max-height: 92vh;
+  background: #fff;
+  border-radius: 18px;
+  padding: 10px;
+  box-shadow: 0 30px 70px rgba(10, 31, 60, .32);
+}
+.wbs-photo img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(92vh - 20px);
+  border-radius: 12px;
+  margin: 0 auto;
+}
+.wbs-photo .wbs-x { background: #fff; }
+.wbs-sub img { cursor: zoom-in; }
+.wbs-hw-photo img { cursor: zoom-in; }
