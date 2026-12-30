@@ -383,7 +383,16 @@
       var lbl = fsBtn.querySelector("[data-wb-label]");
       if (lbl) lbl.textContent = on ? T("exitFull") : T("fullscreen");
     }
-    if (!on) resetZoom();
+    if (!on) {
+      resetZoom();
+      /* leaving full screen: bring the page back to the top so the sheet bar
+         never sits half hidden under the sticky header */
+      try {
+        window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      } catch (e) {
+        window.scrollTo(0, 0);
+      }
+    }
     if (on) applyZoom();
   }
 
