@@ -1142,7 +1142,8 @@ body.wb-full .wb { border: 0; border-radius: 0; padding: 4px; box-shadow: none; 
 body.wb-full .wbt-railed > .wbt-stage { height: calc(100vh - 16px); }
 body.wb-full .wbt-rail { max-height: calc(100vh - 16px); overflow-y: auto; }
 body.wb-full .wb-board { max-height: calc(100vh - 120px); }
-.wbs-full-btn { font-size: 17px; line-height: 1; }
+.wbs-full-btn { line-height: 1; }
+.wbs-full-btn svg { width: 18px; height: 18px; display: block; }
 .wbs-full-btn.is-on { background: var(--blue-600); color: #fff; border-color: var(--blue-600); }
 .wbs-full-exit {
   position: fixed;

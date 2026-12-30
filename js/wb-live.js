@@ -1521,8 +1521,8 @@
   var pdfDoc = null, pdfName = "";
   var MUSHAF_TOTAL = 604;
 
-  var CREDIT_HTML = '\u0645\u0635\u062d\u0641 \u0627\u0644\u062a\u062c\u0648\u064a\u062f \u00b7 ' +
-    '<a href="https://easyquran.com/" target="_blank" rel="noopener">easyquran.com</a>';
+  var CREDIT_HTML = '\u0645\u0635\u062d\u0641 \u0627\u0644\u0645\u062f\u064a\u0646\u0629 \u00b7 ' +
+    '<a href="https://qurancomplex.gov.sa/mushaf-printing" target="_blank" rel="noopener">\u0645\u062c\u0645\u0639 \u0627\u0644\u0645\u0644\u0643 \u0641\u0647\u062f</a>';
   var MUSHAF_PAGES = [
     { page: 1, ar: "\u0627\u0644\u0641\u0627\u062a\u062d\u0629", en: "Al-Fatihah" },
     { page: 601, ar: "\u0627\u0644\u0639\u0635\u0631", en: "Al-'Asr" },
@@ -1550,7 +1550,9 @@
     if (exitBtn) exitBtn.hidden = !FULL;
     var btn = q("#wbsFull");
     if (btn) {
-      btn.textContent = FULL ? "\u2715" : "\u26F6";
+      btn.innerHTML = FULL
+        ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+        : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
       var label = L(FULL ? "fullscreenExit" : "fullscreen");
       btn.setAttribute("aria-label", label);
       btn.setAttribute("title", label);
@@ -1590,7 +1592,8 @@
         "</span>" : "") +
       '<span class="wbs-grow"></span>' +
       '<button type="button" class="wbs-tool" id="wbsSheetClear" data-wbs-key="removeSheet" hidden>' + L("removeSheet") + "</button>" +
-      '<button type="button" class="wbs-tool wbs-full-btn" id="wbsFull" aria-label="' + esc(L("fullscreen")) + '" title="' + esc(L("fullscreen")) + '">\u26F6</button>';
+      '<button type="button" class="wbs-tool wbs-full-btn" id="wbsFull" aria-label="' + esc(L("fullscreen")) + '" title="' + esc(L("fullscreen")) + '">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>';
     wb.insertBefore(bar, board);
     var credit = el("div", "wbs-sheet-credit");
     credit.id = "wbsCredit";
