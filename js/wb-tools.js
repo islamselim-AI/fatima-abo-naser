@@ -763,14 +763,24 @@
         wb.classList.add("wbt-rail-closed");
       }
     }
+    var sheetBar = wb.querySelector("#wbsSheetBar");
+    var credit = wb.querySelector("#wbsCredit");
     [
       wb.querySelector(".wb-bar"),
       wb.querySelector("#wbBar"),
-      wb.querySelector("#wbsSheetBar"),
-      wb.querySelector("#wbsCredit")
+      sheetBar,
+      credit
     ].forEach(function (n) {
       if (n && n.parentNode !== rail) rail.appendChild(n);
     });
+    /* the sheet row goes to the top of the rail: it is the first thing a teacher
+       reaches for, and at the bottom it sat below the fold on a phone */
+    if (sheetBar && sheetBar.parentNode === rail && rail.firstChild !== sheetBar) {
+      rail.insertBefore(sheetBar, rail.firstChild);
+    }
+    if (credit && credit.parentNode === rail) {
+      rail.insertBefore(credit, sheetBar && sheetBar.parentNode === rail ? sheetBar.nextSibling : rail.firstChild);
+    }
     wb.classList.add("wbt-railed");
   }
 
