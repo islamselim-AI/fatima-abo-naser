@@ -415,6 +415,18 @@
           "wb.eraser": "Eraser",
           "wb.undo": "Undo",
           "wb.clear": "Clear",
+          "wb.save": "Save image",
+          "wb.pdf": "PDF",
+          "wb.fullscreen": "Full screen",
+          "wb.exitFull": "Exit full screen",
+          "wb.zoomIn": "Zoom in",
+          "wb.zoomOut": "Zoom out",
+          "wb.zoomReset": "Reset zoom",
+          "wb.pan": "Move the board",
+          "wb.pages": "Pages",
+          "wb.pageAdd": "New page",
+          "wb.pageDup": "Copy page",
+          "wb.pageDel": "Delete page",
           "wb.background": "Background",
           "wb.bg.plain": "Plain",
           "wb.bg.grid": "Grid",
@@ -659,6 +671,18 @@
           "wb.eraser": "\u0645\u0645\u062D\u0627\u0629",
           "wb.undo": "\u062A\u0631\u0627\u062C\u0639",
           "wb.clear": "\u0645\u0633\u062D",
+          "wb.save": "\u062D\u0641\u0638 \u0635\u0648\u0631\u0629",
+          "wb.pdf": "PDF",
+          "wb.fullscreen": "\u0645\u0644\u0621 \u0627\u0644\u0634\u0627\u0634\u0629",
+          "wb.exitFull": "\u062E\u0631\u0648\u062C \u0645\u0646 \u0645\u0644\u0621 \u0627\u0644\u0634\u0627\u0634\u0629",
+          "wb.zoomIn": "\u062A\u0643\u0628\u064A\u0631",
+          "wb.zoomOut": "\u062A\u0635\u063A\u064A\u0631",
+          "wb.zoomReset": "\u0625\u0639\u0627\u062F\u0629 \u0627\u0644\u062D\u062C\u0645",
+          "wb.pan": "\u062A\u062D\u0631\u064A\u0643",
+          "wb.pages": "\u0627\u0644\u0635\u0641\u062D\u0627\u062A",
+          "wb.pageAdd": "\u0635\u0641\u062D\u0629 \u062C\u062F\u064A\u062F\u0629",
+          "wb.pageDup": "\u0646\u0633\u062E \u0627\u0644\u0635\u0641\u062D\u0629",
+          "wb.pageDel": "\u062D\u0630\u0641 \u0627\u0644\u0635\u0641\u062D\u0629",
           "wb.background": "\u0627\u0644\u062E\u0644\u0641\u064A\u0629",
           "wb.bg.plain": "\u0633\u0627\u062F\u0629",
           "wb.bg.grid": "\u0645\u0631\u0628\u0639\u0627\u062A",
@@ -2332,6 +2356,18 @@
           ctx.restore();
           board.classList.remove("has-ink");
         }
+        /* small handle for js/wb-tools.js: pages, export and full screen need the
+           same canvas, the same snapshot helpers and the same undo stacks */
+        window.__WBAPI = {
+          WB: WB,
+          canvas: canvas,
+          ctx: ctx,
+          board: board,
+          snapshot: snapshot,
+          paintSnapshot: paintSnapshot,
+          pushUndo: pushUndo,
+          clearBoard: clearBoard
+        };
         function strokeWidth() {
           var base = WB.size * scaleFactor();
           if (WB.tool === "highlighter") return base * 3.2;

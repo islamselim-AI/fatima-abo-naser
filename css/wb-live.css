@@ -537,3 +537,194 @@ html.wbs-modal-open { overflow: hidden; }
 /* mushaf page source credit, shown while a mushaf page is on the board */
 .wbs-sheet-credit{margin:-4px 2px 10px;font-size:11px;color:#6b7a90;text-align:right}
 .wbs-sheet-credit a{color:inherit;text-decoration:underline}
+
+/* ---------- board tools: stage, page bar, zoom, full screen ---------- */
+.wbt-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  touch-action: none;
+}
+.wbt-stage > .wb-board {
+  transition: transform .16s ease;
+}
+.wbt-bar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 10px 0 0;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.wbt-bar-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.wbt-bar-end {
+  margin-inline-start: auto;
+}
+.wbt-bar-btn.tool {
+  min-width: 34px;
+  height: 32px;
+  padding: 0 8px;
+  font-size: 14px;
+  line-height: 1;
+}
+.wbt-page-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.wbt-page-chip {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: #16233b;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.wbt-page-chip.is-on {
+  background: #16233b;
+  border-color: #16233b;
+  color: #fff;
+}
+.wbt-zoom-label {
+  min-width: 54px;
+  height: 30px;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: #6b7a90;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.wbt-pan-btn.is-on {
+  background: #16233b;
+  border-color: #16233b;
+  color: #fff;
+}
+.wbt-bar.is-pan .wbt-stage,
+.wbt-bar.is-pan + .wbt-stage .wb-board {
+  cursor: grab;
+}
+.wbt-add {
+  white-space: nowrap;
+}
+/* full screen: the card fills the screen and the board takes the height */
+.wbt-full {
+  position: fixed !important;
+  inset: 0;
+  z-index: 9999;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  background: #f8fbfe;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: auto;
+}
+.wbt-full .wbt-stage {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef4fb;
+}
+.wbt-full .wb-board {
+  width: 100%;
+  max-height: 100%;
+  aspect-ratio: auto;
+  height: 100%;
+}
+
+/* ---------- lesson strip: timer and stars ---------- */
+.wbt-lesson {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex: 1 1 100%;
+  margin: 6px 0 0;
+  padding: 6px 0 0;
+  border-top: 1px dashed var(--line);
+}
+.wbt-lesson-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.wbt-lesson-end {
+  margin-inline-start: auto;
+}
+.wbt-timer-out {
+  font-variant-numeric: tabular-nums;
+  font-size: 20px;
+  font-weight: 700;
+  color: #16233b;
+  min-width: 62px;
+  text-align: center;
+}
+.wbt-min {
+  min-width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: #16233b;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.wbt-min:hover {
+  border-color: #16233b;
+}
+.wbt-star-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+}
+.wbt-star-name {
+  font-size: 12px;
+  color: #6b7a90;
+}
+.wbt-star-val {
+  font-weight: 700;
+  color: #16233b;
+  min-width: 16px;
+  text-align: center;
+}
+.wbt-star-btn {
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: #f59e0b;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+.wbt-star-minus {
+  color: #6b7a90;
+}
+.wbt-lesson-btn.is-on {
+  background: #16233b;
+  border-color: #16233b;
+  color: #fff;
+}
