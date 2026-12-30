@@ -409,7 +409,7 @@
           "games.kahoot.teacher.note": "the create page opens straight away; sign in or make a free account, then start the quiz.",
           "wb.eyebrow": "During the lesson",
           "wb.h1": "Interactive whiteboard",
-          "wb.lead": "Write, draw and rub out together. Use a pen, a finger or a stylus. Nothing is saved, so each lesson starts on a clean board.",
+          "wb.lead": "Write, draw and rub out together. Use a pen, a finger or a stylus. The board is not saved after the lesson ends.",
           "wb.colors": "Colours",
           "wb.sizes": "Pen size",
           "wb.eraser": "Eraser",
@@ -653,7 +653,7 @@
           "games.kahoot.teacher.note": "صفحة الإنشاء تفتح مباشرة؛ سجّلي الدخول أو أنشئي حسابًا مجانيًا ثم ابدئي الكويز.",
           "wb.eyebrow": "\u062F\u0627\u062E\u0644 \u0627\u0644\u062D\u0635\u0629",
           "wb.h1": "\u0627\u0644\u0633\u0628\u0648\u0631\u0629 \u0627\u0644\u062A\u0641\u0627\u0639\u0644\u064A\u0629",
-          "wb.lead": "\u0627\u0643\u062A\u0628 \u0648\u0627\u0631\u0633\u0645 \u0648\u0627\u0645\u0633\u062D \u0645\u0639\u064B\u0627. \u0627\u0633\u062A\u062E\u062F\u0645 \u0627\u0644\u0642\u0644\u0645 \u0623\u0648 \u0627\u0644\u0625\u0635\u0628\u0639 \u0623\u0648 \u0627\u0644\u0642\u0644\u0645 \u0627\u0644\u0631\u0642\u0645\u064A. \u0644\u0627 \u064A\u064F\u062D\u0641\u0638 \u0634\u064A\u0621\u060C \u0641\u0643\u0644 \u062D\u0635\u0629 \u062A\u0628\u062F\u0623 \u0645\u0646 \u0633\u0628\u0648\u0631\u0629 \u0646\u0638\u064A\u0641\u0629.",
+          "wb.lead": "\u0627\u0643\u062A\u0628 \u0648\u0627\u0631\u0633\u0645 \u0648\u0627\u0645\u0633\u062D \u0645\u0639\u064B\u0627. \u0627\u0633\u062A\u062E\u062F\u0645 \u0627\u0644\u0642\u0644\u0645 \u0623\u0648 \u0627\u0644\u0625\u0635\u0628\u0639 \u0623\u0648 \u0627\u0644\u0642\u0644\u0645 \u0627\u0644\u0631\u0642\u0645\u064A. \u0627\u0644\u0633\u0628\u0648\u0631\u0629 \u0644\u0627 \u062A\u064F\u062D\u0641\u0638 \u0628\u0639\u062F \u0627\u0646\u062A\u0647\u0627\u0621 \u0627\u0644\u062D\u0635\u0629.",
           "wb.colors": "\u0627\u0644\u0623\u0644\u0648\u0627\u0646",
           "wb.sizes": "\u062D\u062C\u0645 \u0627\u0644\u0642\u0644\u0645",
           "wb.eraser": "\u0645\u0645\u062D\u0627\u0629",
@@ -4287,7 +4287,7 @@
     <header class="page-head">
       <p class="eyebrow" data-i18n="wb.eyebrow">During the lesson</p>
       <h1 data-i18n="wb.h1">Interactive whiteboard</h1>
-      <p data-i18n="wb.lead">Write, draw and rub out together. Use a pen, a finger or a stylus. Nothing is saved, so each lesson starts on a clean board.</p>
+      <p data-i18n="wb.lead">Write, draw and rub out together. Use a pen, a finger or a stylus. The board is not saved after the lesson ends.</p>
     </header>
 
     <div class="wb">
