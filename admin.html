@@ -176,6 +176,12 @@
       <p class="adm-msg" id="vidMsg"></p>
     </div>
 
+    <div class="adm-card" id="booksCard">
+      <h2 id="booksT"></h2>
+      <p class="adm-hint" id="booksH"></p>
+      <div id="booksList" style="display:grid;gap:8px"></div>
+    </div>
+
     <p class="adm-foot" id="foot"></p>
   </section>
 
@@ -205,6 +211,10 @@
       "lock.pass": "كلمة السر",
       "lock.go": "فتح",
       "lock.forget": "نسيت كلمة السر؟ امسح بيانات الجهاز وابدأ من جديد",
+      "books.t": "الكتب",
+      "books.h": "الكتب التلاتة محفوظة عندنا في الموقع، صفحة صفحة، ومش متاحة في المكتبة العامة. من هنا تفتح أي كتاب في السبورة على طول.",
+      "books.open": "افتح في الحصة",
+      "books.pages": "{n} صفحة",
       "edit.who": "إنت بتعدل في محتوى الموقع",
       "edit.logout": "خروج",
       "lesson.t": "مواعيد الحصص",
@@ -257,6 +267,10 @@
       "lock.pass": "Password",
       "lock.go": "Unlock",
       "lock.forget": "Forgot the password? Clear this device and start again",
+      "books.t": "Books",
+      "books.h": "The three readers are stored on this site, page by page, and are not in the public library. Open any of them in the board from here.",
+      "books.open": "Open in the lesson",
+      "books.pages": "{n} pages",
       "edit.who": "You are editing the site's content",
       "edit.logout": "Sign out",
       "lesson.t": "Lesson times",
@@ -579,6 +593,9 @@
     $("vidNoteArL").textContent = t("vid.noteAr");
     $("vidNoteEnL").textContent = t("vid.noteEn");
     $("vidSave").textContent = t("vid.add");
+    $("booksT").textContent = t("books.t");
+    $("booksH").textContent = t("books.h");
+    renderBooksCard();
     $("foot").innerHTML = "";
     var f = document.createElement("span");
     f.textContent = t("foot") + " ";
@@ -598,6 +615,40 @@
       });
     }
     document.title = t("title");
+  }
+
+  /* ---------- books ---------- */
+  /* The same three readers the board offers, with the pages stored in images/books/. */
+  var BOOKS = [
+    { id: "noor", ar: "نور البيان", en: "Nour al-Bayan", pages: 98 },
+    { id: "fath", ar: "فتح الرحمن", en: "Fath ar-Rahman", pages: 93 },
+    { id: "baghdadiya", ar: "القاعدة البغدادية", en: "Al-Qaida al-Baghdadiyya", pages: 74 }
+  ];
+  function renderBooksCard() {
+    var box = $("booksList");
+    if (!box) return;
+    box.innerHTML = "";
+    BOOKS.forEach(function (b) {
+      var row = document.createElement("div");
+      row.className = "book-row";
+      row.style.cssText = "display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line,#E3ECF6);border-radius:12px;padding:10px 12px";
+      var name = document.createElement("strong");
+      name.textContent = lang === "ar" ? b.ar : b.en;
+      name.style.flex = "1 1 auto";
+      var pages = document.createElement("span");
+      pages.className = "adm-hint";
+      pages.style.margin = "0";
+      pages.textContent = t("books.pages").replace("{n}", b.pages);
+      var go = document.createElement("a");
+      go.className = "adm-btn";
+      go.style.cssText = "text-decoration:none;display:inline-block";
+      go.href = "index.html#/whiteboard?book=" + encodeURIComponent(b.id) + "&page=1";
+      go.textContent = t("books.open");
+      row.appendChild(name);
+      row.appendChild(pages);
+      row.appendChild(go);
+      box.appendChild(row);
+    });
   }
 
   /* ---------- slots ---------- */

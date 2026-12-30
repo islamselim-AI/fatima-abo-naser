@@ -45,3 +45,28 @@ variants, supplied by the site owner and kept here untouched:
   images/doly-archive/original/  as generated, transparent, 1024 x 1024 RGBA
   images/doly-archive/colour/    body colour matched to #2080D0
 See images/doly-archive/README.md.
+
+3. The three readers — images/books/noor, images/books/fath, images/books/baghdadiya
+------------------------------------------------------------------------
+Nour al-Bayan (98 pages), Fath ar-Rahman (93 pages) and Al-Qaida al-Baghdadiyya
+(74 pages) are copied here page by page so a lesson does not depend on another
+site staying reachable. Each set was downloaded on 30 December 2026 from the
+published copy of the book on archive.org:
+
+  noor        https://archive.org/details/20200405_20200405_0911
+  fath        https://archive.org/details/1-compressed_202607
+  baghdadiya  https://archive.org/details/216-pdf_202105
+
+No licence grant is recorded for any of the three. archive.org publishes the
+scans without stating the rights holder's permission, and the books themselves
+are printed teaching material whose rights stay with their authors and
+publishers. They are here for one teacher's own lessons with her students, not
+as a public republication: the pages are not listed in the public library, and
+they are reachable only from inside a lesson session and from the site admin
+page. If the rights holder objects, the folder can be deleted and the board
+falls back to loading the page from archive.org.
+
+Processing: each page was downloaded at the archive.org 800 px JPEG rendition
+and re-encoded to WebP (long edge 900 px, quality 72) to keep the repository
+small. Nothing was cropped, redrawn or retouched.
+

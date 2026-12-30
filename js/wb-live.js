@@ -1593,7 +1593,18 @@
     for (var i = 0; i < BOOKS_SHEET.length; i++) if (BOOKS_SHEET[i].id === id) return BOOKS_SHEET[i];
     return null;
   }
+  /* The three readers are copied into the repository, one webp per page, so a lesson does not
+     depend on archive.org being reachable while the student is watching. If a page is missing
+     from the local copy the sheet falls back to the archive.org image for that page. */
+  function bookPageNum(n) {
+    var t = String(Math.max(1, n));
+    while (t.length < 3) t = "0" + t;
+    return t;
+  }
   function bookPageUrl(b, n) {
+    return "images/books/" + b.id + "/" + bookPageNum(n) + ".webp";
+  }
+  function bookArchiveUrl(b, n) {
     return "https://archive.org/download/" + b.archive + "/page/n" + (Math.max(1, n) - 1) + "_w800.jpg";
   }
   function showBookPage(id, n) {
@@ -1784,8 +1795,18 @@
     S.sheet = SHEET.kind ? SHEET : null;
     var layer = q("#wbSheet"), img = q("#wbSheetImg"), nav = q("#wbsSheetNav"), clearBtn = q("#wbsSheetClear");
     if (!layer || !img) return;
+    img.onerror = null;
     if (!SHEET.kind) { layer.hidden = true; img.removeAttribute("src"); }
-    else { img.src = SHEET.src; layer.hidden = false; }
+    else {
+      img.src = SHEET.src; layer.hidden = false;
+      var bk = SHEET.kind === "book" ? bookById(SHEET.book) : null;
+      if (bk) {
+        img.onerror = function () {
+          img.onerror = null;
+          if (String(img.src).indexOf("archive.org") < 0) img.src = bookArchiveUrl(bk, SHEET.page);
+        };
+      }
+    }
     if (nav) nav.hidden = !(SHEET.kind === "mushaf" || SHEET.kind === "pdf" || SHEET.kind === "book");
     var lbl = q("#wbsSheetPage");
     if (lbl) lbl.textContent = (SHEET.kind === "mushaf" || SHEET.kind === "pdf" || SHEET.kind === "book") ? L("pageOf", { n: SHEET.page, total: SHEET.total }) : "";
@@ -1948,9 +1969,19 @@
       resumeTeacher();
     }
     /* the board page may finish drawing after this runs: keep trying until the bar is in */
+    var wantedBook = /[?&]book=([a-z]+)/.exec(hash);
+    var wantedPage = /[?&]page=(\d+)/.exec(hash);
     (function buildWhenReady(n) {
       buildSheetUI();
-      if (q("#wbsSheetBar") || n <= 0) return;
+      if (q("#wbsSheetBar")) {
+        if (wantedBook && S.role !== "student") {
+          var bk = bookById(wantedBook[1]);
+          if (bk) showBookPage(bk.id, wantedPage ? parseInt(wantedPage[1], 10) : 1);
+          wantedBook = null;
+        }
+        return;
+      }
+      if (n <= 0) return;
       setTimeout(function () { buildWhenReady(n - 1); }, 400);
     })(40);
     attachRecorder();
