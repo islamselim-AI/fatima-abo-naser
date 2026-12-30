@@ -1045,3 +1045,27 @@ html.wbs-modal-open { overflow: hidden; }
   min-width: 30px;
   padding: 4px 8px;
 }
+
+@media (max-width: 860px) {
+  /* each bar takes its own full-width row on a phone */
+  .wbt-rail > * {
+    flex: 1 1 100%;
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+@media (max-width: 860px) {
+  /* inner rows must not size themselves to their content on a narrow screen */
+  .wbt-rail .wb-bar,
+  .wbt-rail .wb-row,
+  .wbt-rail .wb-group,
+  .wbt-rail #wbBar,
+  .wbt-rail #wbsSheetBar,
+  .wbt-rail .wbt-bar-group {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+}
