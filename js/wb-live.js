@@ -281,16 +281,25 @@
 
   /* ---------------- relay ---------------- */
   function connect() {
-    if (!window.WBMQTT || S.client) return;
-    S.client = new WBMQTT.Client({
-      url: RELAY,
+    if (S.client) return;
+    var cfg = window.FAN_FB_CONFIG;
+    var opts = {
       onStatus: function (st) {
         S.connected = st === "open";
         paintConn();
         if (st === "open") onOpen();
       },
       onMessage: onMessage
-    });
+    };
+    if (cfg && cfg.databaseURL && window.WBFB) {
+      opts.url = cfg.databaseURL;
+      S.client = new WBFB.Client(opts);
+    } else if (window.WBMQTT) {
+      opts.url = RELAY;
+      S.client = new WBMQTT.Client(opts);
+    } else {
+      return;
+    }
     S.client.connect();
   }
   function onOpen() {
