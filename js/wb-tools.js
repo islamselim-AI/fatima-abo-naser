@@ -481,8 +481,8 @@
     /* save and PDF sit in the sheet bar, where the board and its sheet are handled */
     var sheetBar = document.getElementById("wbsSheetBar");
     var row = document.querySelector(".wb-group-end");
-    var save = mkButton("wbSave", T("save"), T("save"), saveImage);
-    var pdf = mkButton("wbPdf", T("pdf"), T("pdf"), savePdf);
+    var save = mkButton("wbSave", T("save"), T("save"), saveImage, "wbs-tool");
+    var pdf = mkButton("wbPdf", T("pdf"), T("pdf"), savePdf, "wbs-tool");
     if (sheetBar) {
       var grow = sheetBar.querySelector(".wbs-grow");
       sheetBar.insertBefore(pdf, grow);
