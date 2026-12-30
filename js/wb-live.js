@@ -107,6 +107,11 @@
       pending: "بانتظار الواجب",
       liveLead: "جلسة مباشرة: تكتبين على سبورتك والأستاذة تشوفك وأنتِ بتكتبي.",
       sheetLabel: "خلفية السبورة",
+      book: "كتاب",
+      bookTitle: "افتح كتاب",
+      bookLead: "اختار الكتاب ورقم الصفحة، والصفحة تظهر للطلاب في الحصة، وتقدر تحركها وتكبّرها.",
+      bookPick: "الكتاب",
+      openBook: "افتح الصفحة",
       mushaf: "صفحة مصحف",
       insertImage: "صورة",
       insertPdf: "ملف PDF",
@@ -224,6 +229,11 @@
       pending: "Waiting for homework",
       liveLead: "A live session: you write on your own board and your teacher sees it as you write.",
       sheetLabel: "Board background",
+      book: "Book",
+      bookTitle: "Open a book",
+      bookLead: "Pick the book and the page; it appears for your students in the session, and you can move and zoom it.",
+      bookPick: "Book",
+      openBook: "Open the page",
       mushaf: "Mushaf page",
       insertImage: "Image",
       insertPdf: "PDF",
@@ -1573,6 +1583,55 @@
     if (e.key === "Escape" && FULL) { FULL = false; paintFullscreen(); }
   });
 
+  /* the three readers, opened into the session as a page behind the board */
+  var BOOKS_SHEET = [
+    { id: "noor", ar: "نور البيان", en: "Nour al-Bayan", archive: "20200405_20200405_0911", pages: 98 },
+    { id: "fath", ar: "فتح الرحمن", en: "Fath ar-Rahman", archive: "1-compressed_202607", pages: 93 },
+    { id: "baghdadiya", ar: "القاعدة البغدادية", en: "Al-Qaida al-Baghdadiyya", archive: "216-pdf_202105", pages: 74 }
+  ];
+  function bookById(id) {
+    for (var i = 0; i < BOOKS_SHEET.length; i++) if (BOOKS_SHEET[i].id === id) return BOOKS_SHEET[i];
+    return null;
+  }
+  function bookPageUrl(b, n) {
+    return "https://archive.org/download/" + b.archive + "/page/n" + (Math.max(1, n) - 1) + "_w800.jpg";
+  }
+  function showBookPage(id, n) {
+    var b = bookById(id);
+    if (!b) return;
+    n = Math.max(1, Math.min(b.pages, parseInt(n, 10) || 1));
+    setSheet({ t: "sheet", kind: "book", book: id, page: n, total: b.pages, src: bookPageUrl(b, n), label: isAr() ? b.ar : b.en }, true);
+  }
+  function openBookPicker() {
+    if (q("#wbsBookDlg")) return;
+    var m = el("div", "wbs-modal");
+    m.id = "wbsBookDlg";
+    var opts = BOOKS_SHEET.map(function (b) {
+      return '<option value="' + b.id + '">' + esc(isAr() ? b.ar : b.en) + " — " + b.pages + " " + (isAr() ? "صفحة" : "pages") + "</option>";
+    }).join("");
+    m.innerHTML =
+      '<div class="wbs-dlg wbs-dlg-sm" role="dialog" aria-modal="true">' +
+      '<button type="button" class="wbs-x" id="wbsBookClose" aria-label="' + esc(L("close")) + '">&times;</button>' +
+      '<h2>' + L("bookTitle") + "</h2>" +
+      '<p class="wbs-lead">' + L("bookLead") + "</p>" +
+      '<label class="wbs-field"><span>' + L("bookPick") + '</span><select id="wbsBookSel">' + opts + "</select></label>" +
+      '<div class="wbs-mushaf-go"><input id="wbsBookPage" type="number" min="1" max="604" inputmode="numeric" placeholder="' + esc(L("pageNumber")) + '">' +
+      '<button type="button" class="wbs-btn primary" id="wbsBookGo">' + L("openBook") + "</button></div>" +
+      "</div>";
+    document.body.appendChild(m);
+    function close() { if (m.parentNode) m.parentNode.removeChild(m); }
+    q("#wbsBookClose", m).addEventListener("click", close);
+    m.addEventListener("click", function (e) { if (e.target === m) close(); });
+    q("#wbsBookGo", m).addEventListener("click", function () {
+      var v = parseInt(q("#wbsBookPage", m).value, 10) || 1;
+      showBookPage(q("#wbsBookSel", m).value, v);
+      close();
+    });
+    q("#wbsBookPage", m).addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { showBookPage(q("#wbsBookSel", m).value, parseInt(this.value, 10) || 1); close(); }
+    });
+  }
+
   function buildSheetUI() {
     var wb = q('.page[data-page="whiteboard"] .wb');
     var board = q("#wbBoard");
@@ -1582,6 +1641,7 @@
     bar.innerHTML =
       '<span class="wbs-sheet-label" data-wbs-key="sheetLabel">' + L("sheetLabel") + "</span>" +
       '<button type="button" class="wbs-tool" id="wbsMushaf" data-wbs-key="mushaf">' + L("mushaf") + "</button>" +
+      '<button type="button" class="wbs-tool" id="wbsBook" data-wbs-key="book">' + L("book") + "</button>" +
       '<button type="button" class="wbs-tool" id="wbsImage" data-wbs-key="insertImage">' + L("insertImage") + "</button>" +
       '<button type="button" class="wbs-tool" id="wbsPdf" data-wbs-key="insertPdf">' + L("insertPdf") + "</button>" +
       '<span class="wbs-sheet-nav" id="wbsSheetNav" hidden>' +
@@ -1618,6 +1678,8 @@
     pdfInput.type = "file"; pdfInput.accept = "application/pdf"; pdfInput.id = "wbsPdfFile"; pdfInput.hidden = true;
     document.body.appendChild(pdfInput);
     q("#wbsMushaf").addEventListener("click", openMushafPicker);
+    var bookBtn = q("#wbsBook");
+    if (bookBtn) bookBtn.addEventListener("click", openBookPicker);
     q("#wbsImage").addEventListener("click", function () { imgInput.click(); });
     q("#wbsPdf").addEventListener("click", function () { pdfInput.click(); });
     q("#wbsSheetPrev").addEventListener("click", function () { sheetStep(-1); });
@@ -1724,12 +1786,16 @@
     if (!layer || !img) return;
     if (!SHEET.kind) { layer.hidden = true; img.removeAttribute("src"); }
     else { img.src = SHEET.src; layer.hidden = false; }
-    if (nav) nav.hidden = !(SHEET.kind === "mushaf" || SHEET.kind === "pdf");
+    if (nav) nav.hidden = !(SHEET.kind === "mushaf" || SHEET.kind === "pdf" || SHEET.kind === "book");
     var lbl = q("#wbsSheetPage");
-    if (lbl) lbl.textContent = (SHEET.kind === "mushaf" || SHEET.kind === "pdf") ? L("pageOf", { n: SHEET.page, total: SHEET.total }) : "";
+    if (lbl) lbl.textContent = (SHEET.kind === "mushaf" || SHEET.kind === "pdf" || SHEET.kind === "book") ? L("pageOf", { n: SHEET.page, total: SHEET.total }) : "";
     if (clearBtn) clearBtn.hidden = !SHEET.kind;
     var credit = q("#wbsCredit");
-    if (credit) credit.hidden = SHEET.kind !== "mushaf";
+    if (credit) {
+      if (SHEET.kind === "mushaf") { credit.hidden = false; credit.innerHTML = CREDIT_HTML; }
+      else if (SHEET.kind === "book") { credit.hidden = false; credit.textContent = SHEET.label || ""; }
+      else { credit.hidden = true; }
+    }
     SHEETVIEW = { s: 1, x: 0, y: 0 };
     paintSheetView();
     if (share && S.code && S.client) {
@@ -1740,6 +1806,7 @@
   function setSheet(s, share) { applySheet(s, share); }
   function sheetStep(d) {
     if (SHEET.kind === "mushaf") showMushafPage(SHEET.page + d);
+    else if (SHEET.kind === "book") showBookPage(SHEET.book || (BOOKS_SHEET[0] && BOOKS_SHEET[0].id), SHEET.page + d);
     else if (SHEET.kind === "pdf") renderPdfPage(SHEET.page + d);
   }
   function showMushafPage(n) {

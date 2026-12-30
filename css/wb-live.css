@@ -1162,3 +1162,9 @@ body.wb-full .wb-board { max-height: calc(100vh - 120px); }
 }
 .wbs-full-exit[hidden] { display: none; }
 .wbs-full-exit:hover { background: var(--navy); }
+.wbs-field { display: grid; gap: 6px; margin: 10px 0; font-size: 14px; color: var(--navy); }
+.wbs-field select {
+  font: inherit; font-size: 15px;
+  padding: 10px 12px; border-radius: 12px;
+  border: 1px solid var(--line); background: #fff; color: var(--navy);
+}
