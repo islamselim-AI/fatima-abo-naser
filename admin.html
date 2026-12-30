@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#16233B">
+<title>إدارة الموقع — الأستاذة فاطمة أبو ناصر</title>
+<link rel="icon" type="image/png" sizes="512x512" href="images/favicon.png">
+<link rel="stylesheet" href="css/main.css?v=4903042d">
+<style>
+  body.adm {
+    margin: 0;
+    background: var(--bg);
+    color: var(--body);
+    font-size: 16.5px;
+    line-height: 1.7;
+    padding-bottom: 40px;
+  }
+  html[lang=ar] body.adm { font-family: var(--font-arabic); }
+  .adm-head {
+    position: sticky; top: 0; z-index: 5;
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px;
+    background: var(--navy);
+    color: #fff;
+  }
+  .adm-head h1 { margin: 0; font-size: 17px; color: #fff; flex: 1 1 auto; }
+  .adm-lang {
+    font: inherit; font-size: 13px; font-weight: 700;
+    padding: 7px 12px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.35);
+    background: rgba(255,255,255,.12); color: #fff;
+    cursor: pointer;
+  }
+  .adm-wrap { max-width: 720px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
+  #screenEdit { display: grid; gap: 14px; }
+  .adm-card[hidden], #screenEdit[hidden] { display: none; }
+  .adm-card {
+    background: #fff; border: 1px solid var(--line);
+    border-radius: var(--radius); box-shadow: var(--shadow-sm);
+    padding: 16px; display: grid; gap: 10px;
+  }
+  .adm-card h2 { margin: 0; font-size: 17px; color: var(--navy); }
+  .adm-hint { margin: 0; font-size: 13px; color: var(--muted); }
+  .adm-card label { font-size: 13.5px; font-weight: 700; color: var(--navy); }
+  .adm-card input[type=password],
+  .adm-card input[type=text],
+  .adm-card input[type=url],
+  .adm-card input[type=time],
+  .adm-card select,
+  .adm-card textarea {
+    font: inherit; font-size: 16px;
+    width: 100%; box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid var(--line); border-radius: 12px;
+    background: #fff; color: var(--navy);
+  }
+  .adm-card textarea { resize: vertical; min-height: 74px; line-height: 1.6; }
+  .adm-btn {
+    font: inherit; font-size: 16px; font-weight: 800;
+    padding: 13px 18px; border: 0; border-radius: 13px;
+    background: linear-gradient(90deg, var(--blue-600) 0%, var(--sky) 100%);
+    color: #fff; cursor: pointer;
+  }
+  .adm-btn:disabled { opacity: .6; }
+  .adm-btn.ghost {
+    background: #fff; color: var(--blue-600);
+    border: 1px solid var(--sky-100);
+  }
+  .adm-link {
+    font: inherit; font-size: 13.5px;
+    background: none; border: 0; padding: 6px 0;
+    color: var(--blue-600); text-decoration: underline; cursor: pointer;
+    justify-self: start;
+  }
+  .adm-msg { margin: 0; font-size: 13.5px; min-height: 20px; color: var(--muted); }
+  .adm-msg.ok { color: var(--ok); font-weight: 700; }
+  .adm-msg.err { color: var(--warn); font-weight: 700; }
+  .adm-bar { display: flex; align-items: center; gap: 10px; }
+  .adm-who { font-size: 13.5px; color: var(--muted); flex: 1 1 auto; }
+  .slot-wrap { display: grid; gap: 4px; }
+  .slot-note { margin: 0; font-size: 12.5px; color: var(--muted); padding-inline-start: 2px; }
+  .slot-row { display: grid; grid-template-columns: 1fr 118px 40px; gap: 8px; align-items: center; }
+  .slot-del {
+    font: inherit; font-size: 18px; line-height: 1;
+    width: 40px; height: 42px;
+    border: 1px solid var(--line); border-radius: 11px;
+    background: #fff; color: var(--warn); cursor: pointer;
+  }
+  .adm-switch { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+  .adm-switch input { width: 22px; height: 22px; }
+  .adm-foot { text-align: center; font-size: 13px; color: var(--muted); padding: 4px 0 0; }
+  .adm-foot a { color: var(--blue-600); }
+  @media (max-width: 420px) {
+    .slot-row { grid-template-columns: 1fr 104px 38px; }
+  }
+</style>
+</head>
+<body class="adm">
+
+<header class="adm-head">
+  <h1 id="admTitle">إدارة الموقع</h1>
+  <button class="adm-lang" id="langBtn" type="button">English</button>
+</header>
+
+<main class="adm-wrap">
+
+  <!-- first time: password + access key -->
+  <section class="adm-card" id="screenSetup" hidden>
+    <h2 id="setupT">الدخول لأول مرة</h2>
+    <p class="adm-hint" id="setupH"></p>
+    <label id="setupPassL" for="setupPass"></label>
+    <input id="setupPass" type="password" autocomplete="new-password" spellcheck="false">
+    <label id="setupTokenL" for="setupToken"></label>
+    <input id="setupToken" type="password" autocomplete="off" spellcheck="false" dir="ltr">
+    <p class="adm-hint" id="setupTokenH"></p>
+    <button class="adm-btn" id="setupGo" type="button"></button>
+    <p class="adm-msg" id="setupMsg"></p>
+  </section>
+
+  <!-- later: password only -->
+  <section class="adm-card" id="screenLock" hidden>
+    <h2 id="lockT"></h2>
+    <label id="lockPassL" for="lockPass"></label>
+    <input id="lockPass" type="password" autocomplete="current-password">
+    <button class="adm-btn" id="lockGo" type="button"></button>
+    <button class="adm-link" id="lockForget" type="button"></button>
+    <p class="adm-msg" id="lockMsg"></p>
+  </section>
+
+  <!-- editor -->
+  <section id="screenEdit" hidden>
+    <div class="adm-bar">
+      <span class="adm-who" id="editWho"></span>
+      <button class="adm-link" id="logout" type="button"></button>
+    </div>
+
+    <div class="adm-card">
+      <h2 id="lessonT"></h2>
+      <p class="adm-hint" id="lessonH"></p>
+      <label id="stuZoneL" for="stuZone"></label>
+      <select id="stuZone"></select>
+      <div id="slotList" style="display:grid;gap:8px"></div>
+      <button class="adm-btn ghost" id="slotAdd" type="button"></button>
+      <button class="adm-btn" id="slotSave" type="button"></button>
+      <p class="adm-msg" id="slotMsg"></p>
+    </div>
+
+    <div class="adm-card">
+      <h2 id="annT"></h2>
+      <label class="adm-switch"><input type="checkbox" id="annOn"> <span id="annOnL"></span></label>
+      <label id="annArL" for="annAr"></label>
+      <textarea id="annAr" rows="3"></textarea>
+      <label id="annEnL" for="annEn"></label>
+      <textarea id="annEn" rows="3" dir="ltr"></textarea>
+      <button class="adm-btn" id="annSave" type="button"></button>
+      <p class="adm-msg" id="annMsg"></p>
+    </div>
+
+    <div class="adm-card">
+      <h2 id="vidT"></h2>
+      <label id="vidTopicL" for="vidTopic"></label>
+      <select id="vidTopic"></select>
+      <label id="vidTitleArL" for="vidTitleAr"></label>
+      <input id="vidTitleAr" type="text">
+      <label id="vidTitleEnL" for="vidTitleEn"></label>
+      <input id="vidTitleEn" type="text" dir="ltr">
+      <label id="vidLinkL" for="vidLink"></label>
+      <input id="vidLink" type="text" dir="ltr" inputmode="url" placeholder="https://youtu.be/...">
+      <label id="vidNoteArL" for="vidNoteAr"></label>
+      <textarea id="vidNoteAr" rows="2"></textarea>
+      <label id="vidNoteEnL" for="vidNoteEn"></label>
+      <textarea id="vidNoteEn" rows="2" dir="ltr"></textarea>
+      <button class="adm-btn" id="vidSave" type="button"></button>
+      <p class="adm-msg" id="vidMsg"></p>
+    </div>
+
+    <p class="adm-foot" id="foot"></p>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var OWNER = "islamselim-AI";
+  var REPO = "fatima-abo-naser";
+  var BRANCH = "main";
+  var PATH = "content.json";
+  var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/" + PATH;
+  var STORE = "fanAdmin";
+
+  var L = {
+    ar: {
+      title: "إدارة الموقع",
+      "setup.t": "الدخول لأول مرة",
+      "setup.h": "اختار كلمة سر لنفسك، وحط مفتاح الدخول اللي عملته على GitHub. المفتاح بيتخزن مشفّر على الجهاز ده بس، ومش بيتبعت لحد.",
+      "setup.pass": "كلمة السر (٦ حروف على الأقل)",
+      "setup.token": "مفتاح GitHub",
+      "setup.tokenh": "من GitHub: Settings ← Developer settings ← Personal access tokens ← Fine-grained tokens ← صلاحية Contents: Read and write على مستودع fatima-abo-naser بس.",
+      "setup.go": "دخول",
+      "lock.t": "ادخل كلمة السر",
+      "lock.pass": "كلمة السر",
+      "lock.go": "فتح",
+      "lock.forget": "نسيت كلمة السر؟ امسح بيانات الجهاز وابدأ من جديد",
+      "edit.who": "إنت بتعدل في محتوى الموقع",
+      "edit.logout": "خروج",
+      "lesson.t": "مواعيد الحصص",
+      "lesson.h": "المواعيد هنا بس، ومش بتظهر للطلاب على الموقع. اكتب الميعاد بتوقيت القاهرة، واختار بلد الطالب عشان تشوف ميعاده هو كمان.",
+      "lesson.zone": "توقيت الطالب",
+      "lesson.autozone": "توقيت الجهاز",
+      "lesson.teacher": "القاهرة",
+      "lesson.student": "الطالب",
+      "lesson.add": "+ ميعاد تاني",
+      "lesson.day": "اليوم",
+      "lesson.time": "الساعة",
+      "lesson.del": "امسح الميعاد",
+      "ann.t": "تنبيه في الصفحة الأولى",
+      "ann.on": "التنبيه ظاهر للزوار",
+      "ann.ar": "النص بالعربي",
+      "ann.en": "النص بالإنجليزي",
+      "vid.t": "إضافة فيديو",
+      "vid.topic": "الموضوع",
+      "vid.titleAr": "عنوان الفيديو بالعربي",
+      "vid.titleEn": "عنوان الفيديو بالإنجليزي",
+      "vid.link": "لينك الفيديو على يوتيوب",
+      "vid.noteAr": "وصف قصير بالعربي (اختياري)",
+      "vid.noteEn": "وصف قصير بالإنجليزي (اختياري)",
+      "vid.add": "أضف الفيديو",
+      "save": "حفظ ونشر",
+      "saving": "بيتحفظ…",
+      "saved": "اتحفظ ✓ الموقع هيتحدث في خلال دقيقة",
+      "err": "مش عارف يحفظ: {e}",
+      "badkey": "المفتاح مش مقبول. اتأكد إنه صح وإن عنده صلاحية Contents: Read and write على المستودع.",
+      "badpass": "كلمة السر غلط.",
+      "shortpass": "كلمة السر لازم ٦ حروف على الأقل.",
+      "nokey": "حط مفتاح GitHub الأول.",
+      "needann": "اكتب نص التنبيه الأول.",
+      "needtitle": "اكتب عنوان الفيديو (عربي أو إنجليزي).",
+      "needlink": "حط لينك يوتيوب صح.",
+      "days": ["الأحد", "الاتنين", "التلات", "الأربع", "الخميس", "الجمعة", "السبت"],
+      "topics": { letters: "الحروف والأصوات", reading: "القراءة", words: "الكلمات", quran: "القرآن" },
+      "foot": "المحتوى بيتحفظ في ملف content.json في المستودع، والموقع بيتحدث بعده بدقيقة تقريبًا.",
+      "footlink": "افتح الموقع"
+    },
+    en: {
+      title: "Site admin",
+      "setup.t": "First time here",
+      "setup.h": "Choose a password for yourself, then paste the access key you made on GitHub. The key is stored encrypted on this device only and is never sent anywhere else.",
+      "setup.pass": "Password (6 characters or more)",
+      "setup.token": "GitHub access key",
+      "setup.tokenh": "On GitHub: Settings, Developer settings, Personal access tokens, Fine-grained tokens, with Contents: Read and write on the fatima-abo-naser repository only.",
+      "setup.go": "Enter",
+      "lock.t": "Enter your password",
+      "lock.pass": "Password",
+      "lock.go": "Unlock",
+      "lock.forget": "Forgot the password? Clear this device and start again",
+      "edit.who": "You are editing the site's content",
+      "edit.logout": "Sign out",
+      "lesson.t": "Lesson times",
+      "lesson.h": "These times stay here and are never shown to students on the site. Write the time in Cairo time, then pick the student's country to see their own time as well.",
+      "lesson.zone": "Student's time zone",
+      "lesson.autozone": "This device's time",
+      "lesson.teacher": "Cairo",
+      "lesson.student": "Student",
+      "lesson.add": "+ Another time",
+      "lesson.day": "Day",
+      "lesson.time": "Time",
+      "lesson.del": "Remove this time",
+      "ann.t": "Notice on the home page",
+      "ann.on": "The notice is visible to visitors",
+      "ann.ar": "Text in Arabic",
+      "ann.en": "Text in English",
+      "vid.t": "Add a video",
+      "vid.topic": "Topic",
+      "vid.titleAr": "Video title in Arabic",
+      "vid.titleEn": "Video title in English",
+      "vid.link": "YouTube link",
+      "vid.noteAr": "Short note in Arabic (optional)",
+      "vid.noteEn": "Short note in English (optional)",
+      "vid.add": "Add the video",
+      "save": "Save and publish",
+      "saving": "Saving…",
+      "saved": "Saved. The site updates in about a minute.",
+      "err": "Could not save: {e}",
+      "badkey": "That key was refused. Check it is correct and has Contents: Read and write on this repository.",
+      "badpass": "Wrong password.",
+      "shortpass": "The password needs at least 6 characters.",
+      "nokey": "Paste your GitHub access key first.",
+      "needann": "Write the notice text first.",
+      "needtitle": "Give the video a title, in Arabic or English.",
+      "needlink": "Paste a valid YouTube link.",
+      "days": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "topics": { letters: "Letters & sounds", reading: "Reading", words: "Vocabulary", quran: "Qur'an" },
+      "foot": "The content is saved in content.json in the repository; the site updates about a minute later.",
+      "footlink": "Open the site"
+    }
+  };
+
+  var TEACHER_ZONE = "Africa/Cairo";
+  var ZONE_STORE = "fanAdminZone";
+  var ALIAS = { "Europe/Istanbul": "Asia/Istanbul", "Asia/Calcutta": "Asia/Kolkata", "Europe/Kiev": "Europe/Kyiv" };
+
+  function offMs(ms, zone) {
+    var parts = {};
+    new Intl.DateTimeFormat("en-US", { timeZone: zone, hour12: false, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(new Date(ms)).forEach(function (x) { parts[x.type] = x.value; });
+    return Date.UTC(+parts.year, +parts.month - 1, +parts.day, parseInt(parts.hour, 10) % 24, +parts.minute, +parts.second) - ms;
+  }
+  function wallToInstant(y, m, d, hh, mm, zone) {
+    var guess = Date.UTC(y, m - 1, d, hh, mm);
+    var a = guess - offMs(guess, zone);
+    var b = offMs(a, zone);
+    if (b !== offMs(guess, zone)) a = guess - b;
+    return a;
+  }
+  function dayIn(ms, zone) {
+    var p = {};
+    new Intl.DateTimeFormat("en-US", { timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = x.value; });
+    return { y: +p.year, m: +p.month, d: +p.day };
+  }
+  /* the next time this weekday+time comes round, from now */
+  function nextSlot(dow, time, zone) {
+    var now = Date.now();
+    var base = dayIn(now, zone);
+    var hm = String(time).split(":");
+    var best = null;
+    for (var i = 0; i <= 8; i++) {
+      var day = new Date(Date.UTC(base.y, base.m - 1, base.d + i));
+      if (day.getUTCDay() !== dow) continue;
+      var at = wallToInstant(day.getUTCFullYear(), day.getUTCMonth() + 1, day.getUTCDate(), +hm[0], +hm[1], zone);
+      if (at > now && (best === null || at < best)) best = at;
+      if (best) break;
+    }
+    return best;
+  }
+  function fmtIn(ms, zone) {
+    var loc = lang === "ar" ? "ar-EG-u-nu-latn" : "en-GB";
+    try {
+      var d = new Intl.DateTimeFormat(loc, { timeZone: zone, weekday: "long", day: "numeric", month: "long" }).format(new Date(ms));
+      var h = new Intl.DateTimeFormat(loc, { timeZone: zone, hour: "numeric", minute: "2-digit", hour12: true }).format(new Date(ms));
+      return d + " \u00B7 " + h;
+    } catch (e) { return ""; }
+  }
+  function gmtIn(ms, zone) {
+    var mins = Math.round(offMs(ms, zone) / 6e4), sign = mins < 0 ? "-" : "+", m = Math.abs(mins);
+    return "GMT" + (m === 0 ? "" : sign + Math.floor(m / 60) + (m % 60 ? ":" + (m % 60 < 10 ? "0" : "") + (m % 60) : ""));
+  }
+  function zoneName(zone) {
+    var id = ALIAS[zone] || zone;
+    for (var i = 0; i < ZONES.length; i++) if (ZONES[i].tz === id) return ZONES[i][lang] || ZONES[i].en;
+    return id.split("/").pop().replace(/_/g, " ");
+  }
+  function studentZone() {
+    var saved = "";
+    try { saved = localStorage.getItem(ZONE_STORE) || ""; } catch (e) {}
+    if (saved) { try { new Intl.DateTimeFormat("en", { timeZone: saved }); return saved; } catch (e) {} }
+    try {
+      var auto = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      new Intl.DateTimeFormat("en", { timeZone: auto });
+      return auto;
+    } catch (e) { return "UTC"; }
+  }
+
+  /* the countries the teacher can look a lesson up in */
+    var ZONES = [
+            { tz: "Africa/Cairo", ar: "مصر - القاهرة", en: "Egypt - Cairo" },
+            { tz: "Africa/Casablanca", ar: "المغرب - الدار البيضاء", en: "Morocco - Casablanca" },
+            { tz: "Africa/Algiers", ar: "الجزائر", en: "Algeria" },
+            { tz: "Africa/Tunis", ar: "تونس", en: "Tunisia" },
+            { tz: "Africa/Tripoli", ar: "ليبيا - طرابلس", en: "Libya - Tripoli" },
+            { tz: "Africa/Khartoum", ar: "السودان - الخرطوم", en: "Sudan - Khartoum" },
+            { tz: "Asia/Riyadh", ar: "السعودية - الرياض", en: "Saudi Arabia - Riyadh" },
+            { tz: "Asia/Dubai", ar: "الإمارات - دبي", en: "UAE - Dubai" },
+            { tz: "Asia/Kuwait", ar: "الكويت", en: "Kuwait" },
+            { tz: "Asia/Qatar", ar: "قطر - الدوحة", en: "Qatar - Doha" },
+            { tz: "Asia/Bahrain", ar: "البحرين - المنامة", en: "Bahrain - Manama" },
+            { tz: "Asia/Muscat", ar: "عُمان - مسقط", en: "Oman - Muscat" },
+            { tz: "Asia/Amman", ar: "الأردن - عمّان", en: "Jordan - Amman" },
+            { tz: "Asia/Beirut", ar: "لبنان - بيروت", en: "Lebanon - Beirut" },
+            { tz: "Asia/Baghdad", ar: "العراق - بغداد", en: "Iraq - Baghdad" },
+            { tz: "Asia/Gaza", ar: "فلسطين - غزة", en: "Palestine - Gaza" },
+            { tz: "Asia/Istanbul", ar: "تركيا - إسطنبول", en: "Turkey - Istanbul" },
+            { tz: "Asia/Kuala_Lumpur", ar: "ماليزيا - كوالالمبور", en: "Malaysia - Kuala Lumpur" },
+            { tz: "Asia/Jakarta", ar: "إندونيسيا - جاكرتا", en: "Indonesia - Jakarta" },
+            { tz: "Asia/Karachi", ar: "باكستان - كراتشي", en: "Pakistan - Karachi" },
+            { tz: "Asia/Kolkata", ar: "الهند - كولكاتا", en: "India - Kolkata" },
+            { tz: "Asia/Dhaka", ar: "بنغلاديش - دكا", en: "Bangladesh - Dhaka" },
+            { tz: "Asia/Singapore", ar: "سنغافورة", en: "Singapore" },
+            { tz: "Asia/Manila", ar: "الفلبين - مانيلا", en: "Philippines - Manila" },
+            { tz: "Asia/Tokyo", ar: "اليابان - طوكيو", en: "Japan - Tokyo" },
+            { tz: "Asia/Shanghai", ar: "الصين - شنغهاي", en: "China - Shanghai" },
+            { tz: "Africa/Lagos", ar: "نيجيريا - لاغوس", en: "Nigeria - Lagos" },
+            { tz: "Africa/Nairobi", ar: "كينيا - نيروبي", en: "Kenya - Nairobi" },
+            { tz: "Africa/Johannesburg", ar: "جنوب أفريقيا - جوهانسبرغ", en: "South Africa - Johannesburg" },
+            { tz: "Europe/London", ar: "بريطانيا - لندن", en: "UK - London" },
+            { tz: "Europe/Dublin", ar: "أيرلندا - دبلن", en: "Ireland - Dublin" },
+            { tz: "Europe/Paris", ar: "فرنسا - باريس", en: "France - Paris" },
+            { tz: "Europe/Berlin", ar: "ألمانيا - برلين", en: "Germany - Berlin" },
+            { tz: "Europe/Amsterdam", ar: "هولندا - أمستردام", en: "Netherlands - Amsterdam" },
+            { tz: "Europe/Stockholm", ar: "السويد - ستوكهولم", en: "Sweden - Stockholm" },
+            { tz: "Europe/Madrid", ar: "إسبانيا - مدريد", en: "Spain - Madrid" },
+            { tz: "Europe/Rome", ar: "إيطاليا - روما", en: "Italy - Rome" },
+            { tz: "Europe/Moscow", ar: "روسيا - موسكو", en: "Russia - Moscow" },
+            { tz: "America/New_York", ar: "أمريكا - نيويورك", en: "USA - New York" },
+            { tz: "America/Chicago", ar: "أمريكا - شيكاغو", en: "USA - Chicago" },
+            { tz: "America/Denver", ar: "أمريكا - دنفر", en: "USA - Denver" },
+            { tz: "America/Los_Angeles", ar: "أمريكا - لوس أنجلوس", en: "USA - Los Angeles" },
+            { tz: "America/Toronto", ar: "كندا - تورونتو", en: "Canada - Toronto" },
+            { tz: "America/Vancouver", ar: "كندا - فانكوفر", en: "Canada - Vancouver" },
+            { tz: "America/Sao_Paulo", ar: "البرازيل - ساو باولو", en: "Brazil - Sao Paulo" },
+            { tz: "America/Mexico_City", ar: "المكسيك - مكسيكو سيتي", en: "Mexico - Mexico City" },
+            { tz: "Australia/Sydney", ar: "أستراليا - سيدني", en: "Australia - Sydney" }
+    ];
+  var lang = "ar";
+  var state = { token: "", data: null, sha: "" };
+
+  function t(key, vars) {
+    var s = (L[lang] && L[lang][key] !== void 0) ? L[lang][key] : L.en[key];
+    if (s === void 0) return key;
+    if (vars) Object.keys(vars).forEach(function (k) { s = s.split("{" + k + "}").join(String(vars[k])); });
+    return s;
+  }
+  function $(id) { return document.getElementById(id); }
+  function msg(el, text, kind) {
+    var box = typeof el === "string" ? $(el) : el;
+    if (!box) return;
+    box.textContent = text || "";
+    box.className = "adm-msg" + (kind ? " " + kind : "");
+  }
+
+  /* ---------- text + bytes ---------- */
+  function bytesToB64(bytes) {
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function b64ToBytes(b64) {
+    var bin = atob(String(b64).replace(/\s+/g, ""));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+  function b64enc(str) { return bytesToB64(new TextEncoder().encode(str)); }
+  function b64dec(b64) { return new TextDecoder().decode(b64ToBytes(b64)); }
+  function rand(n) {
+    var a = new Uint8Array(n);
+    crypto.getRandomValues(a);
+    return a;
+  }
+
+  /* ---------- the access key, encrypted with the password ---------- */
+  function deriveKey(pass, salt) {
+    return crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"])
+      .then(function (base) {
+        return crypto.subtle.deriveKey(
+          { name: "PBKDF2", salt: salt, iterations: 150000, hash: "SHA-256" },
+          base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]
+        );
+      });
+  }
+  function readStore() {
+    try { return JSON.parse(localStorage.getItem(STORE) || "null"); } catch (e) { return null; }
+  }
+  function saveStore(obj) {
+    try { localStorage.setItem(STORE, JSON.stringify(obj)); } catch (e) {}
+  }
+  function forgetStore() {
+    try { localStorage.removeItem(STORE); } catch (e) {}
+  }
+  function sealToken(pass, token) {
+    var salt = rand(16), iv = rand(12);
+    return deriveKey(pass, salt).then(function (key) {
+      return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, new TextEncoder().encode(token));
+    }).then(function (ct) {
+      saveStore({ v: 1, salt: bytesToB64(salt), iv: bytesToB64(iv), ct: bytesToB64(new Uint8Array(ct)) });
+    });
+  }
+  function openToken(pass, rec) {
+    var salt = b64ToBytes(rec.salt);
+    var iv = b64ToBytes(rec.iv);
+    var ct = b64ToBytes(rec.ct);
+    return deriveKey(pass, salt).then(function (key) {
+      return crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, key, ct);
+    }).then(function (buf) { return new TextDecoder().decode(buf); });
+  }
+
+  /* ---------- GitHub ---------- */
+  function api(method, body) {
+    var opts = {
+      method: method,
+      headers: {
+        "Authorization": "Bearer " + state.token,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      },
+      cache: "no-store"
+    };
+    if (body) opts.body = JSON.stringify(body);
+    return fetch(API, opts).then(function (r) {
+      if (!r.ok) {
+        return r.text().then(function (txt) {
+          var e = new Error(r.status === 401 || r.status === 403 || r.status === 404 ? t("badkey") : ("GitHub " + r.status + " " + txt.slice(0, 120)));
+          e.status = r.status;
+          throw e;
+        });
+      }
+      return r.json();
+    });
+  }
+  function fetchContent() {
+    return api("GET").then(function (res) {
+      state.sha = res.sha;
+      state.data = JSON.parse(b64dec(res.content));
+      return state.data;
+    });
+  }
+  function putContent(mutate, msgEl) {
+    msg(msgEl, t("saving"));
+    return fetchContent().then(function (data) {
+      mutate(data);
+      data.updated = new Date().toISOString();
+      return api("PUT", {
+        message: "content: update from the admin page",
+        content: b64enc(JSON.stringify(data, null, 2) + "\n"),
+        sha: state.sha,
+        branch: BRANCH
+      });
+    }).then(function (res) {
+      if (res && res.content && res.content.sha) state.sha = res.content.sha;
+      msg(msgEl, t("saved"), "ok");
+    }).catch(function (e) {
+      msg(msgEl, t("err", { e: e.message }), "err");
+    });
+  }
+
+  /* ---------- screens ---------- */
+  function show(name) {
+    ["screenSetup", "screenLock", "screenEdit"].forEach(function (id) {
+      var el = $(id);
+      if (el) el.hidden = id !== name;
+    });
+  }
+
+  function paint() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    $("admTitle").textContent = t("title");
+    $("langBtn").textContent = lang === "ar" ? "English" : "العربية";
+    $("setupT").textContent = t("setup.t");
+    $("setupH").textContent = t("setup.h");
+    $("setupPassL").textContent = t("setup.pass");
+    $("setupTokenL").textContent = t("setup.token");
+    $("setupTokenH").textContent = t("setup.tokenh");
+    $("setupGo").textContent = t("setup.go");
+    $("lockT").textContent = t("lock.t");
+    $("lockPassL").textContent = t("lock.pass");
+    $("lockGo").textContent = t("lock.go");
+    $("lockForget").textContent = t("lock.forget");
+    $("editWho").textContent = t("edit.who");
+    $("logout").textContent = t("edit.logout");
+    $("lessonT").textContent = t("lesson.t");
+    $("lessonH").textContent = t("lesson.h");
+    $("stuZoneL").textContent = t("lesson.zone");
+    fillZones();
+    $("slotAdd").textContent = t("lesson.add");
+    $("slotSave").textContent = t("save");
+    $("annT").textContent = t("ann.t");
+    $("annOnL").textContent = t("ann.on");
+    $("annArL").textContent = t("ann.ar");
+    $("annEnL").textContent = t("ann.en");
+    $("annSave").textContent = t("save");
+    $("vidT").textContent = t("vid.t");
+    $("vidTopicL").textContent = t("vid.topic");
+    $("vidTitleArL").textContent = t("vid.titleAr");
+    $("vidTitleEnL").textContent = t("vid.titleEn");
+    $("vidLinkL").textContent = t("vid.link");
+    $("vidNoteArL").textContent = t("vid.noteAr");
+    $("vidNoteEnL").textContent = t("vid.noteEn");
+    $("vidSave").textContent = t("vid.add");
+    $("foot").innerHTML = "";
+    var f = document.createElement("span");
+    f.textContent = t("foot") + " ";
+    var a = document.createElement("a");
+    a.href = "./index.html#/home";
+    a.textContent = t("footlink");
+    $("foot").appendChild(f);
+    $("foot").appendChild(a);
+    var sel = $("vidTopic");
+    if (sel) {
+      sel.innerHTML = "";
+      ["letters", "reading", "words", "quran"].forEach(function (k) {
+        var o = document.createElement("option");
+        o.value = k;
+        o.textContent = t("topics")[k] || k;
+        sel.appendChild(o);
+      });
+    }
+    document.title = t("title");
+  }
+
+  /* ---------- slots ---------- */
+  function addSlotRow(dow, time) {
+    var list = $("slotList");
+    var wrap = document.createElement("div");
+    wrap.className = "slot-wrap";
+    var row = document.createElement("div");
+    row.className = "slot-row";
+    var day = document.createElement("select");
+    t("days").forEach(function (name, i) {
+      var o = document.createElement("option");
+      o.value = String(i);
+      o.textContent = name;
+      day.appendChild(o);
+    });
+    day.value = String(dow == null ? 0 : dow);
+    day.setAttribute("aria-label", t("lesson.day"));
+    var at = document.createElement("input");
+    at.type = "time";
+    at.value = time || "19:00";
+    at.setAttribute("aria-label", t("lesson.time"));
+    var del = document.createElement("button");
+    del.type = "button";
+    del.className = "slot-del";
+    del.textContent = "\u00D7";
+    del.setAttribute("aria-label", t("lesson.del"));
+    del.addEventListener("click", function () {
+      wrap.parentNode.removeChild(wrap);
+    });
+    row.appendChild(day);
+    row.appendChild(at);
+    row.appendChild(del);
+    var note = document.createElement("p");
+    note.className = "slot-note";
+    wrap.appendChild(row);
+    wrap.appendChild(note);
+    day.addEventListener("change", refreshSlotTimes);
+    at.addEventListener("change", refreshSlotTimes);
+    at.addEventListener("input", refreshSlotTimes);
+    list.appendChild(wrap);
+    refreshSlotTimes();
+  }
+  /* under every row: the lesson in Cairo time and in the student's own time */
+  function refreshSlotTimes() {
+    var zone = studentZone();
+    Array.prototype.forEach.call($("slotList").querySelectorAll(".slot-wrap"), function (wrap) {
+      var note = wrap.querySelector(".slot-note");
+      var dow = parseInt(wrap.querySelector("select").value, 10);
+      var time = wrap.querySelector("input").value;
+      if (!note) return;
+      if (!time) { note.textContent = ""; return; }
+      var at = nextSlot(dow, time, TEACHER_ZONE);
+      if (at === null) { note.textContent = ""; return; }
+      note.textContent = t("lesson.teacher") + ": " + fmtIn(at, TEACHER_ZONE) +
+        "   \u00B7   " + t("lesson.student") + " (" + zoneName(zone) + " " + gmtIn(at, zone) + "): " + fmtIn(at, zone);
+    });
+  }
+  function fillZones() {
+    var sel = $("stuZone");
+    if (!sel) return;
+    var zone = studentZone();
+    sel.innerHTML = "";
+    var auto = document.createElement("option");
+    auto.value = "";
+    auto.textContent = t("lesson.autozone");
+    sel.appendChild(auto);
+    ZONES.forEach(function (z) {
+      var o = document.createElement("option");
+      o.value = z.tz;
+      o.textContent = z[lang] || z.en;
+      sel.appendChild(o);
+    });
+    sel.value = zone === (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return ""; } })() ? "" : zone;
+    sel.onchange = function () {
+      try {
+        if (sel.value) localStorage.setItem(ZONE_STORE, sel.value);
+        else localStorage.removeItem(ZONE_STORE);
+      } catch (e) {}
+      refreshSlotTimes();
+    };
+  }
+  function readSlots() {
+    var out = [];
+    Array.prototype.forEach.call($("slotList").querySelectorAll(".slot-row"), function (row) {
+      var day = row.querySelector("select").value;
+      var time = row.querySelector("input").value;
+      if (!time) return;
+      out.push({ dow: parseInt(day, 10), time: time });
+    });
+    return out;
+  }
+  function fillSlots(slots) {
+    var list = $("slotList");
+    list.innerHTML = "";
+    (slots && slots.length ? slots : [{ dow: 0, time: "19:00" }]).forEach(function (s) {
+      addSlotRow(s.dow, s.time);
+    });
+  }
+  function fillAnnounce(a) {
+    a = a || {};
+    $("annOn").checked = a.on === true;
+    $("annAr").value = a.ar || "";
+    $("annEn").value = a.en || "";
+  }
+
+  function enterEditor() {
+    show("screenEdit");
+    msg("slotMsg", "");
+    msg("annMsg", "");
+    msg("vidMsg", "");
+    return fetchContent().then(function (data) {
+      fillSlots(data.lesson && data.lesson.slots);
+      fillAnnounce(data.announce);
+    }).catch(function (e) {
+      msg("slotMsg", t("err", { e: e.message }), "err");
+    });
+  }
+
+  /* ---------- wiring ---------- */
+  $("langBtn").addEventListener("click", function () {
+    lang = lang === "ar" ? "en" : "ar";
+    try { localStorage.setItem("fanAdminLang", lang); } catch (e) {}
+    var slots = $("screenEdit").hidden ? null : readSlots();
+    paint();
+    if (slots) fillSlots(slots);
+  });
+
+  $("setupGo").addEventListener("click", function () {
+    var pass = $("setupPass").value;
+    var token = $("setupToken").value.trim();
+    if (pass.length < 6) return msg("setupMsg", t("shortpass"), "err");
+    if (!token) return msg("setupMsg", t("nokey"), "err");
+    msg("setupMsg", t("saving"));
+    state.token = token;
+    api("GET").then(function () {
+      return sealToken(pass, token);
+    }).then(function () {
+      $("setupPass").value = "";
+      $("setupToken").value = "";
+      msg("setupMsg", "");
+      return enterEditor();
+    }).catch(function (e) {
+      state.token = "";
+      msg("setupMsg", e.status === 401 || e.status === 403 || e.status === 404 ? t("badkey") : t("err", { e: e.message }), "err");
+    });
+  });
+
+  $("lockGo").addEventListener("click", function () {
+    var rec = readStore();
+    if (!rec) return show("screenSetup");
+    var pass = $("lockPass").value;
+    if (!pass) return msg("lockMsg", t("badpass"), "err");
+    msg("lockMsg", t("saving"));
+    openToken(pass, rec).then(function (token) {
+      state.token = token;
+      return enterEditor();
+    }).then(function () {
+      $("lockPass").value = "";
+      msg("lockMsg", "");
+    }).catch(function () {
+      state.token = "";
+      msg("lockMsg", t("badpass"), "err");
+    });
+  });
+
+  $("lockForget").addEventListener("click", function () {
+    forgetStore();
+    show("screenSetup");
+  });
+
+  $("logout").addEventListener("click", function () {
+    state.token = "";
+    state.data = null;
+    var rec = readStore();
+    if (rec) show("screenLock");
+    else show("screenSetup");
+  });
+
+  $("slotAdd").addEventListener("click", function () {
+    addSlotRow(0, "19:00");
+  });
+
+  $("slotSave").addEventListener("click", function () {
+    var slots = readSlots();
+    putContent(function (data) {
+      data.lesson = data.lesson || {};
+      data.lesson.slots = slots;
+    }, "slotMsg");
+  });
+
+  $("annSave").addEventListener("click", function () {
+    var ann = { on: $("annOn").checked, ar: $("annAr").value.trim(), en: $("annEn").value.trim() };
+    if (ann.on && !ann.ar && !ann.en) {
+      return msg("annMsg", t("needann"), "err");
+    }
+    putContent(function (data) {
+      data.announce = ann;
+    }, "annMsg");
+  });
+
+  $("vidSave").addEventListener("click", function () {
+    var ar = $("vidTitleAr").value.trim();
+    var en = $("vidTitleEn").value.trim();
+    var link = $("vidLink").value.trim();
+    if (!ar && !en) return msg("vidMsg", t("needtitle"), "err");
+    var m = /(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{6,})/.exec(link);
+    var id = m ? m[1] : (/^[A-Za-z0-9_-]{6,}$/.test(link) ? link : "");
+    if (!id) return msg("vidMsg", t("needlink"), "err");
+    var item = {
+      topic: $("vidTopic").value,
+      title: { ar: ar, en: en },
+      youtube: id
+    };
+    var noteAr = $("vidNoteAr").value.trim();
+    var noteEn = $("vidNoteEn").value.trim();
+    if (noteAr || noteEn) item.note = { ar: noteAr, en: noteEn };
+    putContent(function (data) {
+      data.videos = Array.isArray(data.videos) ? data.videos : [];
+      data.videos.unshift(item);
+    }, "vidMsg").then(function () {
+      if ($("vidMsg").className.indexOf("err") === -1) {
+        ["vidTitleAr", "vidTitleEn", "vidLink", "vidNoteAr", "vidNoteEn"].forEach(function (id) {
+          $(id).value = "";
+        });
+      }
+    });
+  });
+
+  /* ---------- boot ---------- */
+  try {
+    var savedLang = localStorage.getItem("fanAdminLang");
+    if (savedLang === "en" || savedLang === "ar") lang = savedLang;
+  } catch (e) {}
+  paint();
+  var rec = readStore();
+  show(rec ? "screenLock" : "screenSetup");
+})();
+</script>
+</body>
+</html>

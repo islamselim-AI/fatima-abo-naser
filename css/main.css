@@ -5628,3 +5628,38 @@ html[dir=rtl] .doly-say { border-radius: 14px 14px 4px 14px; }
 /* source credit under the Qur'an page viewer */
 .quran-credit{margin:10px auto 0;text-align:center;font-size:12px;color:#6b7a90}
 .quran-credit a{color:inherit;text-decoration:underline}
+
+/* ---------- owner announcement strip on the home page ---------- */
+.announce {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 13px 16px;
+  background: var(--sky-050);
+  border: 1px solid var(--sky-100);
+  border-inline-start: 4px solid var(--blue);
+  border-radius: 14px;
+}
+.announce[hidden] { display: none; }
+.announce p {
+  margin: 0;
+  flex: 1 1 auto;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--navy);
+  white-space: pre-line;
+}
+.announce-x {
+  flex: 0 0 auto;
+  width: 30px; height: 30px;
+  display: grid; place-items: center;
+  border: 1px solid var(--sky-100);
+  background: #fff;
+  color: var(--muted);
+  border-radius: 9px;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.announce-x:hover { color: var(--navy); border-color: var(--blue); }

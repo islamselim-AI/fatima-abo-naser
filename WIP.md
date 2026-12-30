@@ -27,3 +27,13 @@ carries the same steps plus the three later stages.
 
 Bump the `?v=` hashes in `index.html` for `main.css`, `main.js` and `doly.js` on every
 change; GitHub Pages serves `main` only.
+
+## Owner tools (local, not published yet)
+
+- `content.json` + loader in `js/main.js` (`applyContent`): lesson slots, home notice,
+  extra YouTube videos, all overridable without touching the page code.
+- `admin.html`: password + GitHub token, edits that file and commits it.
+- Lesson time card on the home page: teacher's Cairo time and the visitor's own zone,
+  with a country picker and daylight-saving handled on both sides.
+- Book reader (`html/lesson.html`): right-click, long-press, dragging and selecting are
+  no longer blocked; a zoomed page pans sideways instead of turning.

@@ -463,6 +463,16 @@
           "home.f.quran.d": "Coloured tajweed pages that turn quickly while a student recites.",
           "home.f.books.t": "Books",
           "home.f.books.d": "Books we teach from, each linking to a published copy students can open.",
+          "lesson.eyebrow": "Next lesson",
+          "lesson.t": "Lesson time",
+          "lesson.sub": "The same lesson in the teacher's time and in yours.",
+          "lesson.teacher": "Teacher's time",
+          "lesson.student": "Your time",
+          "lesson.pick": "Time looks wrong? Pick your country",
+          "lesson.auto": "Your device's time",
+          "lesson.note": "Summer time is handled for you.",
+          "lesson.zone.cairo": "Cairo",
+          "announce.close": "Close the notice",
           "quran.eyebrow": "During the lesson",
           "quran.h1": "Coloured tajweed pages",
           "quran.lead": "Open a page and move through the surahs quickly. Each page shows at full size and the next ones load before you reach them.",
@@ -719,6 +729,16 @@
           "home.f.quran.d": "\u0635\u0641\u062D\u0627\u062A \u0645\u062C\u0648\u062F\u0629 \u0645\u0644\u0648\u0646\u0629 \u062A\u064F\u0642\u0644\u064E\u0651\u0628 \u0628\u0633\u0631\u0639\u0629 \u0623\u062B\u0646\u0627\u0621 \u062A\u0644\u0627\u0648\u0629 \u0627\u0644\u0637\u0627\u0644\u0628.",
           "home.f.books.t": "\u0627\u0644\u0643\u062A\u0628",
           "home.f.books.d": "\u0643\u062A\u0628 \u0646\u0639\u0644\u0651\u0645 \u0645\u0646\u0647\u0627\u060C \u0648\u0644\u0643\u0644 \u0643\u062A\u0627\u0628 \u0631\u0627\u0628\u0637 \u0644\u0646\u0633\u062E\u0629 \u0645\u0646\u0634\u0648\u0631\u0629 \u064A\u0641\u062A\u062D\u0647\u0627 \u0627\u0644\u0637\u0627\u0644\u0628.",
+          "lesson.eyebrow": "الحصة الجاية",
+          "lesson.t": "ميعاد الحصة",
+          "lesson.sub": "نفس الحصة بتوقيت الأستاذة وبتوقيتك إنت.",
+          "lesson.teacher": "بتوقيت الأستاذة",
+          "lesson.student": "بتوقيتك",
+          "lesson.pick": "التوقيت مش مضبوط؟ اختار بلدك",
+          "lesson.auto": "توقيت جهازك",
+          "lesson.note": "التوقيت الصيفي بيتظبط لوحده.",
+          "lesson.zone.cairo": "القاهرة",
+          "announce.close": "إغلاق التنبيه",
           "quran.eyebrow": "\u062F\u0627\u062E\u0644 \u0627\u0644\u062D\u0635\u0629",
           "quran.h1": "\u0635\u0641\u062D\u0627\u062A \u0627\u0644\u0633\u0648\u0631 \u0627\u0644\u0645\u062C\u0648\u062F\u0629",
           "quran.lead": "\u0627\u0641\u062A\u062D \u0627\u0644\u0635\u0641\u062D\u0629 \u0648\u062A\u0646\u0642\u0651\u0644 \u0628\u064A\u0646 \u0627\u0644\u0633\u0648\u0631 \u0628\u0633\u0631\u0639\u0629. \u062A\u064F\u0639\u0631\u0636 \u0643\u0644 \u0635\u0641\u062D\u0629 \u0628\u062D\u062C\u0645\u0647\u0627 \u0627\u0644\u0643\u0627\u0645\u0644\u060C \u0648\u062A\u064F\u062D\u0645\u064E\u0651\u0644 \u0627\u0644\u0635\u0641\u062D\u0627\u062A \u0627\u0644\u062A\u0627\u0644\u064A\u0629 \u0642\u0628\u0644 \u0623\u0646 \u062A\u0635\u0644 \u0625\u0644\u064A\u0647\u0627.",
@@ -1099,6 +1119,99 @@
           if (typeof obj === "string") return obj;
           return obj[state.lang] || obj.en || "";
         }
+        /* ---------- content the owner edits from admin.html ---------- */
+        var SITE_CONTENT = { announce: null, videos: [] };
+        var ANNOUNCE_SEEN = "fan.announce.seen";
+        function contentVideo(v) {
+          if (!v || typeof v !== "object") return null;
+          var ar = v.title && typeof v.title.ar === "string" ? v.title.ar.trim() : "";
+          var en = v.title && typeof v.title.en === "string" ? v.title.en.trim() : "";
+          if (!ar && !en) return null;
+          var yt = typeof v.youtube === "string" ? v.youtube.trim() : "";
+          var m = /(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{6,})/.exec(yt);
+          if (m) yt = m[1];
+          if (!/^[A-Za-z0-9_-]{6,}$/.test(yt)) return null;
+          var topics = ["letters", "reading", "words", "quran"];
+          var topic = topics.indexOf(v.topic) > -1 ? v.topic : "quran";
+          var noteAr = v.note && typeof v.note.ar === "string" ? v.note.ar.trim() : "";
+          var noteEn = v.note && typeof v.note.en === "string" ? v.note.en.trim() : "";
+          var item = { topic: topic, youtube: yt, title: { ar: ar || en, en: en || ar } };
+          item.poster = "https://i.ytimg.com/vi/" + yt + "/hqdefault.jpg";
+          if (noteAr || noteEn) item.note = { ar: noteAr || noteEn, en: noteEn || noteAr };
+          if (typeof v.duration === "string" && v.duration.trim()) item.duration = v.duration.trim();
+          return item;
+        }
+        function applyContent(data) {
+          if (!data || typeof data !== "object") return;
+          if (data.announce && typeof data.announce === "object") {
+            SITE_CONTENT.announce = {
+              on: data.announce.on === true,
+              ar: typeof data.announce.ar === "string" ? data.announce.ar.trim() : "",
+              en: typeof data.announce.en === "string" ? data.announce.en.trim() : ""
+            };
+            renderAnnounce();
+          }
+          if (Array.isArray(data.videos) && data.videos.length) {
+            var have = {};
+            (DATA.videos || []).forEach(function(v) {
+              if (v && v.youtube) have[v.youtube] = true;
+            });
+            var extra = [];
+            data.videos.forEach(function(v) {
+              var item = contentVideo(v);
+              if (!item || have[item.youtube]) return;
+              have[item.youtube] = true;
+              extra.push(item);
+            });
+            if (extra.length) {
+              DATA.videos = extra.concat(DATA.videos || []);
+              renderVideos();
+            }
+          }
+        }
+        function loadContent() {
+          if (typeof fetch !== "function") return;
+          fetch("content.json?v=" + Date.now(), { cache: "no-store" }).then(function(r) {
+            return r.ok ? r.json() : null;
+          }).then(function(data) {
+            applyContent(data);
+          }).catch(function() {
+          });
+        }
+        function announceSeen(msg) {
+          try {
+            return sessionStorage.getItem(ANNOUNCE_SEEN) === msg;
+          } catch (e) {
+            return false;
+          }
+        }
+        function renderAnnounce() {
+          var box = document.getElementById("siteAnnounce");
+          var text = document.getElementById("siteAnnounceText");
+          if (!box || !text) return;
+          var a = SITE_CONTENT.announce;
+          var msg = a && a.on ? pick({ ar: a.ar, en: a.en }) : "";
+          if (!msg || announceSeen(msg)) {
+            box.hidden = true;
+            return;
+          }
+          text.textContent = msg;
+          box.hidden = false;
+        }
+        function initAnnounce() {
+          var close = document.getElementById("siteAnnounceClose");
+          if (!close) return;
+          close.addEventListener("click", function() {
+            var text = document.getElementById("siteAnnounceText");
+            try {
+              if (text) sessionStorage.setItem(ANNOUNCE_SEEN, text.textContent);
+            } catch (e) {
+            }
+            var box = document.getElementById("siteAnnounce");
+            if (box) box.hidden = true;
+          });
+        }
+
         function applyLang(lang, rerender) {
           state.lang = lang;
           var html = document.documentElement;
@@ -1117,6 +1230,7 @@
           if (langLabel) langLabel.textContent = lang === "en" ? "\u0627\u0644\u0639\u0631\u0628\u064A\u0629" : "English";
           document.title = PAGE_TITLE[lang][state.route];
           if (rerender !== false) {
+            renderAnnounce();
             renderVideos();
             renderSeries();
             renderQuran();
@@ -4054,6 +4168,8 @@
           var y = document.getElementById("year");
           if (y) y.textContent = (/* @__PURE__ */ new Date()).getFullYear();
           applyLang(initial, true);
+          initAnnounce();
+          loadContent();
           initRouting();
           initWhiteboard();
           initQuran();
@@ -4119,6 +4235,10 @@
 <!-- ================= HOME ================= -->
 <section class="page" data-page="home">
   <div class="wrap">
+    <div class="announce" id="siteAnnounce" hidden>
+      <p id="siteAnnounceText"></p>
+      <button type="button" class="announce-x" id="siteAnnounceClose" data-i18n-attr="aria-label:announce.close" aria-label="Close">&times;</button>
+    </div>
     <div class="hero">
       <div class="hero-copy">
         <p class="eyebrow" data-i18n="home.eyebrow">Online Arabic &amp; Qur'an lessons</p>

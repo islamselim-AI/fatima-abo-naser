@@ -155,9 +155,8 @@
     display: block;
     margin: auto;
     border-radius: 6px;
-    touch-action: pan-y;
-    /* long-press on a phone must not offer to save the page image */
-    -webkit-touch-callout: none;
+    /* a zoomed page can be dragged around on a phone as well */
+    touch-action: auto;
   }
 
   .note {
@@ -398,9 +397,8 @@
   var sourceLink = document.getElementById("sourceLink");
   var preloads = {};
 
-  /* No save menu on the page image (right-click / long-press). Dragging, selecting,
-     zoom, page turning, the jump field and swiping all stay as they were. */
-  img.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  /* The page image stays a normal image: right-click, long-press, dragging and
+     selecting are left to the browser, the same as any other picture on the site. */
 
   function book() { return BOOKS[bookId]; }
   function clamp(n) { return Math.max(1, Math.min(book().pages, n)); }
@@ -547,6 +545,9 @@
     tracking = false;
     var t = e.changedTouches[0];
     var dx = t.clientX - sx, dy = t.clientY - sy;
+    /* when the page is zoomed wider than the frame, a sideways drag moves the page,
+       it does not turn it */
+    if (img.scrollWidth > stage.clientWidth + 8) return;
     if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
       if (dx < 0) show(page + 1); else show(page - 1);
     }

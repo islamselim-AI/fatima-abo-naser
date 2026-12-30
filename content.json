@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "updated": "",
+  "lesson": {
+    "slots": [
+      { "dow": 0, "time": "19:00" }
+    ]
+  },
+  "announce": {
+    "on": false,
+    "ar": "",
+    "en": ""
+  },
+  "videos": []
+}

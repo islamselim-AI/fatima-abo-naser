@@ -57,6 +57,7 @@
       viewOnly: "العرض فقط — الأستاذة تشوف سبورتك",
       locked: "السبورة مقفولة مؤقتًا",
       askHelp: "أحتاج مساعدة",
+      lessonNext: "الحصة الجاية: {when} بتوقيتك",
       helpOn: "الأستاذة تعرف إنك محتاج مساعدة",
       imDone: "خلصت",
       leave: "خروج",
@@ -165,6 +166,7 @@
       viewOnly: "View only - your teacher is watching",
       locked: "The board is locked for now",
       askHelp: "I need help",
+      lessonNext: "Next lesson: {when} your time",
       helpOn: "Your teacher knows you need help",
       imDone: "I am done",
       leave: "Leave",
@@ -1102,6 +1104,71 @@
     });
   }
 
+  /* ---------------- the next lesson, in the student's own time ---------------- */
+  var LESSON_P = null;
+  function lessonSlots() {
+    if (!LESSON_P) {
+      LESSON_P = fetch("content.json?v=" + Date.now(), { cache: "no-store" }).then(function (r) {
+        return r.ok ? r.json() : null;
+      }).then(function (d) {
+        var list = d && d.lesson && Array.isArray(d.lesson.slots) ? d.lesson.slots : [];
+        return list.filter(function (x) {
+          return x && x.dow >= 0 && x.dow <= 6 && /^([01]\d|2[0-3]):[0-5]\d$/.test(String(x.time || ""));
+        });
+      }).catch(function () { return []; });
+    }
+    return LESSON_P;
+  }
+  function cairoOff(ms) {
+    var p = {};
+    new Intl.DateTimeFormat("en-US", { timeZone: "Africa/Cairo", hour12: false, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = x.value; });
+    return Date.UTC(+p.year, +p.month - 1, +p.day, parseInt(p.hour, 10) % 24, +p.minute, +p.second) - ms;
+  }
+  function cairoDay(ms) {
+    var p = {};
+    new Intl.DateTimeFormat("en-US", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = x.value; });
+    return { y: +p.year, m: +p.month, d: +p.day };
+  }
+  function nextLessonAt(slots) {
+    if (!slots || !slots.length) return null;
+    var now = Date.now();
+    var base = cairoDay(now);
+    var best = null;
+    for (var i = 0; i <= 8; i++) {
+      var day = new Date(Date.UTC(base.y, base.m - 1, base.d + i));
+      for (var j = 0; j < slots.length; j++) {
+        if (slots[j].dow !== day.getUTCDay()) continue;
+        var hm = String(slots[j].time).split(":");
+        var guess = Date.UTC(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate(), +hm[0], +hm[1]);
+        var off = cairoOff(guess);
+        var at = guess - off;
+        var off2 = cairoOff(at);
+        if (off2 !== off) at = guess - off2;
+        if (at > now && (best === null || at < best)) best = at;
+      }
+    }
+    return best;
+  }
+  /* the student's own clock, and nothing else */
+  function localWhen(ms) {
+    var loc = document.documentElement.getAttribute("lang") === "ar" ? "ar-EG-u-nu-latn" : "en-GB";
+    try {
+      var d = new Intl.DateTimeFormat(loc, { weekday: "long", day: "numeric", month: "long" }).format(new Date(ms));
+      var h = new Intl.DateTimeFormat(loc, { hour: "numeric", minute: "2-digit", hour12: true }).format(new Date(ms));
+      return d + " \u00B7 " + h;
+    } catch (e) { return ""; }
+  }
+  function showNextLesson() {
+    var chip = q("#wbsStuLesson");
+    if (!chip) return;
+    lessonSlots().then(function (slots) {
+      var at = nextLessonAt(slots);
+      if (at === null) { chip.hidden = true; return; }
+      chip.textContent = L("lessonNext", { when: localWhen(at) });
+      chip.hidden = false;
+    });
+  }
+
   /* ---------------- student UI ---------------- */
   function buildStudent(code) {
     S.role = "student";
@@ -1119,6 +1186,7 @@
       '<span class="wbs-chip wbs-chip-code"><b class="wbs-dot-live"></b><span data-wbs-key="sessionLabel">' + L("sessionLabel") + '</span> <b>' + esc(code.replace(/(\d{3})(\d{3})/, "$1 $2")) + "</b></span>" +
       '<span class="wbs-chip"><b id="wbsStuName">' + esc(S.name) + "</b></span>" +
       '<span class="wbs-chip wbs-chip-state" id="wbsStuState">' + L("online") + "</span>" +
+      '<span class="wbs-chip wbs-lesson" id="wbsStuLesson" hidden></span>' +
       '<span class="wbs-conn" data-wbs="conn">' + L("connecting") + "</span>" +
       '<span class="wbs-grow"></span>' +
       '<button type="button" class="wbs-btn ghost" id="wbsHelpBtn" data-wbs-key="askHelp">' + L("askHelp") + "</button>" +
@@ -1208,6 +1276,9 @@
     connect();
     renderStudentBar();
     renderStudentHw();
+    showNextLesson();
+    var langBtn = document.getElementById("langBtn");
+    if (langBtn) langBtn.addEventListener("click", function () { setTimeout(showNextLesson, 80); });
   }
   function renderStudentBar() {
     var st = q("#wbsStuState");

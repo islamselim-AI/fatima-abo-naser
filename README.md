@@ -104,3 +104,17 @@ https://islamselim-ai.github.io/fatima-abo-naser/
 ## ملاحظات / Notes
 
 الصفحة الداخلية `html/lesson.html`، وكل الفيديوهات في `videos/` والصور في `images/` والخطوط في `fonts/`. بعض الفيديوهات المذكورة في `js/main.js` (`videos/lesson-01-*` و`videos/series-*`) مش موجودة في المستودع من الأصل.
+
+## Owner content and the admin page / محتوى المالك وصفحة الإدارة
+
+`content.json` holds the parts of the site the owner changes herself: the lesson times
+(Cairo time; the site converts them to each visitor's own zone), the notice strip on the
+home page, and extra YouTube videos. The site reads it at start-up; if the file is
+missing or unreadable, the built-in defaults are used and nothing breaks.
+
+`admin.html` is the phone-friendly page that edits `content.json` and publishes it with a
+GitHub commit. It is not linked from the site and carries `noindex`, and `robots.txt`
+keeps crawlers out of it. It asks for a password of the owner's choosing plus a
+fine-grained GitHub token limited to this repository (Contents: Read and write); the
+token is stored encrypted on that device only, never in the repository. Publishing takes
+about a minute, until GitHub Pages rebuilds.
