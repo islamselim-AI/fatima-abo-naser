@@ -626,17 +626,19 @@ html.wbs-modal-open { overflow: hidden; }
   position: fixed !important;
   inset: 0;
   z-index: 9999;
+  height: 100vh;
   margin: 0 !important;
   border-radius: 0 !important;
   background: #f8fbfe;
-  padding: 12px;
+  padding: 10px 12px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  overflow: auto;
+  gap: 8px;
+  overflow: hidden;
 }
 .wbt-full .wbt-stage {
   flex: 1 1 auto;
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
