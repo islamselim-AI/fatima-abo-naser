@@ -722,6 +722,48 @@
     if (bar) bar.appendChild(panel);
     paintTimer();
     paintStars();
+    railUp();
+    watchRail();
+    setTimeout(railUp, 400);
+    setTimeout(railUp, 1500);
+  }
+
+  /* ---------------- the rail ----------------
+     The board is portrait and the screen is landscape, so the controls move
+     into a column beside the board instead of stacked rows above it. In RTL
+     the column sits on the right, in LTR on the left: it is the first child
+     of .wb, and .wb runs in the page direction. */
+
+  function railUp() {
+    var wb = document.querySelector('.page[data-page="whiteboard"] .wb');
+    if (!wb || !board) return;
+    var rail = wb.querySelector('.wbt-rail');
+    if (!rail) {
+      rail = el("div", "wbt-rail");
+      rail.setAttribute("role", "group");
+      wb.insertBefore(rail, wb.firstChild);
+    }
+    [
+      wb.querySelector(".wb-bar"),
+      wb.querySelector("#wbBar"),
+      wb.querySelector("#wbsSheetBar"),
+      wb.querySelector("#wbsCredit")
+    ].forEach(function (n) {
+      if (n && n.parentNode !== rail) rail.appendChild(n);
+    });
+    wb.classList.add("wbt-railed");
+  }
+
+  function watchRail() {
+    var wb = document.querySelector('.page[data-page="whiteboard"] .wb');
+    if (!wb || wb.__wbtRailWatch) return;
+    wb.__wbtRailWatch = true;
+    if (window.MutationObserver) {
+      var mo = new MutationObserver(function () {
+        railUp();
+      });
+      mo.observe(wb, { childList: true });
+    }
   }
 
   /* the board markup is injected by main.js, so wait for it */

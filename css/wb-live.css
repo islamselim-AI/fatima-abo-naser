@@ -730,3 +730,301 @@ html.wbs-modal-open { overflow: hidden; }
   border-color: #16233b;
   color: #fff;
 }
+
+/* =========================================================================
+   The rail: controls in a column beside the board, so the portrait page
+   gets the full height of the window instead of what is left under rows
+   of buttons. First child of .wb, so it sits on the right in Arabic (RTL)
+   and on the left in English (LTR).
+   ========================================================================= */
+.wbt-railed {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 12px;
+}
+.wbt-rail {
+  flex: 0 0 232px;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #FBFDFF;
+  max-height: min(88vh, 900px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.wbt-railed > .wbt-stage {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: min(88vh, 900px);
+}
+.wbt-railed > .wbt-stage > .wb-board {
+  height: 100%;
+  width: 100%;
+  aspect-ratio: auto;
+}
+
+/* rows inside the rail stack instead of running across the page */
+.wbt-rail .wb-bar,
+.wbt-rail .wb-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.wbt-rail .wb-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-start;
+}
+.wbt-rail .wb-group-end {
+  margin-inline-start: 0;
+}
+.wbt-rail .wb-tool {
+  padding: 4px 7px;
+  gap: 5px;
+  border-radius: 10px;
+}
+.wbt-rail .wbt-bar-btn,
+.wbt-rail .wbt-zoom-label {
+  padding: 5px 8px;
+  font-size: 12px;
+}
+.wbt-rail .wb-tool svg {
+  width: 17px;
+  height: 17px;
+}
+.wbt-rail .wb-tool span {
+  font-size: 11.5px;
+  line-height: 1.1;
+}
+.wbt-rail #wbsSheetBar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  gap: 6px;
+  margin: 0;
+  padding: 8px;
+}
+.wbt-rail #wbsSheetBar > .wbs-sheet-label {
+  grid-column: 1 / -1;
+}
+.wbt-rail #wbsSheetBar .wbs-tool {
+  width: 100%;
+  justify-content: center;
+  padding: 6px 6px;
+  font-size: 12px;
+}
+.wbt-rail #wbsSheetBar .wbs-sheet-nav {
+  grid-column: 1 / -1;
+}
+.wbt-rail .wbs-sheet-label {
+  text-align: start;
+}
+.wbt-rail .wbs-grow {
+  display: none;
+}
+.wbt-rail .wbs-sheet-nav {
+  justify-content: space-between;
+}
+.wbt-rail #wbBar {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  margin: 0;
+  padding: 8px;
+}
+.wbt-rail .wbt-bar-group {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.wbt-rail .wbt-bar-end {
+  margin-inline-start: 0;
+}
+.wbt-rail .wbt-page-chips {
+  flex-wrap: wrap;
+}
+.wbt-rail .wbt-lesson[hidden] {
+  display: none;
+}
+.wbt-rail .wbt-lesson {
+  flex-direction: column;
+  width: 100%;
+  align-items: stretch;
+  gap: 8px;
+  margin: 2px 0 0;
+  padding: 8px 0 0;
+}
+.wbt-rail .wbt-lesson-group {
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.wbt-rail .wbt-star-box {
+  flex: 1 1 100%;
+  justify-content: space-between;
+}
+.wbt-rail .wbt-lesson-end {
+  margin-inline-start: 0;
+  justify-content: space-between;
+}
+.wbt-rail #wbsCredit {
+  font-size: 11px;
+  text-align: start;
+  margin: 0;
+}
+
+/* full screen: the rail stays beside the board and the board takes the height */
+.wbt-full.wbt-railed {
+  flex-direction: row;
+}
+.wbt-full .wbt-rail {
+  flex: 0 0 232px;
+  max-height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  background: #fff;
+}
+.wbt-full.wbt-railed > .wbt-stage {
+  height: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.wbt-full.wbt-railed > .wbt-stage > .wb-board {
+  height: 100%;
+  width: 100%;
+  aspect-ratio: auto;
+}
+
+/* a phone has no room for a side column: the controls go back above the board */
+@media (max-width: 860px) {
+  .wbt-railed {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .wbt-rail {
+    flex: none;
+    width: auto;
+    max-height: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px;
+  }
+  .wbt-rail .wb-bar,
+  .wbt-rail .wb-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .wbt-railed > .wbt-stage {
+    height: auto;
+    min-height: 0;
+  }
+  .wbt-railed > .wbt-stage > .wb-board {
+    height: min(72vh, 560px);
+    aspect-ratio: auto;
+  }
+  .wbt-rail #wbsSheetBar,
+  .wbt-rail #wbBar,
+  .wbt-rail .wbt-lesson {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .wbt-rail .wbs-grow {
+    display: block;
+  }
+}
+
+/* flex children refuse to shrink below their content unless told to */
+.wbt-rail,
+.wbt-rail * {
+  min-width: 0;
+}
+.wbt-rail #wbBar,
+.wbt-rail #wbLesson,
+.wbt-rail .wbt-lesson,
+.wbt-rail .wbt-lesson-group,
+.wbt-rail .wbt-star-box,
+.wbt-rail .wbt-bar-group,
+.wbt-rail .wbt-page-chips {
+  max-width: 100%;
+}
+.wbt-rail .wbt-timer-out {
+  font-size: 15px;
+}
+.wbt-rail .wbt-min {
+  min-width: 26px;
+  padding: 2px 6px;
+}
+
+/* a column flex container with wrap would open extra columns sideways;
+   inside the rail the bars stack in one column and their groups wrap in rows */
+.wbt-rail #wbBar,
+.wbt-rail .wb-bar,
+.wbt-rail .wb-row,
+.wbt-rail .wbt-lesson,
+.wbt-rail #wbsSheetBar {
+  flex-wrap: nowrap;
+  flex-direction: column;
+  flex: 0 0 auto;
+  height: auto;
+}
+.wbt-rail .wb-group,
+.wbt-rail .wbt-bar-group,
+.wbt-rail .wbt-lesson-group,
+.wbt-rail .wbt-page-chips {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+/* the phone block comes last so it wins over the rail rules above */
+@media (max-width: 860px) {
+  .wbt-railed {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .wbt-rail {
+    flex: none;
+    width: auto;
+    max-height: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px;
+    overflow-x: visible;
+  }
+  .wbt-rail #wbBar,
+  .wbt-rail .wb-bar,
+  .wbt-rail .wb-row,
+  .wbt-rail #wbsSheetBar,
+  .wbt-rail .wbt-lesson {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .wbt-rail #wbsSheetBar {
+    display: flex;
+  }
+  .wbt-rail .wbs-grow {
+    display: block;
+  }
+  .wbt-railed > .wbt-stage {
+    height: auto;
+    min-height: 0;
+  }
+  .wbt-railed > .wbt-stage > .wb-board {
+    height: min(72vh, 560px);
+    aspect-ratio: auto;
+  }
+}
