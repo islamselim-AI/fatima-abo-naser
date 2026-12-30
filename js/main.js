@@ -240,35 +240,12 @@
             { n: 114, en: "An-Nas", ar: "\u0627\u0644\u0646\u0627\u0633", page: 604 }
           ]
         },
-        /* Books that open and read inside the platform.
-           Each book is a folder of page images: <dir>/001.jpg, 002.jpg ...
-           Add one entry here and the card, the reader and the page counter follow. */
-        books: [
-          {
-            id: "noor",
-            pages: 98,
-            title: { en: "Noor al-Bayan", ar: "\u0646\u0648\u0631 \u0627\u0644\u0628\u064A\u0627\u0646 \u0644\u062A\u0639\u0644\u064A\u0645 \u0627\u0644\u0642\u0631\u0627\u0621\u0629 \u0648\u062A\u0631\u062A\u064A\u0644 \u0627\u0644\u0642\u0631\u0622\u0646" },
-            note: { en: "Muhammad Hassan Muhammad \xB7 Tariq al-Saeed", ar: "\u0645\u062D\u0645\u062F \u062D\u0633\u0646 \u0645\u062D\u0645\u062F \u00B7 \u0637\u0627\u0631\u0642 \u0627\u0644\u0633\u0639\u064A\u062F" },
-            url: "https://archive.org/details/20200405_20200405_0911",
-            source: { en: "Published copy on archive.org, complete, 98 pages", ar: "\u0646\u0633\u062E\u0629 \u0645\u0646\u0634\u0648\u0631\u0629 \u0639\u0644\u0649 archive.org\u060C \u0643\u0627\u0645\u0644\u0629\u060C \u0669\u0668 \u0635\u0641\u062D\u0629" }
-          },
-          {
-            id: "fath",
-            pages: 93,
-            title: { en: "Fath ar-Rahman", ar: "\u0641\u062A\u062D \u0627\u0644\u0631\u062D\u0645\u0646 \u0641\u064A \u062A\u0639\u0644\u064A\u0645 \u0643\u0644\u0645\u0627\u062A \u0627\u0644\u0642\u0631\u0622\u0646" },
-            note: { en: "Prepared by Arab al-Qur\u2019an \xB7 al-Fath ar-Rabbani series", ar: "\u062C\u0645\u0639 \u0648\u0625\u0639\u062F\u0627\u062F: \u0639\u0631\u0628 \u0627\u0644\u0642\u0631\u0622\u0646 \u00B7 \u0633\u0644\u0633\u0644\u0629 \u0627\u0644\u0641\u062A\u062D \u0627\u0644\u0631\u0628\u0627\u0646\u064A" },
-            url: "https://archive.org/details/20261008_20261008_1918",
-            source: { en: "Published copy on archive.org, complete, 93 pages", ar: "\u0646\u0633\u062E\u0629 \u0645\u0646\u0634\u0648\u0631\u0629 \u0639\u0644\u0649 archive.org\u060C \u0643\u0627\u0645\u0644\u0629\u060C \u0669\u0663 \u0635\u0641\u062D\u0629" }
-          },
-          {
-            id: "baghdadiya",
-            pages: 57,
-            title: { en: "Al-Qaida al-Baghdadiyya", ar: "\u0627\u0644\u0642\u0627\u0639\u062F\u0629 \u0627\u0644\u0628\u063A\u062F\u0627\u062F\u064A\u0629" },
-            note: { en: "The Baghdadi reader, in the published edition with its short additions", ar: "\u0627\u0644\u0642\u0627\u0639\u062F\u0629 \u0627\u0644\u0628\u063A\u062F\u0627\u062F\u064A\u0629\u060C \u0641\u064A \u0637\u0628\u0639\u062A\u0647\u0627 \u0627\u0644\u0645\u0646\u0634\u0648\u0631\u0629 \u0628\u0632\u064A\u0627\u062F\u0627\u062A\u0647\u0627 \u0627\u0644\u0645\u0647\u0645\u0629" },
-            url: "https://archive.org/details/216-pdf_202105",
-            source: { en: "Published copy on archive.org, the 57 pages of the qaida itself", ar: "\u0646\u0633\u062E\u0629 \u0645\u0646\u0634\u0648\u0631\u0629 \u0639\u0644\u0649 archive.org\u060C \u0665\u0667 \u0635\u0641\u062D\u0629 \u0647\u064A \u0627\u0644\u0642\u0627\u0639\u062F\u0629 \u0646\u0641\u0633\u0647\u0627" }
-          }
-        ]
+        /* The three readers (Noor al-Bayan, Fath ar-Rahman, Al-Qaida al-Baghdadiyya)
+           used to be listed here as a public library. They are not published here any more:
+           the teacher opens a book page inside the lesson board instead, so a student sees it
+           only inside a session. A locally hosted book can still be added back as
+           { id, pages, dir, title:{en,ar}, note:{en,ar}, url, source:{en,ar} }. */
+        books: []
       };
       var I18N = {
         en: {
@@ -461,8 +438,8 @@
           "series.count.many": "{n} episodes",
           "home.f.quran.t": "Qur'an pages",
           "home.f.quran.d": "Coloured tajweed pages that turn quickly while a student recites.",
-          "home.f.books.t": "Books",
-          "home.f.books.d": "Books we teach from, each linking to a published copy students can open.",
+          "home.f.books.t": "Books in the session",
+          "home.f.books.d": "Nour al-Bayan, Fath ar-Rahman and Al-Qaida al-Baghdadiyya open behind the board, page by page, inside the lesson.",
           "lesson.eyebrow": "Next lesson",
           "lesson.t": "Lesson time",
           "lesson.sub": "The same lesson in the teacher's time and in yours.",
@@ -489,9 +466,10 @@
           "quran.loading": "Loading the page",
           "books.eyebrow": "Between lessons",
           "books.h1": "Books",
-          "books.lead": "Books we teach from. Each one links to a published copy you can open and read, on any device.",
-          "books.empty.t": "No books yet",
-          "books.empty.d": "PDF books appear here as soon as they are added, each one opening in its own window.",
+          "books.lead": "The books we teach from open inside the lesson board, page by page. Nothing is published on this page.",
+          "books.empty.t": "The books open inside the board",
+          "books.empty.d": "Pick the book and the page from the Book button in the board bar, and the student sees the page with you, in the session. Nothing is published here.",
+          "books.empty.cta": "Open the board",
           "books.open": "Read",
           "books.external": "Open the published copy",
           "books.openHere": "Open the book here",
@@ -727,8 +705,8 @@
           "series.count.many": "{n} \u062D\u0644\u0642\u0629",
           "home.f.quran.t": "\u0635\u0641\u062D\u0627\u062A \u0627\u0644\u0642\u0631\u0622\u0646",
           "home.f.quran.d": "\u0635\u0641\u062D\u0627\u062A \u0645\u062C\u0648\u062F\u0629 \u0645\u0644\u0648\u0646\u0629 \u062A\u064F\u0642\u0644\u064E\u0651\u0628 \u0628\u0633\u0631\u0639\u0629 \u0623\u062B\u0646\u0627\u0621 \u062A\u0644\u0627\u0648\u0629 \u0627\u0644\u0637\u0627\u0644\u0628.",
-          "home.f.books.t": "\u0627\u0644\u0643\u062A\u0628",
-          "home.f.books.d": "\u0643\u062A\u0628 \u0646\u0639\u0644\u0651\u0645 \u0645\u0646\u0647\u0627\u060C \u0648\u0644\u0643\u0644 \u0643\u062A\u0627\u0628 \u0631\u0627\u0628\u0637 \u0644\u0646\u0633\u062E\u0629 \u0645\u0646\u0634\u0648\u0631\u0629 \u064A\u0641\u062A\u062D\u0647\u0627 \u0627\u0644\u0637\u0627\u0644\u0628.",
+          "home.f.books.t": "\u0627\u0644\u0643\u062A\u0628 \u062C\u0648\u0647 \u0627\u0644\u062D\u0635\u0629",
+          "home.f.books.d": "\u0646\u0648\u0631 \u0627\u0644\u0628\u064A\u0627\u0646 \u0648\u0641\u062A\u062D \u0627\u0644\u0631\u062D\u0645\u0646 \u0648\u0627\u0644\u0642\u0627\u0639\u062F\u0629 \u0627\u0644\u0628\u063A\u062F\u0627\u062F\u064A\u0629 \u0628\u062A\u0641\u062A\u062D \u0648\u0631\u0627 \u0627\u0644\u0633\u0628\u0648\u0631\u0629 \u0635\u0641\u062D\u0629 \u0635\u0641\u062D\u0629\u060C \u062C\u0648\u0647 \u0627\u0644\u062D\u0635\u0629\u002E",
           "lesson.eyebrow": "الحصة الجاية",
           "lesson.t": "ميعاد الحصة",
           "lesson.sub": "نفس الحصة بتوقيت الأستاذة وبتوقيتك إنت.",
@@ -755,9 +733,10 @@
           "quran.loading": "\u062C\u0627\u0631\u064D \u062A\u062D\u0645\u064A\u0644 \u0627\u0644\u0635\u0641\u062D\u0629",
           "books.eyebrow": "\u0628\u064A\u0646 \u0627\u0644\u062D\u0635\u0635",
           "books.h1": "\u0627\u0644\u0643\u062A\u0628",
-          "books.lead": "\u0643\u062A\u0628 \u0646\u0639\u0644\u0651\u0645 \u0645\u0646\u0647\u0627\u060C \u0648\u0644\u0643\u0644 \u0643\u062A\u0627\u0628 \u0631\u0627\u0628\u0637 \u0644\u0646\u0633\u062E\u0629 \u0645\u0646\u0634\u0648\u0631\u0629 \u062A\u064F\u0641\u062A\u062D \u0648\u062A\u064F\u0642\u0631\u0623 \u0645\u0646 \u0623\u064A \u062C\u0647\u0627\u0632.",
-          "books.empty.t": "\u0644\u0627 \u062A\u0648\u062C\u062F \u0643\u062A\u0628 \u0628\u0639\u062F",
-          "books.empty.d": "\u062A\u0638\u0647\u0631 \u0627\u0644\u0643\u062A\u0628 \u0647\u0646\u0627 \u0628\u0645\u062C\u0631\u062F \u0625\u0636\u0627\u0641\u062A\u0647\u0627\u060C \u0648\u064A\u064F\u0641\u062A\u062D \u0643\u0644 \u0643\u062A\u0627\u0628 \u0641\u064A \u0646\u0627\u0641\u0630\u0629 \u062E\u0627\u0635\u0629.",
+          "books.lead": "\u0627\u0644\u0643\u062A\u0628 \u0627\u0644\u0644\u064A \u0628\u0646\u0639\u0644\u0651\u0645 \u0645\u0646\u0647\u0627 \u0628\u062A\u0641\u062A\u062D \u062C\u0648\u0647 \u0633\u0628\u0648\u0631\u0629 \u0627\u0644\u062D\u0635\u0629\u060C \u0635\u0641\u062D\u0629 \u0635\u0641\u062D\u0629\u002E \u0645\u0641\u064A\u0634 \u0643\u062A\u0628 \u0645\u0646\u0634\u0648\u0631\u0629 \u0639\u0644\u0649 \u0627\u0644\u0635\u0641\u062D\u0629 \u062F\u064A\u002E",
+          "books.empty.t": "\u0627\u0644\u0643\u062A\u0628 \u0628\u062A\u0641\u062A\u062D \u062C\u0648\u0647 \u0627\u0644\u0633\u0628\u0648\u0631\u0629",
+          "books.empty.d": "\u0627\u062E\u062A\u0627\u0631 \u0627\u0644\u0643\u062A\u0627\u0628 \u0648\u0631\u0642\u0645 \u0627\u0644\u0635\u0641\u062D\u0629 \u0645\u0646 \u0632\u0631\u0627\u0631 \u00AB\u0643\u062A\u0627\u0628\u00BB \u0641\u064A \u0634\u0631\u064A\u0637 \u0627\u0644\u0633\u0628\u0648\u0631\u0629\u060C \u0648\u0627\u0644\u0637\u0627\u0644\u0628 \u0628\u064A\u0634\u0648\u0641 \u0627\u0644\u0635\u0641\u062D\u0629 \u0645\u0639\u0627\u0643 \u062C\u0648\u0647 \u0627\u0644\u062D\u0635\u0629\u002E \u0645\u0641\u064A\u0634 \u0643\u062A\u0628 \u0645\u0646\u0634\u0648\u0631\u0629 \u0647\u0646\u0627\u002E",
+          "books.empty.cta": "\u0627\u0641\u062A\u062D \u0627\u0644\u0633\u0628\u0648\u0631\u0629",
           "books.open": "\u0627\u0642\u0631\u0623",
           "books.external": "\u0627\u0641\u062A\u062D \u0627\u0644\u0646\u0633\u062E\u0629 \u0627\u0644\u0645\u0646\u0634\u0648\u0631\u0629",
           "books.openHere": "\u0627\u0641\u062A\u062D \u0627\u0644\u0643\u062A\u0627\u0628 \u062C\u0648\u0647 \u0627\u0644\u0645\u0648\u0642\u0639",
@@ -4309,12 +4288,12 @@
         <p data-i18n="home.f.quran.d">Coloured tajweed pages that turn quickly while a student recites.</p>
         <span class="feature-art" aria-hidden="true"><img src="images/home-quran.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
       </a>
-      <a class="feature" href="#/books">
+      <a class="feature" href="#/whiteboard">
         <span class="feature-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><rect x="4" y="3" width="13" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M17 6h2.5A1.5 1.5 0 0 1 21 7.5v12A1.5 1.5 0 0 1 19.5 21H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 8h5M8 12h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         </span>
-        <h3 data-i18n="home.f.books.t">Books</h3>
-        <p data-i18n="home.f.books.d">Books we teach from, each linking to a published copy students can open.</p>
+        <h3 data-i18n="home.f.books.t">Books in the session</h3>
+        <p data-i18n="home.f.books.d">Nour al-Bayan, Fath ar-Rahman and Al-Qaida al-Baghdadiyya open behind the board, page by page, inside the lesson.</p>
         <span class="feature-art" aria-hidden="true"><img src="images/home-books.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
       </a>
     </div>
@@ -4643,7 +4622,7 @@
     <header class="page-head">
       <p class="eyebrow" data-i18n="books.eyebrow">Between lessons</p>
       <h1 data-i18n="books.h1">Books</h1>
-      <p class="lead" data-i18n="books.lead">Books and worksheets as PDF files, kept in one place so students can open them from any device.</p>
+      <p class="lead" data-i18n="books.lead">The books we teach from open inside the lesson board, page by page. Nothing is published on this page.</p>
     </header>
 
     <section class="course" id="course">
@@ -4708,8 +4687,9 @@
       <span class="empty-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24"><rect x="4" y="3" width="13" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M17 6h2.5A1.5 1.5 0 0 1 21 7.5v12A1.5 1.5 0 0 1 19.5 21H17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 8h5M8 12h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       </span>
-      <h2 data-i18n="books.empty.t">No books yet</h2>
-      <p data-i18n="books.empty.d">PDF books appear here as soon as they are added, each one opening in its own window.</p>
+      <h2 data-i18n="books.empty.t">The books open inside the board</h2>
+      <p data-i18n="books.empty.d">Pick the book and the page from the Book button in the board bar, and the student sees the page with you, in the session.</p>
+      <a class="btn btn-primary" href="#/whiteboard" data-i18n="books.empty.cta">Open the board</a>
     </div>
   </div>
 </section>
