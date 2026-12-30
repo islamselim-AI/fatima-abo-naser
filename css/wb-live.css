@@ -1129,3 +1129,35 @@ html.wbs-modal-open { overflow: hidden; }
     margin-top: 0;
   }
 }
+
+/* ---------- the board on the whole screen ---------- */
+body.wb-full { overflow: hidden; }
+body.wb-full .site-head,
+body.wb-full .tabs,
+body.wb-full .page-head,
+body.wb-full .announce,
+body.wb-full .skip { display: none !important; }
+body.wb-full .page[data-page="whiteboard"] .wrap { max-width: none; padding: 6px; }
+body.wb-full .wb { border: 0; border-radius: 0; padding: 4px; box-shadow: none; }
+body.wb-full .wbt-railed > .wbt-stage { height: calc(100vh - 16px); }
+body.wb-full .wbt-rail { max-height: calc(100vh - 16px); overflow-y: auto; }
+body.wb-full .wb-board { max-height: calc(100vh - 120px); }
+.wbs-full-btn { font-size: 17px; line-height: 1; }
+.wbs-full-btn.is-on { background: var(--blue-600); color: #fff; border-color: var(--blue-600); }
+.wbs-full-exit {
+  position: fixed;
+  top: 10px;
+  inset-inline-start: 10px;
+  z-index: 90;
+  width: 42px; height: 42px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.5);
+  background: rgba(22,35,59,.82);
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.wbs-full-exit[hidden] { display: none; }
+.wbs-full-exit:hover { background: var(--navy); }

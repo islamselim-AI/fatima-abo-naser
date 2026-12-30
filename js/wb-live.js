@@ -124,6 +124,8 @@
       pdfMissing: "قارئ PDF مش محمّل.",
       sheetShared: "الخلفية دي بتوصل للطلاب معاكي.",
       panMode: "تحريك",
+      fullscreen: "ملء الشاشة",
+      fullscreenExit: "خروج من ملء الشاشة",
       zoomIn: "تكبير",
       zoomOut: "تصغير",
       zoomReset: "الحجم الأصلي",
@@ -238,6 +240,8 @@
       pdfMissing: "The PDF reader is not loaded.",
       sheetShared: "This background goes to your students too.",
       panMode: "Move",
+      fullscreen: "Fullscreen",
+      fullscreenExit: "Exit fullscreen",
       zoomIn: "Zoom in",
       zoomOut: "Zoom out",
       zoomReset: "Original size",
@@ -1534,6 +1538,35 @@
     if (FULL_PAGES.indexOf(n) !== -1) return "images/mushaf/page-" + n + "-full.webp";
     return "images/mushaf/page-" + n + ".webp";
   }
+  /* ---------------- the board on the whole screen ---------------- */
+  var FULL = false;
+  function paintFullscreen() {
+    document.body.classList.toggle("wb-full", FULL);
+    /* on a phone the tools panel would push the board off the screen */
+    var wbBox = q(".wb");
+    if (FULL && wbBox && window.innerWidth <= 760 && !wbBox.classList.contains("wbt-rail-closed")) {
+      var tgl = q("#wbRailToggle");
+      if (tgl) tgl.click();
+    }
+    var exitBtn = q("#wbsFullExit");
+    if (exitBtn) exitBtn.hidden = !FULL;
+    var btn = q("#wbsFull");
+    if (btn) {
+      btn.textContent = FULL ? "\u2715" : "\u26F6";
+      var label = L(FULL ? "fullscreenExit" : "fullscreen");
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("title", label);
+      btn.classList.toggle("is-on", FULL);
+    }
+  }
+  function toggleFullscreen() {
+    FULL = !FULL;
+    paintFullscreen();
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && FULL) { FULL = false; paintFullscreen(); }
+  });
+
   function buildSheetUI() {
     var wb = q('.page[data-page="whiteboard"] .wb');
     var board = q("#wbBoard");
@@ -1558,7 +1591,8 @@
           '<button type="button" class="wbs-tool wbs-zoom-btn" id="wbsPan" aria-label="' + esc(L("panMode")) + '" title="' + esc(L("panMode")) + '">\u2725</button>' +
         "</span>" : "") +
       '<span class="wbs-grow"></span>' +
-      '<button type="button" class="wbs-tool" id="wbsSheetClear" data-wbs-key="removeSheet" hidden>' + L("removeSheet") + "</button>";
+      '<button type="button" class="wbs-tool" id="wbsSheetClear" data-wbs-key="removeSheet" hidden>' + L("removeSheet") + "</button>" +
+      '<button type="button" class="wbs-tool wbs-full-btn" id="wbsFull" aria-label="' + esc(L("fullscreen")) + '" title="' + esc(L("fullscreen")) + '">\u26F6</button>';
     wb.insertBefore(bar, board);
     var credit = el("div", "wbs-sheet-credit");
     credit.id = "wbsCredit";
@@ -1582,6 +1616,19 @@
     q("#wbsSheetPrev").addEventListener("click", function () { sheetStep(-1); });
     q("#wbsSheetNext").addEventListener("click", function () { sheetStep(1); });
     q("#wbsSheetClear").addEventListener("click", function () { setSheet(null, true); });
+    var fullBtn = q("#wbsFull");
+    if (fullBtn) fullBtn.addEventListener("click", function () { toggleFullscreen(); });
+    if (!q("#wbsFullExit")) {
+      var exitBtn = el("button", "wbs-full-exit");
+      exitBtn.type = "button";
+      exitBtn.id = "wbsFullExit";
+      exitBtn.hidden = true;
+      exitBtn.textContent = "\u2715";
+      exitBtn.setAttribute("aria-label", L("fullscreenExit"));
+      exitBtn.setAttribute("title", L("fullscreenExit"));
+      exitBtn.addEventListener("click", function () { if (FULL) toggleFullscreen(); });
+      document.body.appendChild(exitBtn);
+    }
     if (S.role !== "student") {
       var zin = q("#wbsZoomIn"), zout = q("#wbsZoomOut"), zreset = q("#wbsZoomReset"), panBtn = q("#wbsPan");
       if (zin) zin.addEventListener("click", function () { setSheetView({ s: SHEETVIEW.s * 1.25, x: SHEETVIEW.x, y: SHEETVIEW.y }, true); });
@@ -1826,10 +1873,12 @@
       buildTeacher();
       resumeTeacher();
     }
-    buildSheetUI();
-    /* the board page may finish drawing a moment after this runs */
-    setTimeout(buildSheetUI, 600);
-    setTimeout(buildSheetUI, 1800);
+    /* the board page may finish drawing after this runs: keep trying until the bar is in */
+    (function buildWhenReady(n) {
+      buildSheetUI();
+      if (q("#wbsSheetBar") || n <= 0) return;
+      setTimeout(function () { buildWhenReady(n - 1); }, 400);
+    })(40);
     attachRecorder();
     window.addEventListener("hashchange", function () {
       buildSheetUI();
