@@ -14,6 +14,7 @@
     this.base = (opts.url || "").replace(/\/+$/, "");
     this.ns = opts.ns || NS;
     this.onMessage = opts.onMessage || function () {};
+    this.onWrite = opts.onWrite || function () {};
     this.onStatus = opts.onStatus || function () {};
     this.es = null;
     this.code = null;
@@ -107,15 +108,27 @@
     else if (typeof payload === "string") body = payload;
     else if (payload.length === 0) body = "null";
     else body = new TextDecoder().decode(payload);
-    fetch(self.base + "/" + path + ".json", {
-      method: method,
-      headers: { "Content-Type": "application/json" },
-      body: body
-    }).then(function (r) {
-      if (!r.ok && window.console) console.warn("[wb] write refused", path, r.status);
-    }).catch(function (e) {
-      if (window.console) console.warn("[wb] write failed", path, e && e.message);
-    });
+    /* a write that does not land is retried, then reported: the page shows it */
+    var tries = 0;
+    function attempt() {
+      tries++;
+      fetch(self.base + "/" + path + ".json", {
+        method: method,
+        headers: { "Content-Type": "application/json" },
+        body: body
+      }).then(function (r) {
+        if (r.ok) { self.onWrite(path, true); return; }
+        throw new Error("status " + r.status);
+      }).catch(function (e) {
+        if (tries < 4) {
+          setTimeout(attempt, [400, 1200, 3000][tries - 1] || 3000);
+          return;
+        }
+        if (window.console) console.warn("[wb] write failed", path, e && e.message);
+        self.onWrite(path, false);
+      });
+    }
+    attempt();
     return true;
   };
   Client.prototype.getPhoto = function (code, sid) {

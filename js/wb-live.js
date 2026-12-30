@@ -125,6 +125,7 @@
       sheetShared: "الخلفية دي بتوصل للطلاب معاكي.",
       panMode: "تحريك",
       fullscreen: "ملء الشاشة",
+      notSaved: "مش متحفظ — بنعيد المحاولة",
       fullscreenExit: "خروج من ملء الشاشة",
       zoomIn: "تكبير",
       zoomOut: "تصغير",
@@ -241,6 +242,7 @@
       sheetShared: "This background goes to your students too.",
       panMode: "Move",
       fullscreen: "Fullscreen",
+      notSaved: "Not saved, retrying",
       fullscreenExit: "Exit fullscreen",
       zoomIn: "Zoom in",
       zoomOut: "Zoom out",
@@ -336,6 +338,10 @@
     if (S.client) return;
     var cfg = window.FAN_FB_CONFIG;
     var opts = {
+      onWrite: function (path, ok) {
+        S.writeFailed = !ok;
+        paintConn();
+      },
       onStatus: function (st) {
         S.connected = st === "open";
         S.connState = st;
@@ -663,10 +669,10 @@
     }
   }
   function paintConn() {
-    var txt = S.connected ? L("connected") : (S.connState === "error" ? L("offline") : L("connecting"));
+    var txt = S.writeFailed ? L("notSaved") : (S.connected ? L("connected") : (S.connState === "error" ? L("offline") : L("connecting")));
     qa("[data-wbs='conn']").forEach(function (n) {
       n.textContent = txt;
-      n.classList.toggle("is-off", !S.connected);
+      n.classList.toggle("is-off", !S.connected || !!S.writeFailed);
     });
   }
   function fmtTime(ms) {
