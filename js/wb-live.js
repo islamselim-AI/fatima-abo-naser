@@ -286,6 +286,7 @@
     var opts = {
       onStatus: function (st) {
         S.connected = st === "open";
+        S.connState = st;
         paintConn();
         if (st === "open") onOpen();
       },
@@ -598,8 +599,9 @@
     }
   }
   function paintConn() {
+    var txt = S.connected ? L("connected") : (S.connState === "error" ? L("offline") : L("connecting"));
     qa("[data-wbs='conn']").forEach(function (n) {
-      n.textContent = S.connected ? L("connected") : L("connecting");
+      n.textContent = txt;
       n.classList.toggle("is-off", !S.connected);
     });
   }

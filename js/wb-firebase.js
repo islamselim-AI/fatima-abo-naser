@@ -46,8 +46,11 @@
     var es;
     try { es = new EventSource(url); } catch (e) { self.onStatus("error"); return; }
     self.es = es;
-    es.onopen = function () { self.onStatus("open"); };
-    es.onerror = function () { self.onStatus("connecting"); };
+    es.onopen = function () { self.fails = 0; self.onStatus("open"); };
+    es.onerror = function () {
+      self.fails = (self.fails || 0) + 1;
+      self.onStatus(self.fails >= 3 ? "error" : "connecting");
+    };
     es.onmessage = function (ev) { self.handle(ev); };
     es.addEventListener("put", function (ev) { self.handle(ev); });
     es.addEventListener("patch", function (ev) { self.handle(ev); });
