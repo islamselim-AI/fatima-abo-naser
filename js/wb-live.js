@@ -1384,6 +1384,25 @@
   }
 
   /* ---------------- init ---------------- */
+  function resumeTeacher() {
+    var last = store("fan.wbs.last");
+    if (!last || !last.code) return;
+    if (nowMs() - (last.startedAt || 0) > 12 * 3600 * 1000) { store("fan.wbs.last", null); return; }
+    S.role = "teacher";
+    S.sid = "teacher";
+    S.code = last.code;
+    S.startedAt = last.startedAt || nowMs();
+    S.active = true;
+    S.ended = false;
+    connect();
+    var bar = q("#wbsBar");
+    if (bar) bar.hidden = false;
+    var launch = q("#wbsLaunch");
+    if (launch) launch.hidden = true;
+    renderBar();
+    if (timerId) clearInterval(timerId);
+    timerId = setInterval(renderBar, 1000);
+  }
   function pruneLeft() {
     var changed = false;
     Object.keys(S.students).forEach(function (k) {
@@ -1409,6 +1428,7 @@
       }
     } else {
       buildTeacher();
+      resumeTeacher();
     }
     attachRecorder();
     window.addEventListener("hashchange", function () {
