@@ -1,6 +1,6 @@
 # Doly (دولي) mascot images
 
-Every pose, kept in two colour variants. Filenames are the pose names, unchanged,
+All thirteen poses, kept in two colour variants. Filenames are the pose names, unchanged,
 and the PNGs are untouched: transparent background, RGBA.
 
 - `original/` — the images exactly as generated.
@@ -17,6 +17,7 @@ and the PNGs are untouched: transparent background, RGBA.
 | swim | 1024x1024 |
 | present | 1024x1024 |
 | point | 1024x1024 |
+| point-2 | 1024x1024 |
 | point-hand | **1254x1254** |
 | point-hand-2 | 1024x1024 |
 | wave | 1024x1024 |
@@ -25,8 +26,6 @@ and the PNGs are untouched: transparent background, RGBA.
 
 `point-hand` is the one pose that is not 1024x1024; it arrived at 1254x1254 and is
 kept at that size rather than resampled.
-
-`point-2`, the eighth pose added on the site, is not in this archive yet.
 
 Both folders are kept permanently. Do not edit or re-save the files in place; if a
 pose needs a change, add a new file rather than overwriting these.
