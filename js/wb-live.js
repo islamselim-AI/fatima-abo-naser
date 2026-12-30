@@ -769,6 +769,7 @@
     S.locked = false;
     S.sid = "teacher";
     connect();
+    if (SHEET && SHEET.kind) publishRetained("sheet", SHEET);
     closeDialog();
     var tlead = q('.page[data-page="whiteboard"] .page-head p:not(.eyebrow)');
     if (tlead && !tlead.getAttribute("data-wbs-orig")) {
@@ -1605,6 +1606,7 @@
     S.active = true;
     S.ended = false;
     connect();
+    if (SHEET && SHEET.kind) publishRetained("sheet", SHEET);
     var bar = q("#wbsBar");
     if (bar) bar.hidden = false;
     var launch = q("#wbsLaunch");
