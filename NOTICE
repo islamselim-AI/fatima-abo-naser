@@ -5,38 +5,38 @@ Third-party material kept in this repository, and the basis on which it is kept.
 
 1. Qur'an page images — images/mushaf/
 ------------------------------------------------------------------------
-Edition:   The decorated colour-coded tajweed muṣḥaf (ḥafṣ ʿan ʿāṣim), the 604-page
-           Madinah page layout with the tajweed colour legend printed at the foot of
-           each page. This is the same edition the site has always shown.
+Edition:   Muṣḥaf al-Madīnah, the King Fahd Glorious Qur'an Printing Complex
+           edition (ḥafṣ ʿan ʿāṣim), 604 pages, 15-line Madinah layout, black
+           artwork on a transparent background. Page numbering runs 1 … 604 and
+           matches the printed muṣḥaf.
 
-Files:
-  images/mushaf/page-1.webp … page-604.webp   900 px wide, WebP, one file per page
-  images/mushaf/page-1-full.webp              1792 x 2560, WebP
-  images/mushaf/page-601-full.webp … page-604-full.webp
-                                              the five pages bundled with the board,
-                                              kept at full resolution
+Files:     images/mushaf/page-1.webp … page-604.webp
+           1080 x 1722 px, lossless WebP, one file per page. There is no larger
+           variant in this repository: 1080 px is the widest width that carries
+           the publisher's permission.
 
-High-resolution source: https://github.com/jahedev/tajweed-quran-pages
-  hafs/tajweed-001.jpg … tajweed-604.jpg, 1792 x 2560 px each. That repository's
-  README states that all 604 pages were collected from https://easyquran.com/.
-  The repository carries no licence file.
+Permission (the publisher's own grant, on the publisher's own site):
+  https://qurancomplex.gov.sa/mushaf-printing — section «حقوق الاستخدام»:
+  the Complex, with the approval of the Minister of Islamic Affairs who oversees
+  it, makes a complete digital copy of the Madinah muṣḥaf available, and permits
+  its free use in personal and individual work, in the work of government bodies
+  and of private and civil institutions, in paper printing, in desktop and media
+  publishing, and on websites and in computer software, inside Saudi Arabia and
+  abroad. Copyright in the artwork remains with its rights holder.
 
-Earlier source (still the provenance of the same artwork):
-  https://github.com/QuranHub/quran-pages-images — ayat/tajweed/1.png … 604.png,
-  456 x 707 px, released under The Unlicense (public domain dedication in that
-  repository's LICENSE file). The site served these from jsDelivr until this change.
+Source of this file set: https://huggingface.co/datasets/tabteel/tabteel-mushaf
+  (hafs-kfqc-1080-webp.zip), which states the same permission and links the
+  notice above. The archive's own SHA-256, as published there, is
+  728ff8abd5d898431ea9e3ca518ff04c86f6aaaec53f711b8371c314cb55b25f.
 
-Licence position, stated plainly: this edition is a printed tajweed muṣḥaf that is
-redistributed by easyquran.com and by others; its publisher has not published a
-licence grant for the page images, and the high-resolution copy used here comes
-from a repository that makes no licence claim of its own. It is self-hosted on a
-free, non-commercial teaching site, the pages are unmodified, and the source is
-credited on the page (the Qur'an tab and the board's muṣḥaf sheet both link to
-easyquran.com). If you redistribute these pages, keep this notice and read the
-sources above yourself.
+Earlier editions, no longer in the repository:
+  The tajweed colour-coded pages (900 px, and 1792 x 2560 for five board pages)
+  were collected from easyquran.com through github.com/jahedev/tajweed-quran-pages,
+  which carries no licence grant; they were replaced on 30 December 2026 so that
+  every page the site serves carries the publisher's permission above.
 
-Processing: pages resized and encoded with ImageMagick; nothing was redrawn,
-re-typeset, cropped or colour-changed.
+Processing: the files are used exactly as distributed; nothing was resized,
+re-encoded, redrawn or cropped.
 
 2. Doly mascot images — images/doly-archive/
 ------------------------------------------------------------------------

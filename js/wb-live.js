@@ -1520,8 +1520,7 @@
   var SHEET = { kind: null, page: 0, total: 0, src: null, label: "" };
   var pdfDoc = null, pdfName = "";
   var MUSHAF_TOTAL = 604;
-  /* the five pages bundled with the board ship at full resolution (1792x2560) */
-  var FULL_PAGES = [1, 601, 602, 603, 604];
+
   var CREDIT_HTML = '\u0645\u0635\u062d\u0641 \u0627\u0644\u062a\u062c\u0648\u064a\u062f \u00b7 ' +
     '<a href="https://easyquran.com/" target="_blank" rel="noopener">easyquran.com</a>';
   var MUSHAF_PAGES = [
@@ -1532,10 +1531,9 @@
     { page: 604, ar: "\u0627\u0644\u0625\u062e\u0644\u0627\u0635 \u0648\u0627\u0644\u0645\u0639\u0648\u0630\u062a\u0627\u0646", en: "Al-Ikhlas, Al-Falaq, An-Nas" }
   ];
   function isAr() { return document.documentElement.getAttribute("lang") === "ar"; }
+  /* every page of the mushaf ships at the same size: 1080 x 1722, the King Fahd
+     Complex edition the publisher allows us to host */
   function mushafLocal(n) {
-    /* The five pages bundled with the board are kept at full resolution (1792x2560)
-       so writing over them stays crisp; the rest of the 604 load at 900 px wide. */
-    if (FULL_PAGES.indexOf(n) !== -1) return "images/mushaf/page-" + n + "-full.webp";
     return "images/mushaf/page-" + n + ".webp";
   }
   /* ---------------- the board on the whole screen ---------------- */
