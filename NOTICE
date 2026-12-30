@@ -1,0 +1,47 @@
+NOTICE
+======
+
+Third-party material kept in this repository, and the basis on which it is kept.
+
+1. Qur'an page images — images/mushaf/
+------------------------------------------------------------------------
+Edition:   The decorated colour-coded tajweed muṣḥaf (ḥafṣ ʿan ʿāṣim), the 604-page
+           Madinah page layout with the tajweed colour legend printed at the foot of
+           each page. This is the same edition the site has always shown.
+
+Files:
+  images/mushaf/page-1.webp … page-604.webp   900 px wide, WebP, one file per page
+  images/mushaf/page-1-full.webp              1792 x 2560, WebP
+  images/mushaf/page-601-full.webp … page-604-full.webp
+                                              the five pages bundled with the board,
+                                              kept at full resolution
+
+High-resolution source: https://github.com/jahedev/tajweed-quran-pages
+  hafs/tajweed-001.jpg … tajweed-604.jpg, 1792 x 2560 px each. That repository's
+  README states that all 604 pages were collected from https://easyquran.com/.
+  The repository carries no licence file.
+
+Earlier source (still the provenance of the same artwork):
+  https://github.com/QuranHub/quran-pages-images — ayat/tajweed/1.png … 604.png,
+  456 x 707 px, released under The Unlicense (public domain dedication in that
+  repository's LICENSE file). The site served these from jsDelivr until this change.
+
+Licence position, stated plainly: this edition is a printed tajweed muṣḥaf that is
+redistributed by easyquran.com and by others; its publisher has not published a
+licence grant for the page images, and the high-resolution copy used here comes
+from a repository that makes no licence claim of its own. It is self-hosted on a
+free, non-commercial teaching site, the pages are unmodified, and the source is
+credited on the page (the Qur'an tab and the board's muṣḥaf sheet both link to
+easyquran.com). If you redistribute these pages, keep this notice and read the
+sources above yourself.
+
+Processing: pages resized and encoded with ImageMagick; nothing was redrawn,
+re-typeset, cropped or colour-changed.
+
+2. Doly mascot images — images/doly-archive/
+------------------------------------------------------------------------
+Seven poses (front, cheer-1, cheer-2, cheer-3, swim, present, point) in two colour
+variants, supplied by the site owner and kept here untouched:
+  images/doly-archive/original/  as generated, transparent, 1024 x 1024 RGBA
+  images/doly-archive/colour/    body colour matched to #2080D0
+See images/doly-archive/README.md.

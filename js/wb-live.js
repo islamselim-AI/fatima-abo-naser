@@ -1428,7 +1428,10 @@
   var SHEET = { kind: null, page: 0, total: 0, src: null, label: "" };
   var pdfDoc = null, pdfName = "";
   var MUSHAF_TOTAL = 604;
-  var MUSHAF_BASE = "https://cdn.jsdelivr.net/gh/QuranHub/quran-pages-images@main/ayat/tajweed/";
+  /* the five pages bundled with the board ship at full resolution (1792x2560) */
+  var FULL_PAGES = [1, 601, 602, 603, 604];
+  var CREDIT_HTML = '\u0645\u0635\u062d\u0641 \u0627\u0644\u062a\u062c\u0648\u064a\u062f \u00b7 ' +
+    '<a href="https://easyquran.com/" target="_blank" rel="noopener">easyquran.com</a>';
   var MUSHAF_PAGES = [
     { page: 1, ar: "\u0627\u0644\u0641\u0627\u062a\u062d\u0629", en: "Al-Fatihah" },
     { page: 601, ar: "\u0627\u0644\u0639\u0635\u0631", en: "Al-'Asr" },
@@ -1437,7 +1440,12 @@
     { page: 604, ar: "\u0627\u0644\u0625\u062e\u0644\u0627\u0635 \u0648\u0627\u0644\u0645\u0639\u0648\u0630\u062a\u0627\u0646", en: "Al-Ikhlas, Al-Falaq, An-Nas" }
   ];
   function isAr() { return document.documentElement.getAttribute("lang") === "ar"; }
-  function mushafLocal(n) { return "images/mushaf/page-" + n + ".png"; }
+  function mushafLocal(n) {
+    /* The five pages bundled with the board are kept at full resolution (1792x2560)
+       so writing over them stays crisp; the rest of the 604 load at 900 px wide. */
+    if (FULL_PAGES.indexOf(n) !== -1) return "images/mushaf/page-" + n + "-full.webp";
+    return "images/mushaf/page-" + n + ".webp";
+  }
   function buildSheetUI() {
     var wb = q('.page[data-page="whiteboard"] .wb');
     var board = q("#wbBoard");
@@ -1457,6 +1465,11 @@
       '<span class="wbs-grow"></span>' +
       '<button type="button" class="wbs-tool" id="wbsSheetClear" data-wbs-key="removeSheet" hidden>' + L("removeSheet") + "</button>";
     wb.insertBefore(bar, board);
+    var credit = el("div", "wbs-sheet-credit");
+    credit.id = "wbsCredit";
+    credit.hidden = true;
+    credit.innerHTML = CREDIT_HTML;
+    wb.insertBefore(credit, board);
     var layer = el("div", "wb-sheet");
     layer.id = "wbSheet";
     layer.hidden = true;
@@ -1497,6 +1510,8 @@
     var lbl = q("#wbsSheetPage");
     if (lbl) lbl.textContent = (SHEET.kind === "mushaf" || SHEET.kind === "pdf") ? L("pageOf", { n: SHEET.page, total: SHEET.total }) : "";
     if (clearBtn) clearBtn.hidden = !SHEET.kind;
+    var credit = q("#wbsCredit");
+    if (credit) credit.hidden = SHEET.kind !== "mushaf";
     if (share && S.code && S.client) publishRetained("sheet", SHEET);
   }
   function setSheet(s, share) { applySheet(s, share); }
@@ -1509,7 +1524,7 @@
     setSheet({ t: "sheet", kind: "mushaf", page: n, total: MUSHAF_TOTAL, src: mushafLocal(n), label: "" }, true);
     var probe = new Image();
     probe.onerror = function () {
-      setSheet({ t: "sheet", kind: "mushaf", page: n, total: MUSHAF_TOTAL, src: MUSHAF_BASE + n + ".png", label: "" }, true);
+      setSheet({ t: "sheet", kind: "mushaf", page: n, total: MUSHAF_TOTAL, src: "images/mushaf/page-" + n + ".webp", label: "" }, true);
     };
     probe.src = mushafLocal(n);
   }
