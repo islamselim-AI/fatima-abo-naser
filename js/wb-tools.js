@@ -32,6 +32,8 @@
     stars: "النجوم",
     student1: "الطالب",
     student2: "الطالب ٢",
+    tools: "الأدوات",
+    hideTools: "إخفاء الأدوات",
     saved: "تم حفظ الصورة",
     savedPdf: "تم حفظ الملف"
   };
@@ -56,6 +58,8 @@
     stars: "Stars",
     student1: "Student",
     student2: "Student 2",
+    tools: "Tools",
+    hideTools: "Hide tools",
     saved: "Image saved",
     savedPdf: "File saved"
   };
@@ -742,6 +746,22 @@
       rail = el("div", "wbt-rail");
       rail.setAttribute("role", "group");
       wb.insertBefore(rail, wb.firstChild);
+    }
+    /* on a phone the rail starts closed, behind one clear toggle */
+    if (!wb.querySelector(".wbt-rail-togglebar")) {
+      var tbar = el("div", "wbt-rail-togglebar");
+      var tgl = mkButton("wbRailToggle", "\u2630 " + T("tools"), T("tools"), function () {
+        var closed = wb.classList.toggle("wbt-rail-closed");
+        tgl.setAttribute("aria-expanded", closed ? "false" : "true");
+        var lbl = tgl.querySelector("[data-wb-label]");
+        if (lbl) lbl.textContent = closed ? T("tools") : T("hideTools");
+      }, "wbt-rail-toggle");
+      tgl.setAttribute("aria-expanded", "false");
+      tbar.appendChild(tgl);
+      wb.insertBefore(tbar, rail);
+      if (window.matchMedia && window.matchMedia("(max-width: 860px)").matches) {
+        wb.classList.add("wbt-rail-closed");
+      }
     }
     [
       wb.querySelector(".wb-bar"),

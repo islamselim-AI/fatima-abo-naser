@@ -1069,3 +1069,41 @@ html.wbs-modal-open { overflow: hidden; }
     flex: 1 1 100%;
   }
 }
+
+/* ---- the rail on a phone: closed behind one toggle ---- */
+.wbt-rail-togglebar {
+  display: none;
+}
+.wbt-rail-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.wbt-rail-toggle.is-on,
+.wbt-rail-toggle[aria-expanded="true"] {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+@media (max-width: 860px) {
+  .wbt-rail-togglebar {
+    display: flex;
+    justify-content: flex-start;
+    margin: 0 0 8px;
+  }
+  .wbt-railed.wbt-rail-closed .wbt-rail {
+    display: none;
+  }
+  .wbt-railed.wbt-rail-closed > .wbt-stage {
+    margin-top: 0;
+  }
+}
