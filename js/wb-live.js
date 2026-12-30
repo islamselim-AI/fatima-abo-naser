@@ -122,7 +122,12 @@
       imageFailed: "الصورة دي مش بتتفتح، جرّبي صورة تانية.",
       pdfFailed: "الملف مش بيتفتح، جرّبي ملف تاني.",
       pdfMissing: "قارئ PDF مش محمّل.",
-      sheetShared: "الخلفية دي بتوصل للطلاب معاكي."
+      sheetShared: "الخلفية دي بتوصل للطلاب معاكي.",
+      panMode: "تحريك",
+      zoomIn: "تكبير",
+      zoomOut: "تصغير",
+      zoomReset: "الحجم الأصلي",
+      panHint: "اسحب الصفحة بإيدك، والطلاب شايفين نفس الحركة.",
     },
     en: {
       openSession: "Student session",
@@ -231,7 +236,12 @@
       imageFailed: "That image will not open. Try another one.",
       pdfFailed: "That file will not open. Try another one.",
       pdfMissing: "The PDF reader is not loaded.",
-      sheetShared: "This background goes to your students too."
+      sheetShared: "This background goes to your students too.",
+      panMode: "Move",
+      zoomIn: "Zoom in",
+      zoomOut: "Zoom out",
+      zoomReset: "Original size",
+      panHint: "Drag the page; your students see the same movement.",
     }
   };
   function L(k, vars) {
@@ -345,6 +355,9 @@
     if (!S.code) return;
     S.client.subscribe(topicOf(S.code, "m"));
     S.client.subscribe(topicOf(S.code, "hw"));
+    /* the page behind the board, and where the teacher has moved it to */
+    S.client.subscribe(topicOf(S.code, "sheet"));
+    S.client.subscribe(topicOf(S.code, "sheetview"));
     if (S.role === "teacher") {
       S.client.subscribe(topicOf(S.code, "sub/+"));
       S.client.subscribe(topicOf(S.code, "grade/+"));
@@ -380,6 +393,10 @@
     var base = topicOf(S.code, "");
     if (topic === base + "/sheet") {
       if (S.role === "student" && m.kind) applySheet(m, false);
+      return;
+    }
+    if (topic === base + "/sheetview") {
+      if (S.role === "student") setSheetView(m, false);
       return;
     }
     if (!m.t) return;
@@ -1533,6 +1550,13 @@
       '<span class="wbs-sheet-page" id="wbsSheetPage"></span>' +
       '<button type="button" class="wbs-tool" id="wbsSheetNext" aria-label="' + esc(L("nextPage")) + '">&#8250;</button>' +
       "</span>" +
+      (S.role !== "student" ?
+        '<span class="wbs-sheet-zoom" id="wbsZoomBox">' +
+          '<button type="button" class="wbs-tool wbs-zoom-btn" id="wbsZoomOut" aria-label="' + esc(L("zoomOut")) + '" title="' + esc(L("zoomOut")) + '">\u2212</button>' +
+          '<button type="button" class="wbs-tool wbs-zoom-btn" id="wbsZoomReset" aria-label="' + esc(L("zoomReset")) + '" title="' + esc(L("zoomReset")) + '">100%</button>' +
+          '<button type="button" class="wbs-tool wbs-zoom-btn" id="wbsZoomIn" aria-label="' + esc(L("zoomIn")) + '" title="' + esc(L("zoomIn")) + '">+</button>' +
+          '<button type="button" class="wbs-tool wbs-zoom-btn" id="wbsPan" aria-label="' + esc(L("panMode")) + '" title="' + esc(L("panMode")) + '">\u2725</button>' +
+        "</span>" : "") +
       '<span class="wbs-grow"></span>' +
       '<button type="button" class="wbs-tool" id="wbsSheetClear" data-wbs-key="removeSheet" hidden>' + L("removeSheet") + "</button>";
     wb.insertBefore(bar, board);
@@ -1558,6 +1582,36 @@
     q("#wbsSheetPrev").addEventListener("click", function () { sheetStep(-1); });
     q("#wbsSheetNext").addEventListener("click", function () { sheetStep(1); });
     q("#wbsSheetClear").addEventListener("click", function () { setSheet(null, true); });
+    if (S.role !== "student") {
+      var zin = q("#wbsZoomIn"), zout = q("#wbsZoomOut"), zreset = q("#wbsZoomReset"), panBtn = q("#wbsPan");
+      if (zin) zin.addEventListener("click", function () { setSheetView({ s: SHEETVIEW.s * 1.25, x: SHEETVIEW.x, y: SHEETVIEW.y }, true); });
+      if (zout) zout.addEventListener("click", function () { setSheetView({ s: SHEETVIEW.s / 1.25, x: SHEETVIEW.x, y: SHEETVIEW.y }, true); });
+      if (zreset) zreset.addEventListener("click", function () { setSheetView({ s: 1, x: 0, y: 0 }, true); });
+      if (panBtn) panBtn.addEventListener("click", function () { setPanMode(!panMode); });
+      var dragFrom = null;
+      layer.addEventListener("pointerdown", function (e) {
+        if (!panMode) return;
+        dragFrom = { x: e.clientX, y: e.clientY, vx: SHEETVIEW.x, vy: SHEETVIEW.y };
+        layer.setPointerCapture && layer.setPointerCapture(e.pointerId);
+        e.preventDefault();
+      });
+      layer.addEventListener("pointermove", function (e) {
+        if (!dragFrom) return;
+        var r = board.getBoundingClientRect();
+        var dx = (e.clientX - dragFrom.x) / Math.max(1, r.width) * 100;
+        var dy = (e.clientY - dragFrom.y) / Math.max(1, r.height) * 100;
+        setSheetView({ s: SHEETVIEW.s, x: dragFrom.vx + dx, y: dragFrom.vy + dy }, true);
+      });
+      var endDrag = function () { dragFrom = null; };
+      layer.addEventListener("pointerup", endDrag);
+      layer.addEventListener("pointercancel", endDrag);
+      board.addEventListener("wheel", function (e) {
+        if (!panMode || SHEET.kind === null) return;
+        e.preventDefault();
+        var step = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+        setSheetView({ s: SHEETVIEW.s * step, x: SHEETVIEW.x, y: SHEETVIEW.y }, true);
+      }, { passive: false });
+    }
     imgInput.addEventListener("change", function (ev) {
       var f = ev.target.files && ev.target.files[0];
       ev.target.value = "";
@@ -1569,6 +1623,45 @@
       if (f) openPdf(f);
     });
     if (S.sheet && S.sheet.kind) applySheet(S.sheet, false);
+  }
+  /* ---- moving and zooming the page: the teacher drives, the student follows ---- */
+  var SHEETVIEW = { s: 1, x: 0, y: 0 };
+  var viewSentAt = 0, viewTimer = null, panMode = false;
+  function clampView(v) {
+    return {
+      s: Math.max(1, Math.min(5, +v.s || 1)),
+      x: Math.max(-90, Math.min(90, +v.x || 0)),
+      y: Math.max(-90, Math.min(90, +v.y || 0))
+    };
+  }
+  function paintSheetView() {
+    var img = q("#wbSheetImg");
+    if (!img) return;
+    img.style.transform = "translate(" + SHEETVIEW.x + "%, " + SHEETVIEW.y + "%) scale(" + SHEETVIEW.s + ")";
+    var lbl = q("#wbsZoomReset");
+    if (lbl) lbl.textContent = Math.round(SHEETVIEW.s * 100) + "%";
+  }
+  function setSheetView(v, share) {
+    SHEETVIEW = clampView(v);
+    paintSheetView();
+    if (!share || S.role === "student" || !S.code || !S.client) return;
+    var send = function () {
+      viewSentAt = nowMs();
+      publishRetained("sheetview", SHEETVIEW);
+    };
+    if (nowMs() - viewSentAt > 90) send();
+    else {
+      if (viewTimer) clearTimeout(viewTimer);
+      viewTimer = setTimeout(send, 110);
+    }
+  }
+  function setPanMode(on) {
+    panMode = !!on && S.role !== "student";
+    var board = q("#wbBoard");
+    if (board) board.classList.toggle("is-pan", panMode);
+    var btn = q("#wbsPan");
+    if (btn) btn.classList.toggle("is-on", panMode);
+    if (panMode) setSheetView(SHEETVIEW, true);
   }
   function applySheet(s, share) {
     SHEET = s && s.kind ? s : { kind: null, page: 0, total: 0, src: null, label: "" };
@@ -1583,7 +1676,12 @@
     if (clearBtn) clearBtn.hidden = !SHEET.kind;
     var credit = q("#wbsCredit");
     if (credit) credit.hidden = SHEET.kind !== "mushaf";
-    if (share && S.code && S.client) publishRetained("sheet", SHEET);
+    SHEETVIEW = { s: 1, x: 0, y: 0 };
+    paintSheetView();
+    if (share && S.code && S.client) {
+      publishRetained("sheet", SHEET);
+      publishRetained("sheetview", SHEETVIEW);
+    }
   }
   function setSheet(s, share) { applySheet(s, share); }
   function sheetStep(d) {
@@ -1729,8 +1827,12 @@
       resumeTeacher();
     }
     buildSheetUI();
+    /* the board page may finish drawing a moment after this runs */
+    setTimeout(buildSheetUI, 600);
+    setTimeout(buildSheetUI, 1800);
     attachRecorder();
     window.addEventListener("hashchange", function () {
+      buildSheetUI();
       var m2 = /[?&]session=(\d{6})/.exec(location.hash || "");
       if (m2 && S.role !== "student") location.reload();
       if (!m2 && S.role === "student") location.reload();

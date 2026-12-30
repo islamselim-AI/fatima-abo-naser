@@ -67,6 +67,7 @@
       if (value.m) Object.keys(value.m).forEach(function (k) { self.deliver("m", JSON.stringify(value.m[k]), false); });
       if (value.hw) self.deliver("hw", JSON.stringify(value.hw), true);
       if (value.sheet) self.deliver("sheet", JSON.stringify(value.sheet), true);
+      if (value.sheetview) self.deliver("sheetview", JSON.stringify(value.sheetview), true);
       if (value.subs) Object.keys(value.subs).forEach(function (sid) { self.deliver("sub/" + sid, JSON.stringify(value.subs[sid]), true); });
       if (value.grades) Object.keys(value.grades).forEach(function (sid) { self.deliver("grade/" + sid, JSON.stringify(value.grades[sid]), true); });
       return;
@@ -78,6 +79,7 @@
     }
     if (path === "/hw") { if (value) self.deliver("hw", JSON.stringify(value), true); return; }
     if (path === "/sheet") { if (value) self.deliver("sheet", JSON.stringify(value), true); return; }
+    if (path === "/sheetview") { if (value) self.deliver("sheetview", JSON.stringify(value), true); return; }
     if ((m = /^\/subs\/([^/]+)$/.exec(path))) { if (value) self.deliver("sub/" + m[1], JSON.stringify(value), true); return; }
     if ((m = /^\/grades\/([^/]+)$/.exec(path))) { if (value) self.deliver("grade/" + m[1], JSON.stringify(value), true); return; }
   };
@@ -95,6 +97,7 @@
     if (rest === "m") { path = "sessions/" + code + "/m"; method = "POST"; }
     else if (rest === "hw") path = "sessions/" + code + "/hw";
     else if (rest === "sheet") path = "sessions/" + code + "/sheet";
+    else if (rest === "sheetview") path = "sessions/" + code + "/sheetview";
     else if (rest.indexOf("sub/") === 0) path = "sessions/" + code + "/subs/" + rest.slice(4);
     else if (rest.indexOf("grade/") === 0) path = "sessions/" + code + "/grades/" + rest.slice(6);
     else if (rest.indexOf("photo/") === 0) path = "photos/" + code + "/" + rest.slice(6);

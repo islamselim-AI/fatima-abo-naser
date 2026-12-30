@@ -506,7 +506,25 @@ html.wbs-modal-open { overflow: hidden; }
 .wbs-sheet-page { font-size: 13px; font-weight: 800; color: var(--navy); }
 .wb-sheet { position: absolute; inset: 0; z-index: 1; background: #fff; }
 .wb-sheet[hidden] { display: none !important; }
-.wb-sheet img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.wb-sheet img { width: 100%; height: 100%; object-fit: contain; display: block; transform-origin: 50% 50%; will-change: transform; }
+/* the teacher drags the page in pan mode, so the board canvas steps aside */
+#wbBoard.is-pan #wbCanvas, #wbBoard.is-pan #wbPreview { pointer-events: none; }
+#wbBoard.is-pan .wb-sheet { cursor: grab; touch-action: none; }
+#wbBoard.is-pan .wb-sheet:active { cursor: grabbing; }
+.wbs-sheet-zoom { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.wbs-sheet-bar { flex-wrap: wrap; row-gap: 6px; }
+.wbs-sheet-bar .wbs-tool { white-space: nowrap; }
+.wbs-sheet-zoom .wbs-tool {
+  width: auto; flex: 0 0 auto;
+  min-width: 38px; padding-inline: 7px;
+  font-weight: 800;
+}
+.wbs-sheet-zoom {
+  grid-column: 1 / -1;
+  display: flex; gap: 6px; flex-wrap: nowrap;
+}
+.wbs-sheet-zoom .wbs-tool { flex: 1 1 0; }
+.wbs-sheet-zoom .wbs-tool.is-on { background: var(--blue-600); color: #fff; border-color: var(--blue-600); }
 #wbCanvas { z-index: 2; }
 #wbPreview { z-index: 3; }
 .wbs-dlg-sm { width: min(560px, 100%); }
