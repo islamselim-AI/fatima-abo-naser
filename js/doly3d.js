@@ -97,7 +97,7 @@
   var THREE, renderer, scene, camera, clock, raf = null;
   var doly, dolyMat, cards = [], confetti = null, confettiData = [];
   var water, waterBase, foam = null, ripples = [];
-  var poseTextures = {}, cardTextures = {};
+  var poseTextures = {}, cardTextures = {}, cardURLs = {};
   var S = { stars: 0, round: 0, busy: false, hits: 0, missed: false, marks: [] };
   var root, canvas, open = false;
 
@@ -287,8 +287,7 @@
   }
 
   /* ---------- the letter cards ---------- */
-  function cardTexture(letter) {
-    if (cardTextures[letter]) return cardTextures[letter];
+  function drawCard(letter) {
     var c = document.createElement("canvas");
     c.width = 512; c.height = 512;
     var g = c.getContext("2d");
@@ -314,10 +313,22 @@
     g.textAlign = "center";
     g.textBaseline = "middle";
     g.fillText(letter, 256, 276);
-    var t = new THREE.CanvasTexture(c);
+    return c;
+  }
+
+  function cardTexture(letter) {
+    if (cardTextures[letter]) return cardTextures[letter];
+    var t = new THREE.CanvasTexture(drawCard(letter));
     t.anisotropy = 4;
     cardTextures[letter] = t;
     return t;
+  }
+
+  /* the very same card art, as a flat picture for the answer line */
+  function cardImageURL(letter) {
+    if (cardURLs[letter]) return cardURLs[letter];
+    cardURLs[letter] = drawCard(letter).toDataURL("image/png");
+    return cardURLs[letter];
   }
 
   function softShadowTexture() {
@@ -480,7 +491,7 @@
   }
 
   /* ---------- the overlay and its HUD ---------- */
-  var hudStars, hudStarsLabel, hudDots, askWord, askSaid, endBox, endStars, endRow;
+  var hudStars, hudStarsLabel, hudDots, askWord, askSaid, ansBox, ansImg, endBox, endStars, endRow;
 
   function buildOverlay() {
     root = el("div", "d3d");
@@ -516,11 +527,17 @@
     ask.innerHTML =
       '<p class="d3d-q">' + T("ask") + "</p>" +
       '<div class="d3d-word" data-d3d-word></div>' +
-      '<p class="d3d-said" data-d3d-said></p>';
+      '<p class="d3d-said" data-d3d-said></p>' +
+      '<div class="d3d-ans" data-d3d-ans hidden>' +
+      '<span class="d3d-ans-l">' + T("answer") + "</span>" +
+      '<img class="d3d-ans-img" data-d3d-ansimg alt="">' +
+      "</div>";
     bottom.appendChild(ask);
     root.appendChild(bottom);
     askWord = ask.querySelector("[data-d3d-word]");
     askSaid = ask.querySelector("[data-d3d-said]");
+    ansBox = ask.querySelector("[data-d3d-ans]");
+    ansImg = ask.querySelector("[data-d3d-ansimg]");
 
     endBox = el("div", "d3d-end");
     endBox.hidden = true;
@@ -567,6 +584,21 @@
     return word.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
+  function showAnswer(letter) {
+    if (!ansBox || !ansImg) return;
+    if (!letter) { hideAnswer(); return; }
+    askSaid.textContent = "";
+    ansImg.src = cardImageURL(letter);
+    ansImg.alt = letter;
+    ansBox.hidden = false;
+  }
+
+  function hideAnswer() {
+    if (!ansBox) return;
+    ansBox.hidden = true;
+    if (ansImg) ansImg.removeAttribute("src");
+  }
+
   function startRound() {
     if (S.round >= ROUNDS) { finish(); return; }
     S.busy = false;
@@ -577,6 +609,7 @@
 
     askWord.innerHTML = askWordMarkup(pick.w);
     askSaid.textContent = "";
+    hideAnswer();
     S.missed = false;
     setPose("front", false);
 
@@ -625,7 +658,7 @@
       S.busy = true;
       u.wrong = 0.45;
       u.dim = true;
-      setPose("point-2");
+      setPose("present");
       askSaid.textContent = T("wrong");
       setTimeout(function () { if (u) u.dim = false; }, 700);
       setTimeout(function () {
@@ -633,7 +666,7 @@
         var rightCard = null;
         for (var i = 0; i < cards.length; i++) if (cards[i].userData.right) rightCard = cards[i];
         if (rightCard) rightCard.userData.chosen = true;
-        askSaid.textContent = T("answer") + " " + (rightCard ? rightCard.userData.letter : "");
+        showAnswer(rightCard ? rightCard.userData.letter : "");
         setTimeout(function () {
           if (!open) return;
           S.busy = false;

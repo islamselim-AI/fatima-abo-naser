@@ -177,6 +177,27 @@
   min-height: 20px;
 }
 
+/* the right answer, shown as the same card the child sees in 3D */
+.d3d-ans {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+.d3d-ans[hidden] { display: none; }
+.d3d-ans-l {
+  font-size: 16px;
+  font-weight: 800;
+  color: #0B7BB5;
+}
+.d3d-ans-img {
+  display: block;
+  width: 68px;
+  height: 68px;
+  filter: drop-shadow(0 8px 14px rgba(22, 35, 59, .18));
+}
+
 /* the six stars he actually earned */
 .d3d-end-row {
   display: flex;
@@ -249,6 +270,8 @@
   .d3d-card-art { order: -1; min-height: 150px; }
   .d3d-card-art img { width: 104px; }
   .d3d-ask { padding: 12px 16px 14px; border-radius: 18px; }
+  .d3d-ans-img { width: 56px; height: 56px; }
+  .d3d-ans-l { font-size: 15px; }
   .d3d-hud { padding: 10px 12px; }
   .d3d-pill { font-size: 14px; padding: 7px 12px; }
 }
