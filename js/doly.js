@@ -61,13 +61,13 @@
     var BODY = "M10 36C10 22 22 12 36 12C45 12 51 16 56 23L69 31C71 32.2 71 35 69 36.2L57 41C52 52 41 58 30 57C18 56 10 47 10 36Z";
     return '<svg viewBox="0 0 72 72" aria-hidden="true" focusable="false">' +
       '<defs><clipPath id="' + id + '"><path d="' + BODY + '"/></clipPath></defs>' +
-      '<path d="M26 14C28 6 35 3 39 4.5C35 8.5 32 12 31 16Z" fill="#2E7FCF"/>' +
-      '<path d="' + BODY + '" fill="#3E8FD9"/>' +
+      '<path d="M26 14C28 6 35 3 39 4.5C35 8.5 32 12 31 16Z" fill="#17649F"/>' +
+      '<path d="' + BODY + '" fill="#2080D0"/>' +
       '<g clip-path="url(#' + id + ')">' +
         '<ellipse cx="33" cy="53" rx="25" ry="12" fill="#FBF3E3"/>' +
         '<ellipse cx="33" cy="51" rx="21" ry="9" fill="#FEF9EF"/>' +
       '</g>' +
-      '<path d="M33 49C39 51 44 56 43 60C38 58 33 55 31 51Z" fill="#2E7FCF"/>' +
+      '<path d="M33 49C39 51 44 56 43 60C38 58 33 55 31 51Z" fill="#17649F"/>' +
       '<circle cx="37" cy="28" r="6.4" fill="#0B2A45"/>' +
       '<circle cx="34.6" cy="25.6" r="2.0" fill="#fff"/>' +
       '<path d="M69 34.6C62 37 55 38 49 37.4" stroke="#1D4E6E" stroke-width="2" fill="none" stroke-linecap="round"/>' +
@@ -631,27 +631,33 @@
     scene.__doly = true;
     scene.classList.add("doly-scene");
     scene.innerHTML =
+      '<span class="doly-sky"></span>' +
       '<span class="doly-sun"></span>' +
       '<span class="doly-ray r1"></span><span class="doly-ray r2"></span><span class="doly-ray r3"></span>' +
       '<span class="doly-ray r4"></span><span class="doly-ray r5"></span>' +
-      '<span class="doly-island far f1"></span><span class="doly-island far f2"></span>' +
-      '<span class="doly-island i1"></span><span class="doly-island i2"></span><span class="doly-island i3"></span>' +
-      '<span class="doly-wave w1"></span><span class="doly-wave w2"></span>' +
+      '<img class="doly-hero-img" src="images/doly-game/hero.webp" alt="" width="1000" height="505" decoding="async">' +
+      '<span class="doly-water"></span>' +
+      '<span class="doly-surface s1"></span><span class="doly-surface s2"></span>' +
       '<span class="doly-bubbles">' +
         '<i style="--x:9%;--d:0s;--t:9s;--s:8px"></i><i style="--x:21%;--d:1.4s;--t:13s;--s:5px"></i>' +
         '<i style="--x:33%;--d:2.6s;--t:7s;--s:11px"></i><i style="--x:47%;--d:.8s;--t:11s;--s:6px"></i>' +
         '<i style="--x:58%;--d:3.4s;--t:15s;--s:9px"></i><i style="--x:69%;--d:2.1s;--t:8s;--s:5px"></i>' +
         '<i style="--x:80%;--d:4.2s;--t:12s;--s:10px"></i><i style="--x:91%;--d:1.1s;--t:10s;--s:7px"></i>' +
       '</span>' +
-      '<span class="doly-fallback">' + dolySVG() + '</span>' +
-      '<canvas class="doly-hero-canvas" aria-hidden="true"></canvas>' +
+      '<span class="doly-fallback" hidden>' + dolySVG() + '</span>' +
       '<span class="doly-name">' + T.bubble + '</span>';
-    var cv = scene.querySelector(".doly-hero-canvas");
-    var gl = Doly(cv, { mirror: AR });
-    if (!gl) { scene.classList.add("doly-no-gl"); return; }
-    gl.resize();
-    window.addEventListener("resize", function () { gl.resize(); });
-    hero = gl;
+    /* Doly is the mascot picture itself, drawn over a CSS sky and water scene:
+       the waterline runs across the middle of the dolphin, so half of him is in
+       the air and half is under the surface. The small SVG stays as the fallback
+       if the picture cannot load. */
+    var himg = scene.querySelector(".doly-hero-img");
+    if (himg) {
+      himg.addEventListener("error", function () {
+        himg.hidden = true;
+        scene.classList.add("is-fallback");
+      });
+    }
+
   }
 
   function buildPathStrip() {
@@ -788,7 +794,7 @@
           } else if (t.classList.contains("is-wrong")) {
             if (stage) { stage.oops(); }
             if (hero) {
-              hero.oops();
+              if (hero) hero.oops();
               setTimeout(function () { if (hero) hero.encourage(); }, 820);
             }
             say(pick(T.wrong), 1400);

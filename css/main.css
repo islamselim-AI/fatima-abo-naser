@@ -5295,13 +5295,15 @@ html[lang=ar] .gh-head h1 {
 /* ===== Doly: water-islands scene and in-game guide (25 Dec 2026) ===== */
 .doly-scene {
   position: relative;
-  height: 250px;
+  height: 280px;
   margin: 4px 0 26px;
   border-radius: 30px;
   overflow: hidden;
   perspective: none;
+  /* the water body; the sky is the .doly-sky layer on top of it, so the
+     horizon sits exactly where the two meet */
   background:
-    linear-gradient(180deg, #BFE9FF 0%, #8FD3F4 38%, #4FB3E8 72%, #2E8FCB 100%);
+    linear-gradient(180deg, #4FB3E8 0%, #2E8FCB 46%, #1B6699 100%);
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, .45),
     0 24px 46px -26px rgba(11, 31, 75, .5);
@@ -5506,7 +5508,7 @@ html[dir=rtl] .doly-say { border-radius: 14px 14px 4px 14px; }
 @keyframes doly-in { from { transform: scale(.85) translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes doly-star { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.16); } }
 @media (max-width: 760px) {
-  .doly-scene { height: 190px; border-radius: 24px; }
+  .doly-scene { height: 210px; border-radius: 24px; }
   .doly-chip-canvas { width: 74px; height: 56px; }
   .doly-say { max-width: 130px; font-size: 13px; }
   .doly-island.i1 { width: 96px; height: 36px; }
@@ -5548,7 +5550,104 @@ html[dir=rtl] .doly-say { border-radius: 14px 14px 4px 14px; }
 .doly-fallback{display:none;position:absolute;left:50%;top:50%;width:150px;height:150px;
   transform:translate(-50%,-50%)}
 .doly-fallback svg{width:100%;height:100%;filter:drop-shadow(0 12px 18px rgba(6,60,90,.28))}
-.doly-scene.doly-no-gl .doly-fallback{display:block}
+
+/* --- Doly at the waterline: a soft sky, a real sea, the line across his middle --- */
+.doly-sky {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 56%;
+  z-index: 0;
+  background: linear-gradient(180deg,
+    #6FBFF0 0%, #86CDF3 18%, #A7DDF7 42%, #CFEFFD 68%, #EAF9FF 88%, #F6FDFF 100%);
+}
+.doly-scene .doly-sun {
+  z-index: 1;
+  top: 6%;
+  inset-inline-start: 9%;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%,
+    rgba(255, 253, 240, .98) 0%, rgba(255, 244, 200, .95) 18%,
+    rgba(255, 231, 150, .55) 38%, rgba(255, 224, 130, .22) 58%, rgba(255, 224, 130, 0) 76%);
+  box-shadow: none;
+  filter: blur(3px);
+  animation: doly-glow 7s ease-in-out infinite;
+}
+.doly-scene .doly-ray {
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .38), rgba(255, 255, 255, 0));
+  filter: blur(9px);
+  opacity: .38;
+}
+.doly-water {
+  position: absolute;
+  inset-inline: -2%;
+  top: 54%;
+  bottom: 0;
+  z-index: 4;
+  background: linear-gradient(180deg,
+    rgba(150, 224, 246, .30) 0%, rgba(84, 178, 224, .40) 22%,
+    rgba(40, 130, 186, .56) 58%, rgba(14, 84, 136, .74) 100%);
+  -webkit-backdrop-filter: blur(2.2px) saturate(1.05);
+  backdrop-filter: blur(2.2px) saturate(1.05);
+}
+.doly-surface {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 5;
+  height: 22px;
+  top: calc(54% - 11px);
+  background-image: url(../images/doly-wave-a.svg);
+  background-repeat: repeat-x;
+  background-size: 260px 22px;
+  animation: doly-surface-move 11s linear infinite;
+  pointer-events: none;
+}
+.doly-surface.s2 {
+  top: calc(54% + 7px);
+  height: 26px;
+  background-image: url(../images/doly-wave-b.svg);
+  background-size: 300px 26px;
+  animation-duration: 17s;
+  animation-direction: reverse;
+  opacity: .85;
+}
+@keyframes doly-surface-move {
+  from { background-position-x: 0; }
+  to { background-position-x: 260px; }
+}
+.doly-hero-img {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 54%;
+  height: auto;
+  width: auto;
+  max-height: 58%;
+  max-width: 96%;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 10px 14px rgba(9, 52, 86, .22));
+  animation: doly-bob 7s ease-in-out infinite;
+}
+[dir="rtl"] .doly-hero-img { transform: translate(-50%, -50%) scaleX(-1); }
+@keyframes doly-bob {
+  0%, 100% { margin-top: 0; }
+  50% { margin-top: -6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .doly-hero-img, .doly-surface, .doly-scene .doly-sun { animation: none; }
+}
+.doly-scene .doly-bubbles { z-index: 5; }
+.doly-scene .doly-name { z-index: 7; }
+.doly-scene .doly-fallback { z-index: 3; }
+.doly-scene .doly-fallback { display: none; }
+.doly-scene.is-fallback .doly-fallback { display: block; }
+@media (max-width: 760px) {
+  .doly-hero-img { max-height: 58%; max-width: 94%; }
+}
+.doly-scene.is-fallback .doly-fallback{display:block}
 .doly-scene.doly-no-gl .doly-hero-canvas{display:none}
 .doly-chip-face{flex:none;width:46px;height:46px;display:block;transform-origin:50% 60%;
   filter:drop-shadow(0 6px 10px rgba(6,60,90,.28))}
