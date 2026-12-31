@@ -255,7 +255,7 @@
   /* ---------- Doly ---------- */
   function poseTexture(name) {
     if (poseTextures[name]) return poseTextures[name];
-    var t = new THREE.TextureLoader().load("images/doly-game/" + name + ".webp");
+    var t = new THREE.TextureLoader().load("images/doly-game/" + name + ".webp?v=3");
     t.anisotropy = 4;
     poseTextures[name] = t;
     return t;
@@ -543,7 +543,7 @@
     endBox.hidden = true;
     var card = el("div", "d3d-end-card");
     card.innerHTML =
-      '<img src="images/doly-game/cheer-1.webp" alt="">' +
+      '<img src="images/doly-game/cheer-1.webp?v=3" alt="">' +
       "<h3>" + T("doneTitle") + "</h3>" +
       '<p data-d3d-endp></p>' +
       '<div class="d3d-end-row" data-d3d-endrow aria-hidden="true"></div>' +
@@ -741,7 +741,7 @@
         var note = el("div", "d3d-end d3d-no3d");
         var box = el("div", "d3d-end-card");
         box.innerHTML =
-          '<img src="images/doly-game/present.webp" alt="">' +
+          '<img src="images/doly-game/present.webp?v=3" alt="">' +
           "<h3>" + T("no3dTitle") + "</h3>" +
           "<p>" + T("no3dBody") + "</p>" +
           '<div class="d3d-end-actions"><button type="button" class="d3d-btn primary" data-d3d-close>' + T("close") + "</button></div>";
@@ -789,7 +789,7 @@
       "<span>" + T("play") + "</span></button>" +
       "</div>" +
       '<div class="d3d-card-art" aria-hidden="true">' +
-      '<img src="images/doly-game/cheer-1.webp" alt="">' +
+      '<img src="images/doly-game/cheer-1.webp?v=3" alt="">' +
       "</div>";
     card.querySelector(".d3d-play").addEventListener("click", openGame);
     host.insertBefore(card, host.firstChild);

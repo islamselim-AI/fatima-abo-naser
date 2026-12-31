@@ -29,3 +29,12 @@ kept at that size rather than resampled.
 
 Both folders are kept permanently. Do not edit or re-save the files in place; if a
 pose needs a change, add a new file rather than overwriting these.
+
+## Hero strips
+
+The wide scene art for the games tab lives here too, in the two colourings that were
+asked for, so neither version is lost:
+
+- `original/hero-2080D0.png` — the strip in the project colour #2080D0.
+- `original/hero-game-blue.png` — the strip recoloured to the game's blue, which is the
+  colour the shipped art now uses.

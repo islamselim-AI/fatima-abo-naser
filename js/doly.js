@@ -635,7 +635,7 @@
       '<span class="doly-sun"></span>' +
       '<span class="doly-ray r1"></span><span class="doly-ray r2"></span><span class="doly-ray r3"></span>' +
       '<span class="doly-ray r4"></span><span class="doly-ray r5"></span>' +
-      '<img class="doly-hero-img" src="images/doly-game/hero.webp" alt="" width="1000" height="505" decoding="async">' +
+      '<img class="doly-hero-img" src="images/doly-game/hero.webp?v=04075df8" alt="" width="1000" height="505" decoding="async">' +
       '<span class="doly-water"></span>' +
       '<span class="doly-surface s1"></span><span class="doly-surface s2"></span>' +
       '<span class="doly-bubbles">' +
